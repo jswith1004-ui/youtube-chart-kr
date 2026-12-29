@@ -35,6 +35,8 @@
   }
 }
 </script>
+<!-- Google AdSense (게시자 ID ca-pub-4023030421367303) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4023030421367303" crossorigin="anonymous"></script>
 <style>
   :root {
     --ground: #F6F7F9;
@@ -360,6 +362,13 @@
     font-weight: 600;
     color: var(--quiet);
   }
+  .board-note {
+    margin-top: -4px;
+    padding: 0 16px 10px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--faint);
+  }
 
   .row {
     display: grid;
@@ -479,6 +488,20 @@
     padding: 2px 7px;
     border-radius: 6px;
     white-space: nowrap;
+  }
+  .est-badge {
+    display: inline-block;
+    margin-top: 5px;
+    max-width: 100%;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
   }
 
   .ch-metric {
@@ -831,13 +854,20 @@
   }
   .calc-res-v {
     margin-top: 4px;
-    font-size: 17px;
+    font-size: 22px;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .calc-res-range {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.78;
+    line-height: 1.4;
   }
   .calc-res-usd {
-    margin-top: 3px;
+    margin-top: 2px;
     font-size: 11px;
     font-weight: 600;
     opacity: 0.68;
@@ -1181,22 +1211,25 @@
       <div class="calc-res primary">
         <div class="calc-res-k">일간 예상 광고 수익</div>
         <div class="calc-res-v" id="resDay">—</div>
+        <div class="calc-res-range" id="resDayRange"></div>
         <div class="calc-res-usd" id="resDayUsd"></div>
       </div>
       <div class="calc-res">
         <div class="calc-res-k">월간 (×30)</div>
         <div class="calc-res-v" id="resMonth">—</div>
+        <div class="calc-res-range" id="resMonthRange"></div>
         <div class="calc-res-usd" id="resMonthUsd"></div>
       </div>
       <div class="calc-res">
         <div class="calc-res-k">연간 (×365)</div>
         <div class="calc-res-v" id="resYear">—</div>
+        <div class="calc-res-range" id="resYearRange"></div>
         <div class="calc-res-usd" id="resYearUsd"></div>
       </div>
     </div>
 
     <div class="calc-disclaimer">
-      <strong>참고</strong> · 예상 수익 = 일간 조회수 ÷ 1,000 × RPM. 환율은 1 USD ≈ 1,400원 참고치이며, 실제 유튜브 수익은 국가·주제·시청지속시간·광고 단가에 따라 크게 달라질 수 있습니다. 광고 수익만 반영한 추정치입니다.
+      <strong>참고</strong> · 큰 금액은 일간 조회수 ÷ 1,000 × RPM(최소~최대 중간값) 기준 추정치이고, 최소~최대 범위는 입력한 RPM 범위 그대로 계산했습니다. 환율은 1 USD ≈ 1,400원 참고치이며, 국가·주제·시청지속시간·광고 단가에 따라 실제 수익과 다를 수 있는 추정치입니다. 광고 수익만 반영한 값입니다.
     </div>
   </section>
 
@@ -1213,7 +1246,7 @@
       </div>
       <div class="biz-box">
         <strong>3. 광고·제휴 고지</strong>
-        <p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 순위 5위 아래 추천 배너의 상품 링크는 쿠팡 파트너스 제휴 링크입니다.</p>
+        <p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 순위 5위 아래 추천 배너는 쿠팡 파트너스 제휴 광고이며, 그 밖의 광고 영역에는 Google AdSense 광고가 게재될 수 있습니다.</p>
       </div>
     </div>
   </section>
@@ -1398,6 +1431,9 @@ function render() {
   const visible = rows;
   const [leftHead, rightHead] = TAB_LABEL[activeRegion][activeTab];
   let headHtml = `<div class="board-head"><span>${leftHead} · ${total}개</span><span>${rightHead}</span></div>`;
+  if (activeTab === "daily") {
+    headHtml += `<div class="board-note">월 예상 수익은 롱폼 기본 RPM 중간값(KR 2,750원 · 해외 8,000원) 기준 추정치</div>`;
+  }
   const rowHtmls = [];
 
   if (total === 0) {
@@ -1422,6 +1458,13 @@ function render() {
       const metaHtml = `<div class="ch-meta"><span class="cat-tag">${esc(r.cat)}</span><span>${esc(r.subInfo)}</span>${likeHtml}</div>`;
       const metricHtml = `<div class="ch-metric"><div class="metric-val">${esc(r.val)}</div><div class="metric-sub ${r.neutral ? "neutral" : ""}">${esc(r.delta)}</div></div>`;
 
+      // '일간 조회' 탭: 채널 일간 조회수 → 롱폼 기본 RPM 중간값(KR 2,750원 · 해외 8,000원) 기준 월 예상 수익 배지
+      const estViews = activeTab === "daily" ? viewsOf(r) : 0;
+      const estMidRpm = DAILY_EST_MID_RPM[activeRegion];
+      const estBadgeHtml = estViews > 0
+        ? `<span class="est-badge" title="일간 조회수 ÷ 1,000 × 롱폼 ${activeRegion === "global" ? "해외" : "한국"} 기본 RPM 중간값 ${estMidRpm.toLocaleString("ko-KR")}원 × 30일 기준 추정치">예상 월 약 ${fmtKrwShort(estViews / 1000 * estMidRpm * 30)}</span>`
+        : "";
+
       if (isVideo) {
         const thumbHtml = thumb
           ? `<img class="thumb" src="${esc(thumb)}" alt="" width="86" height="48" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`
@@ -1442,6 +1485,7 @@ function render() {
           <div class="ch-main">
             <a class="ch-name row-stretch" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${esc(r.name)}</a>
             ${metaHtml}
+            ${estBadgeHtml}
           </div>
           ${metricHtml}
           <span class="play-btn play-only" aria-hidden="true">▶</span>
@@ -1453,6 +1497,7 @@ function render() {
           <div class="ch-main">
             <div class="ch-name">${esc(r.name)}</div>
             ${metaHtml}
+            ${estBadgeHtml}
           </div>
           ${metricHtml}
         </div>`);
@@ -1538,6 +1583,8 @@ const RPM_TABLE = {
     global: { low: 200, high: 600, max: 3000, step: 10 }
   }
 };
+// '일간 조회' 행의 월 예상 수익 배지 — 롱폼 기본 RPM 최소~최대의 중간값 기준
+const DAILY_EST_MID_RPM = { kr: 2750, global: 8000 };
 const CHANNEL_ALIAS = {
   bangtantv: ["bts", "방탄소년단", "방탄"],
   blackpink: ["블랙핑크"],
@@ -1574,10 +1621,13 @@ const elCalcViews = document.getElementById("calcViews");
 const elCalcViewsNote = document.getElementById("calcViewsNote");
 const elCalcPresets = document.getElementById("calcPresets");
 const elResDay = document.getElementById("resDay");
+const elResDayRange = document.getElementById("resDayRange");
 const elResDayUsd = document.getElementById("resDayUsd");
 const elResMonth = document.getElementById("resMonth");
+const elResMonthRange = document.getElementById("resMonthRange");
 const elResMonthUsd = document.getElementById("resMonthUsd");
 const elResYear = document.getElementById("resYear");
+const elResYearRange = document.getElementById("resYearRange");
 const elResYearUsd = document.getElementById("resYearUsd");
 
 function fmtViews(n) {
@@ -1698,6 +1748,32 @@ function fmtKrw(n) {
     const man = Math.round((n % 1e8) / 1e4);
     return eok.toLocaleString("ko-KR") + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") + "원";
   }
+  if (n >= 1e4) return Math.round(n / 1e4).toLocaleString("ko-KR") + "만원";
+  return n.toLocaleString("ko-KR") + "원";
+}
+
+// 큰 금액을 한 덩어리로 읽기 쉽게: 24.6억원 / 1억 2,300만원 / 8,300만원 / 450만원 / 2,750원
+function fmtKrwMid(n) {
+  n = Math.max(0, Math.round(Number(n) || 0));
+  const oneDec = x => x.toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+  if (n >= 1e12) return oneDec(Math.round(n / 1e11) / 10) + "조원";
+  if (n >= 1e9) return oneDec(Math.round(n / 1e7) / 10) + "억원";
+  if (n >= 1e8) {
+    const eok = Math.floor(n / 1e8);
+    const man = Math.round((n % 1e8) / 1e6) * 100;
+    if (man >= 1e4) return oneDec(Math.round(n / 1e7) / 10) + "억원";
+    return eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만원" : "원");
+  }
+  if (n >= 1e4) return Math.round(n / 1e4).toLocaleString("ko-KR") + "만원";
+  return n.toLocaleString("ko-KR") + "원";
+}
+
+// '일간 조회' 행 배지용 짧은 금액 표기: 24.6억원 / 8.5억원 / 8,300만원 / 450만원 / 2,750원
+function fmtKrwShort(n) {
+  n = Math.max(0, Math.round(Number(n) || 0));
+  const oneDec = x => x.toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+  if (n >= 1e12) return oneDec(Math.round(n / 1e11) / 10) + "조원";
+  if (n >= 1e8) return oneDec(Math.round(n / 1e6) / 100) + "억원";
   if (n >= 1e4) return Math.round(n / 1e4).toLocaleString("ko-KR") + "만원";
   return n.toLocaleString("ko-KR") + "원";
 }
@@ -1855,19 +1931,21 @@ function renderCalc() {
 
   const v = calc.views;
   const placements = [
-    [1, elResDay, elResDayUsd],
-    [30, elResMonth, elResMonthUsd],
-    [365, elResYear, elResYearUsd]
+    [1, elResDay, elResDayRange, elResDayUsd],
+    [30, elResMonth, elResMonthRange, elResMonthUsd],
+    [365, elResYear, elResYearRange, elResYearUsd]
   ];
-  for (const [days, elV, elU] of placements) {
+  for (const [days, elV, elR, elU] of placements) {
     if (!v || v <= 0) {
       elV.textContent = "—";
+      elR.textContent = "";
       elU.textContent = "";
       continue;
     }
     const lo = v * days / 1000 * calc.low;
     const hi = v * days / 1000 * calc.high;
-    elV.textContent = fmtRangeKrw(lo, hi);
+    elV.textContent = "약 " + fmtKrwMid((lo + hi) / 2);
+    elR.textContent = "최소 " + fmtKrw(lo) + " ~ 최대 " + fmtKrw(hi);
     elU.textContent = fmtRangeUsd(lo, hi);
   }
 }
