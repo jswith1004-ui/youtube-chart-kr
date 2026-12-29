@@ -47,12 +47,9 @@ GitHub Pages 로 무료 공개되며, YouTube Data API v3 를 연결하면 **매
 ## 2) 수익화 코드 삽입 위치
 
 ### 쿠팡 파트너스
-- `index.html` 안의 `renderAdBanner()` 함수(약 650줄 부근)에서 배너 문구·버튼을 수정합니다.
-- 버튼을 실제 링크로 바꾸려면 `<button ... data-ad="1">추천 장비 보러가기</button>` 를 아래처럼 교체:
-  ```html
-  <a class="ad-btn" href="https://link.coupang.com/a/내_파트너스_링크" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">추천 장비 보러가기</a>
-  ```
-- **필수 고지 문구**는 이미 배너 안에 들어 있습니다: "이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다." (하단 '광고·제휴 고지' 박스에도 동일 문구 수록)
+- 순위 5위 아래 배너(`#adBanner`)는 쿠팡 파트너스 **다이나믹 배너(캐러셀)** 공식 코드입니다: `index.html` 하단의 `ads-partners.coupang.com/g.js` 로드 + `initCoupangDynamicBanner()` 안 `new PartnersCoupang.G({id:1074070, template:"carousel", trackingCode:"AF2305147", width:"680", height:"140"})`.
+- 광고 상품·문구는 쿠팡 파트너스 대시보드에서 관리되며, 페이지 안에서 초기화는 1회만 일어납니다(탭·필터 전환 시 목록만 다시 그림).
+- **필수 고지 문구**는 배너 안에 들어 있습니다: "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." (하단 '광고·제휴 고지' 박스에도 수록)
 - 쿠팡 파트너스는 대가성 문구를 누락하면 제재 대상이므로 문구를 지우지 마세요.
 
 ### Google AdSense
@@ -61,7 +58,7 @@ GitHub Pages 로 무료 공개되며, YouTube Data API v3 를 연결하면 **매
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX" crossorigin="anonymous"></script>
   ```
 - 광고를 넣을 자리는 두 곳:
-  1. 순위표 5위 아래 배너 — `renderAdBanner()` 안 `.ad-banner` 영역을 AdSense `<ins class="adsbygoogle">` 코드로 교체하거나 그 아래에 추가
+  1. 순위표 5위 아래 배너 — `#adBanner` 안 `.coupang-carousel-wrap` 아래에 AdSense `<ins class="adsbygoogle">` 코드를 추가
   2. 페이지 하단(`biz-card` 아래) — `<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>` + `<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`
 - `ads.txt` 를 저장소 루트에 추가(`google.com, pub-XXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`)하면 AdSense 승인·수익 확인에 도움이 됩니다.
 

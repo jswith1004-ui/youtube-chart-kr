@@ -373,6 +373,9 @@
   .row + .row {
     border-top: 1px solid var(--fill);
   }
+  #boardBottom > .row:first-child {
+    border-top: 1px solid var(--fill);
+  }
 
   .row.has-link {
     grid-template-columns: 34px minmax(0, 1fr) auto auto;
@@ -902,6 +905,7 @@
     gap: 8px;
     border-top: 1px solid var(--fill);
   }
+  .ad-banner[hidden] { display: none; }
   .ad-top {
     display: flex;
     justify-content: space-between;
@@ -918,58 +922,26 @@
     font-weight: 600;
     color: var(--quiet);
   }
-  .ad-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .ad-desc {
-    font-size: 12px;
-    color: var(--quiet);
-    line-height: 1.45;
-  }
-  .ad-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .ad-item {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 12px;
+  .coupang-carousel-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-  .ad-item .ad-desc { flex: 1; }
-  .ad-btn {
-    appearance: none;
-    border: none;
-    border-radius: 10px;
-    min-height: 44px;
-    padding: 0 10px;
-    background: var(--key);
-    color: var(--on-key);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 120ms ease-out;
+    justify-content: safe center;
+    align-items: center;
+    border-radius: 10px;
+    background: var(--card);
+    padding: 4px;
   }
-  .ad-btn:active { transform: scale(0.97); }
+  #coupangDynamicHost {
+    flex: 0 0 auto;
+    line-height: 0;
+  }
   .ad-disclosure {
     font-size: 11px;
     color: var(--quiet);
     line-height: 1.4;
-  }
-  @media (max-width: 560px) {
-    .ad-grid { grid-template-columns: 1fr; }
   }
 
   .biz-card {
@@ -1122,7 +1094,21 @@
     <input type="search" class="search-input" id="searchInput" placeholder="채널·영상 검색 (예: 김프로, BTS, YTN, MrBeast)" aria-label="채널·영상 검색">
   </section>
 
-  <section class="board" id="board"></section>
+  <section class="board" id="board">
+    <div id="boardTop"></div>
+    <!-- 쿠팡 파트너스 다이나믹 배너(캐러셀) — HTML에 상주하는 노드 1개. 목록(위/아래)만 다시 그리고 이 배너는 옮기지 않는다 -->
+    <aside class="ad-banner" id="adBanner" aria-label="쿠팡 파트너스 제휴 광고" hidden>
+      <div class="ad-top">
+        <span class="ad-badge">쿠팡 파트너스</span>
+        <span class="ad-type">제휴 광고</span>
+      </div>
+      <div class="coupang-carousel-wrap">
+        <div id="coupangDynamicHost"></div>
+      </div>
+      <div class="ad-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    </aside>
+    <div id="boardBottom"></div>
+  </section>
 
   <section class="calc-card" id="calcPanel" hidden>
     <div class="calc-head">
@@ -1241,6 +1227,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 쿠팡 파트너스 다이나믹 배너 공식 스크립트 — 페이지 전체에서 1회만 로드 -->
+<script src="https://ads-partners.coupang.com/g.js"></script>
 <script>
 // 2026-12-29 공개 집계 스냅샷 — data.json 로딩 실패 시 기본 데이터(fallback)로 사용
 const DEFAULT_DATA = {"videos":[{"rank":1,"name":"Taste of Wonder, K-Heritage","cat":"광고·브랜드","subInfo":"한국농수산식품유통공사 · 12/7 공개","val":"1,031만","delta":"유지","neutral":true,"views":10312151,"totalViews":135196236,"likes":183,"videoId":"9kENSUfxfIE","url":"https://www.youtube.com/watch?v=9kENSUfxfIE","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":2,"name":"Taste of Wonder, K-Fresh","cat":"광고·브랜드","subInfo":"한국농수산식품유통공사 · 12/7 공개","val":"918만","delta":"유지","neutral":true,"views":9177800,"totalViews":107718328,"likes":304,"videoId":"A5-8yPscaFY","url":"https://www.youtube.com/watch?v=A5-8yPscaFY","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":3,"name":"코리아 프리미엄을 지키는 약속, K-브랜드 정부인증 with 아일릿(ILLIT)","cat":"광고·브랜드","subInfo":"지식재산처 · 12/7 공개","val":"831만","delta":"유지","neutral":true,"views":8306800,"totalViews":148550977,"likes":3809,"videoId":"XmditghXbdQ","url":"https://www.youtube.com/watch?v=XmditghXbdQ","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":4,"name":"iON | 2026 iON Brand Film_Quietness (15s) | Hankook Tire","cat":"광고·브랜드","subInfo":"Hankook Tire Global · 11/18 공개","val":"582만","delta":"유지","neutral":true,"views":5819892,"totalViews":187584888,"likes":178,"videoId":"JIsnTzkB_OE","url":"https://www.youtube.com/watch?v=JIsnTzkB_OE","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":5,"name":"ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)' | PRESS START♥︎ ENCORE in JAPAN","cat":"음악","subInfo":"ILLIT · 12/27 공개","val":"319만","delta":"신규","neutral":false,"views":3190523,"totalViews":3190523,"likes":101330,"videoId":"BACYGuQjvNQ","url":"https://www.youtube.com/watch?v=BACYGuQjvNQ","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":6,"name":"니베아 리페어 케어 바디로션 (TVC)","cat":"광고·브랜드","subInfo":"NIVEA Korea · 10/22 공개","val":"316만","delta":"▼1","neutral":true,"views":3158828,"totalViews":36057844,"likes":27,"videoId":"VxjfRMwbGeg","url":"https://www.youtube.com/watch?v=VxjfRMwbGeg","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":7,"name":"하늘만큼 큰 설렘으로","cat":"광고·브랜드","subInfo":"대한항공 (Korean Air) · 12/17 공개","val":"313만","delta":"유지","neutral":true,"views":3133935,"totalViews":34157248,"likes":null,"videoId":"wxVIO6vL6nY","url":"https://www.youtube.com/watch?v=wxVIO6vL6nY","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":8,"name":"8년째 월급이 동결된 40대, 16년 공장생활의 쓸쓸한 끝.","cat":"기타","subInfo":"퇴근남유경우 · 12/28 공개","val":"307만","delta":"신규","neutral":false,"views":3069478,"totalViews":3069478,"likes":45333,"videoId":"eNiWqWgNed0","url":"https://www.youtube.com/watch?v=eNiWqWgNed0","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":9,"name":"충격 그 자체.. 마이스 16화 리뷰","cat":"교육","subInfo":"욘니와치애 · 12/27 공개","val":"299만","delta":"▲591","neutral":false,"views":2986918,"totalViews":3243022,"likes":5275,"videoId":"Vas-s18FieY","url":"https://www.youtube.com/watch?v=Vas-s18FieY","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":10,"name":"❄️The brightest festival of the winter #2026SeoulWinterFestival is coming!❄️🔁","cat":"광고·브랜드","subInfo":"Seoul City · 11/23 공개","val":"281만","delta":"▼1","neutral":true,"views":2805174,"totalViews":52587207,"likes":null,"videoId":"tsYq4X09vuM","url":"https://www.youtube.com/watch?v=tsYq4X09vuM","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":11,"name":"iON | 2026 iON Brand Film_Quietness (30s) | Hankook Tire","cat":"광고·브랜드","subInfo":"Hankook Tire Global · 11/18 공개","val":"209만","delta":"▲1","neutral":false,"views":2087922,"totalViews":77774120,"likes":216,"videoId":"g03PRGIevGA","url":"https://www.youtube.com/watch?v=g03PRGIevGA","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":12,"name":"[경북대 학생총회] 사전신청만 5천명 육박! 보수의 심장 경북대학교 학생총회","cat":"교육","subInfo":"펜앤마이크TV · 12/28 공개","val":"191만","delta":"신규","neutral":false,"views":1911285,"totalViews":1911667,"likes":35895,"videoId":"hlC6KGGLoG0","url":"https://www.youtube.com/watch?v=hlC6KGGLoG0","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":13,"name":"북한군 부상군인 폭증?...이례적 움직임 [자막뉴스] / YTN","cat":"뉴스","subInfo":"YTN · 12/28 공개","val":"187만","delta":"신규","neutral":false,"views":1874380,"totalViews":1887449,"likes":3501,"videoId":"0QIoYR01nkg","url":"https://www.youtube.com/watch?v=0QIoYR01nkg","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":14,"name":"Cookie Live - InfinitePizza World! Let's Go! #livestream #livegaming","cat":"게임","subInfo":"Cookie World · 12/27 공개","val":"175만","delta":"▲741","neutral":false,"views":1747630,"totalViews":1962937,"likes":null,"videoId":"TvEK44MrOT0","url":"https://www.youtube.com/watch?v=TvEK44MrOT0","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":15,"name":"공스킨 블루니치 페로몬 향수","cat":"광고·브랜드","subInfo":"Gongskin 공스킨 · 10/24 공개","val":"167만","delta":"유지","neutral":true,"views":1668248,"totalViews":18221809,"likes":null,"videoId":"bhgiENANsew","url":"https://www.youtube.com/watch?v=bhgiENANsew","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"}],"daily":[{"rank":1,"popularRank":8,"name":"김프로KIMPRO","cat":"엔터","subInfo":"구독자 1.36억 · 일간 채널 조회","val":"2,988만","delta":"인기 8위","neutral":true,"views":29882193,"likes":115472,"channelId":"UCiVs2pnGW5mLIc1jS2nxhjg","subscribers":136000000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":2,"popularRank":1,"name":"YTN","cat":"뉴스","subInfo":"구독자 545만 · 일간 채널 조회","val":"2,140만","delta":"인기 1위","neutral":true,"views":21399249,"likes":67056,"channelId":"UChlgI3UHCOnwUGzWzbJ3H5w","subscribers":5450000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":3,"popularRank":2,"name":"MBCNEWS","cat":"뉴스","subInfo":"구독자 622만 · 일간 채널 조회","val":"1,523만","delta":"인기 2위","neutral":true,"views":15233415,"likes":77270,"channelId":"UCF4Wxdo3inmxP-Y59wXDsFw","subscribers":6220000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":4,"popularRank":5,"name":"JTBC News","cat":"뉴스","subInfo":"구독자 494만 · 일간 채널 조회","val":"1,208만","delta":"인기 5위","neutral":true,"views":12084841,"likes":72413,"channelId":"UCsU-I-vHLiaMfV_ceaYz5rQ","subscribers":4940000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":5,"popularRank":3,"name":"KNN NEWS","cat":"뉴스","subInfo":"구독자 144만 · 일간 채널 조회","val":"1,033만","delta":"인기 3위","neutral":true,"views":10331250,"likes":112134,"channelId":"UC1ifSsWUG241rRfK0ezYCgA","subscribers":1440000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":6,"popularRank":6,"name":"SBS 뉴스","cat":"뉴스","subInfo":"구독자 533만 · 일간 채널 조회","val":"998만","delta":"인기 6위","neutral":true,"views":9978959,"likes":47668,"channelId":"UCkinYTS9IHqOEwR1Sze2JTw","subscribers":5330000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":7,"popularRank":31,"name":"잉여맨 유튜브","cat":"게임","subInfo":"구독자 153만 · 일간 채널 조회","val":"975만","delta":"인기 31위","neutral":true,"views":9748895,"likes":76824,"channelId":"UCeG0ONJtjwE20ThR5iSYdsA","subscribers":1530000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":8,"popularRank":4,"name":"채널A News","cat":"뉴스","subInfo":"구독자 358만 · 일간 채널 조회","val":"965만","delta":"인기 4위","neutral":true,"views":9653224,"likes":93471,"channelId":"UCfq4V1DAuaojnr2ryvWNysw","subscribers":3580000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":9,"popularRank":43,"name":"한입만봐","cat":"영화·애니","subInfo":"구독자 2만 · 일간 채널 조회","val":"755만","delta":"인기 43위","neutral":true,"views":7548103,"likes":54975,"channelId":"UCOPJVRUUaX6e_dQsyaOMKqA","subscribers":19600,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":10,"popularRank":47,"name":"티모준위","cat":"게임","subInfo":"구독자 7만 · 일간 채널 조회","val":"739만","delta":"인기 47위","neutral":true,"views":7393830,"likes":37652,"channelId":"UCzCPlYOprZehqJIWTgcPMYg","subscribers":74600,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":11,"popularRank":48,"name":"롤바라기","cat":"게임","subInfo":"구독자 9,900 · 일간 채널 조회","val":"723만","delta":"인기 48위","neutral":true,"views":7230525,"likes":53823,"channelId":"UCYySiugx0M7l1bpugpRe29g","subscribers":9900,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":12,"popularRank":36,"name":"세상경사","cat":"뉴스","subInfo":"구독자 27만 · 일간 채널 조회","val":"698만","delta":"인기 36위","neutral":true,"views":6982132,"likes":227582,"channelId":"UC8tJM0XF53xTSWXeMLCUoeg","subscribers":269000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":13,"popularRank":50,"name":"Little mation","cat":"음악","subInfo":"구독자 18만 · 일간 채널 조회","val":"695만","delta":"인기 50위","neutral":true,"views":6952630,"likes":71711,"channelId":"UCOmfRe3wx-lY-Z1tX4Dwqow","subscribers":181000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":14,"popularRank":42,"name":"아이돌","cat":"기타","subInfo":"구독자 26만 · 일간 채널 조회","val":"694만","delta":"인기 42위","neutral":true,"views":6942683,"likes":121022,"channelId":"UChEtGAzx_jen_uotZor56Dg","subscribers":261000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":15,"popularRank":53,"name":"うたのせんせい","cat":"기타","subInfo":"구독자 6,520 · 일간 채널 조회","val":"675만","delta":"인기 53위","neutral":true,"views":6752527,"likes":64035,"channelId":"UCp1qRt0BSzxkoqG3EhPsbWQ","subscribers":6520,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"}],"subs":[{"rank":1,"name":"김프로KIMPRO","cat":"엔터","subInfo":"국내 구독자 순위 · BJ/인물/연예인","val":"1.36억","delta":"+100만","neutral":false,"views":136000000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":2,"name":"BLACKPINK","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"1.02억","delta":"–","neutral":true,"views":102000000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":3,"name":"BANGTANTV","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"8,690만","delta":"+20만","neutral":false,"views":86900000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":4,"name":"HYBE LABELS","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"8,360만","delta":"+10만","neutral":false,"views":83600000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":5,"name":"SMTOWN","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"3,390만","delta":"–","neutral":true,"views":33900000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":6,"name":"JYP Entertainment","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"3,240만","delta":"–","neutral":true,"views":32400000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":7,"name":"승비니 Seungbini","cat":"엔터","subInfo":"국내 구독자 순위 · BJ/인물/연예인","val":"3,080만","delta":"–","neutral":true,"views":30800000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":8,"name":"CRAZY GREAPA","cat":"엔터","subInfo":"국내 구독자 순위 · BJ/인물/연예인","val":"2,930만","delta":"–","neutral":true,"views":29300000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":9,"name":"GH'S","cat":"영화·애니","subInfo":"국내 구독자 순위 · 영화/만화/애니","val":"2,840만","delta":"–","neutral":true,"views":28400000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":10,"name":"ToyPuddingTV","cat":"일상·브이로그","subInfo":"국내 구독자 순위 · 취미/라이프","val":"2,750만","delta":"–","neutral":true,"views":27500000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":11,"name":"1MILLION Dance Studio","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,640만","delta":"–","neutral":true,"views":26400000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":12,"name":"Stray Kids","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,600만","delta":"+10만","neutral":false,"views":26000000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":13,"name":"1theK (원더케이)","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,510만","delta":"–","neutral":true,"views":25100000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":14,"name":"Mnet K-POP","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,280만","delta":"–","neutral":true,"views":22800000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":15,"name":"KBS WORLD TV","cat":"엔터","subInfo":"국내 구독자 순위 · TV/방송","val":"2,060만","delta":"–","neutral":true,"views":20600000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"}],"rising":[{"rank":1,"name":"김프로KIMPRO","cat":"엔터","subInfo":"구독자 1.3억","val":"+0.7%","delta":"+100만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":2,"name":"BANGTANTV","cat":"음악","subInfo":"구독자 8,690만","val":"+0.2%","delta":"+20만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":3,"name":"ILLIT","cat":"음악","subInfo":"구독자 846만","val":"+2.3%","delta":"+19만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":4,"name":"CORTIS","cat":"엔터","subInfo":"구독자 862만","val":"+1.9%","delta":"+16만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":5,"name":"Hearts2Hearts","cat":"음악","subInfo":"구독자 481만","val":"+2.3%","delta":"+11만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":6,"name":"소맥거핀","cat":"게임","subInfo":"구독자 1,140만","val":"+0.9%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":7,"name":"팀일루션 노성율","cat":"스포츠","subInfo":"구독자 1,190만","val":"+0.8%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":8,"name":"[햄지]Hamzy","cat":"뷰티·푸드","subInfo":"구독자 1,430만","val":"+0.7%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":9,"name":"핑크퐁 (인기 동요・동화)","cat":"키즈","subInfo":"구독자 1,690만","val":"+0.6%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":10,"name":"보겸TV","cat":"엔터","subInfo":"구독자 1,870만","val":"+0.5%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":11,"name":"Stray Kids","cat":"음악","subInfo":"구독자 2,600만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":12,"name":"HYBE LABELS","cat":"음악","subInfo":"구독자 8,360만","val":"+0.1%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":13,"name":"TWS","cat":"음악","subInfo":"구독자 266만","val":"+2.7%","delta":"+7만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":14,"name":"뜬뜬 DdeunDdeun","cat":"엔터","subInfo":"구독자 352만","val":"+1.7%","delta":"+6만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":15,"name":"DoubleBite","cat":"뷰티·푸드","subInfo":"구독자 404만","val":"+1.5%","delta":"+6만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"}],"global":{"videos":[{"rank":1,"name":"A-Rush. A-Game On.","cat":"게임","subInfo":"Adrenaline Rush_India · 10/9 공개","val":"2,338만","delta":"▲1","neutral":false,"views":23376437,"totalViews":704141698,"likes":9,"videoId":"u9lYAYs-wO8","url":"https://www.youtube.com/watch?v=u9lYAYs-wO8","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":2,"name":"Pyaar toh theek hai, but the love for Lay's? No compromise there! | HINDI","cat":"기타","subInfo":"Frito Lay's India · 3/9 공개","val":"1,967만","delta":"▼1","neutral":true,"views":19669318,"totalViews":908070725,"likes":36,"videoId":"xCHSMdnygIM","url":"https://www.youtube.com/watch?v=xCHSMdnygIM","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":3,"name":"Keep exploring. Keep discovering. Keep thinking.","cat":"회사·오피셜","subInfo":"Claude · 12/12 공개","val":"1,698만","delta":"▲1","neutral":false,"views":16977901,"totalViews":236657741,"likes":6041,"videoId":"oYTDHC3gqug","url":"https://www.youtube.com/watch?v=oYTDHC3gqug","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":4,"name":"DAY 9 BLACKHEAD REMOVAL GAME ASMR LIVE Part 1","cat":"게임","subInfo":"Abi Yuricho · 12/28 공개","val":"1,657만","delta":"신규","neutral":false,"views":16571831,"totalViews":16571831,"likes":null,"videoId":"_sYzHwGvXzM","url":"https://www.youtube.com/watch?v=_sYzHwGvXzM","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":5,"name":"দুনিয়া টাকার গোলাম ৬২ | Prank King | Shoeb Shanto | Lamha Ansu | Tulona | Sobuj | Bangla Natok 2026","cat":"영화·애니","subInfo":"Prank King Entertainment · 12/27 공개","val":"1,643만","delta":"신규","neutral":false,"views":16433921,"totalViews":16433921,"likes":422263,"videoId":"g-HbpbhFofY","url":"https://www.youtube.com/watch?v=g-HbpbhFofY","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":6,"name":"King Ka Music Spotify Pe Chalao","cat":"음악","subInfo":"Spotify India · 12/15 공개","val":"1,603만","delta":"▼3","neutral":true,"views":16031419,"totalViews":226105439,"likes":6087,"videoId":"F2ZHK2S8-I0","url":"https://www.youtube.com/watch?v=F2ZHK2S8-I0","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":7,"name":"온라인 예약 16x9","cat":"기타","subInfo":"HUNO - Luxury Hotels Guide · 3/7 공개","val":"1,406만","delta":"▼2","neutral":true,"views":14061237,"totalViews":283039730,"likes":4368,"videoId":"9WC4q7FS61o","url":"https://www.youtube.com/watch?v=9WC4q7FS61o","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":8,"name":"Monster Title Glimpse - Salman Khan | Nayanthara | Vamshi Paidipally | Vishal Mishra | Dil Raju","cat":"기타","subInfo":"Dil Raju · 12/27 공개","val":"1,405만","delta":"▲615","neutral":false,"views":14049995,"totalViews":16157848,"likes":315798,"videoId":"GYgYqnsIUnU","url":"https://www.youtube.com/watch?v=GYgYqnsIUnU","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":9,"name":"GET. SET. STING® | 20 Sec","cat":"기타","subInfo":"Sting India · 9/17 공개","val":"1,233만","delta":"▲9","neutral":false,"views":12331512,"totalViews":1785952025,"likes":46,"videoId":"Ug88L09NtqQ","url":"https://www.youtube.com/watch?v=Ug88L09NtqQ","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":10,"name":"LIVE | Mochi","cat":"기타","subInfo":"評局同學 · 12/28 공개","val":"1,189만","delta":"신규","neutral":false,"views":11892452,"totalViews":11892452,"likes":12847,"videoId":"BJD13UkRdo0","url":"https://www.youtube.com/watch?v=BJD13UkRdo0","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":11,"name":"나눠 나눠 나눔 동요 | 동요 | Momoral - Nursery Rhymes","cat":"키즈","subInfo":"MoMoral - Nursery Rhymes · 8/20 공개","val":"1,118만","delta":"유지","neutral":true,"views":11184805,"totalViews":173897103,"likes":82206,"videoId":"GPlfEGQCxR0","url":"https://www.youtube.com/watch?v=GPlfEGQCxR0","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":12,"name":"Dudi Dudi Dam Dam Dance | Dodi Dodi Dum Dum Kids Dance | Farm Animals | Kids & Babies Rhymes","cat":"키즈","subInfo":"SH kids · 7/29 공개","val":"1,107만","delta":"▲5","neutral":false,"views":11070701,"totalViews":187774110,"likes":null,"videoId":"RgNEJgaFYTs","url":"https://www.youtube.com/watch?v=RgNEJgaFYTs","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":13,"name":"Rimjhim - Choti Umar Bada Safar | Full Episode 438 | 27 Dec  2026 | Full HD #Newepisode | Dangal TV","cat":"기타","subInfo":"Dangal TV Channel · 12/28 공개","val":"1,086만","delta":"신규","neutral":false,"views":10855689,"totalViews":10855689,"likes":null,"videoId":"TxFoKu0gqhg","url":"https://www.youtube.com/watch?v=TxFoKu0gqhg","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":14,"name":"อย่าให้ผีเข้ามาเด็ดขาด !!!  | Roblox","cat":"게임","subInfo":"KinoHed (คิโนเห็ด) · 12/28 공개","val":"1,056만","delta":"신규","neutral":false,"views":10556978,"totalViews":10556978,"likes":10781,"videoId":"M3VGbKGY96Y","url":"https://www.youtube.com/watch?v=M3VGbKGY96Y","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":15,"name":"A CHILD CALLED STAY. STARRING BIMBO ADEMOYE ,BAMBAM,EKAMA ETIM-IYANG AND JOHN EKANEM..","cat":"기타","subInfo":"Bimbo Ademoye TV · 12/25 공개","val":"1,039만","delta":"▼2","neutral":true,"views":10385990,"totalViews":25853467,"likes":813418,"videoId":"2srDeu-HQxo","url":"https://www.youtube.com/watch?v=2srDeu-HQxo","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"}],"daily":[{"rank":1,"popularRank":8,"name":"HolaDupper","cat":"게임","subInfo":"구독자 150만 · 일간 채널 조회","val":"8,216만","delta":"인기 8위","neutral":true,"views":82158086,"likes":1600331,"channelId":"UChi2zziUCM2dl-64Ks6RBLg","subscribers":1500000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":2,"popularRank":20,"name":"Anatoxich","cat":"기타","subInfo":"구독자 540만 · 일간 채널 조회","val":"7,305만","delta":"인기 20위","neutral":true,"views":73049171,"likes":357519,"channelId":"UC_2o3kcnVhg0TsjBZnWlWxQ","subscribers":5400000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":3,"popularRank":32,"name":"Dan","cat":"키즈","subInfo":"구독자 894만 · 일간 채널 조회","val":"5,897만","delta":"인기 32위","neutral":true,"views":58973465,"likes":422172,"channelId":"UCkz3CAJxsszcjceBW49_QDA","subscribers":8940000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":4,"popularRank":47,"name":"Catfish Blox","cat":"동물","subInfo":"구독자 895만 · 일간 채널 조회","val":"4,848만","delta":"인기 47위","neutral":true,"views":48482324,"likes":701485,"channelId":"UCbhdo6mLnFy16cDqmDwmqYg","subscribers":8950000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":5,"popularRank":1,"name":"Dangal TV Channel","cat":"뉴스","subInfo":"구독자 6,780만 · 일간 채널 조회","val":"4,669만","delta":"인기 1위","neutral":true,"views":46686903,"likes":544440,"channelId":"UCNzmmbXIbMzlqE8nD1PBXfg","subscribers":67800000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":6,"popularRank":45,"name":"SoyGelo","cat":"게임","subInfo":"구독자 597만 · 일간 채널 조회","val":"4,163만","delta":"인기 45위","neutral":true,"views":41631710,"likes":836508,"channelId":"UChEkE9e8zXMgmNNoTUTiHJg","subscribers":5970000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":7,"popularRank":50,"name":"Jorge Floresss","cat":"게임","subInfo":"구독자 123만 · 일간 채널 조회","val":"4,158만","delta":"인기 50위","neutral":true,"views":41581349,"likes":625186,"channelId":"UCp7xyDDsBr777d1hpxfG7Kw","subscribers":1230000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":8,"popularRank":81,"name":"Wita Marantika","cat":"기타","subInfo":"구독자 1,530만 · 일간 채널 조회","val":"3,979만","delta":"인기 81위","neutral":true,"views":39789293,"likes":279626,"channelId":"UChOsgq2PDzYFc1BCHoh69WQ","subscribers":15300000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":9,"popularRank":80,"name":"Lucan Pevidor","cat":"게임","subInfo":"구독자 5,390만 · 일간 채널 조회","val":"3,584만","delta":"인기 80위","neutral":true,"views":35840322,"likes":773621,"channelId":"UCuz_0MPcY5O0vsIfFPKFpGg","subscribers":53900000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":10,"popularRank":85,"name":"Atlas Documentary","cat":"게임","subInfo":"구독자 65만 · 일간 채널 조회","val":"3,356만","delta":"인기 85위","neutral":true,"views":33563334,"likes":531123,"channelId":"UCMMZraVRZn7M12t42Az6pAA","subscribers":648000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":11,"popularRank":2,"name":"Ekattor TV","cat":"뉴스","subInfo":"구독자 1,630만 · 일간 채널 조회","val":"3,083만","delta":"인기 2위","neutral":true,"views":30825050,"likes":312716,"channelId":"UCtqvtAVmad5zywaziN6CbfA","subscribers":16300000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":12,"popularRank":36,"name":"PuthiyathalaimuraiTV","cat":"뉴스","subInfo":"구독자 1,650만 · 일간 채널 조회","val":"3,054만","delta":"인기 36위","neutral":true,"views":30544280,"likes":191828,"channelId":"UCmyKnNRH0wH-r8I-ceP-dsg","subscribers":16500000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":13,"popularRank":29,"name":"NDTV India","cat":"뉴스","subInfo":"구독자 2,780만 · 일간 채널 조회","val":"2,927만","delta":"인기 29위","neutral":true,"views":29265545,"likes":129854,"channelId":"UC9CYT9gSNLevX5ey2_6CK0Q","subscribers":27800000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":14,"popularRank":66,"name":"FrabyESP","cat":"게임","subInfo":"구독자 151만 · 일간 채널 조회","val":"2,849만","delta":"인기 66위","neutral":true,"views":28486819,"likes":480787,"channelId":"UCsQ7shYAbcbzBIZV9Mccq0g","subscribers":1510000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":15,"popularRank":3,"name":"Channel 24","cat":"뉴스","subInfo":"구독자 1,730만 · 일간 채널 조회","val":"2,674만","delta":"인기 3위","neutral":true,"views":26739478,"likes":239852,"channelId":"UCHLqIOMPk20w-6cFgkA90jw","subscribers":17300000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"}],"subs":[{"rank":1,"name":"MrBeast","cat":"엔터","subInfo":"총 조회수 1523억회 · US","val":"5.3억","delta":"–","neutral":true,"views":530000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":2,"name":"T-Series","cat":"음악","subInfo":"총 조회수 3703억회 · IN","val":"3.2억","delta":"–","neutral":true,"views":320000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":3,"name":"Cocomelon - Nursery Rhymes","cat":"키즈","subInfo":"총 조회수 2317억회 · US","val":"2억","delta":"–","neutral":true,"views":200000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":4,"name":"SET India","cat":"음악","subInfo":"총 조회수 1963억회 · IN","val":"1.9억","delta":"–","neutral":true,"views":190000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":5,"name":"Stokes Twins","cat":"영화·애니","subInfo":"총 조회수 345억회 · US","val":"1.5억","delta":"–","neutral":true,"views":150000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":6,"name":"Vlad and Niki","cat":"키즈","subInfo":"총 조회수 1249억회 · US","val":"1.5억","delta":"–","neutral":true,"views":150000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":7,"name":"✿ Kids Diana Show","cat":"키즈","subInfo":"총 조회수 1272억회 · US","val":"1.4억","delta":"–","neutral":true,"views":140000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":8,"name":"김프로KIMPRO","cat":"엔터","subInfo":"총 조회수 1605억회 · 한국","val":"1.4억","delta":"–","neutral":true,"views":140000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":9,"name":"Like Nastya","cat":"키즈","subInfo":"총 조회수 1243억회 · US","val":"1.3억","delta":"–","neutral":true,"views":130000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":10,"name":"Zee Music Company","cat":"음악","subInfo":"총 조회수 941억회 · IN","val":"1.2억","delta":"–","neutral":true,"views":120000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":11,"name":"WWE","cat":"스포츠","subInfo":"총 조회수 1095억회","val":"1.1억","delta":"–","neutral":true,"views":110000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":12,"name":"PewDiePie","cat":"일상·브이로그","subInfo":"총 조회수 296억회 · JP","val":"1.1억","delta":"–","neutral":true,"views":110000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":13,"name":"BLACKPINK","cat":"음악","subInfo":"총 조회수 434억회 · 한국","val":"1억","delta":"–","neutral":true,"views":100000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":14,"name":"Topper Guild","cat":"영화·애니","subInfo":"총 조회수 373억회 · US","val":"9,670만","delta":"–","neutral":true,"views":96700000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":15,"name":"Mark Rober","cat":"엔터","subInfo":"총 조회수 216억회 · US","val":"8,970만","delta":"–","neutral":true,"views":89700000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"}],"rising":[{"rank":1,"name":"MrBeast","cat":"엔터","subInfo":"구독자 5.3억","val":"+0.4%","delta":"+200만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":2,"name":"Mark Rober","cat":"교육","subInfo":"구독자 8,970만","val":"+0.7%","delta":"+60만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":3,"name":"Shunkiwii","cat":"일상·브이로그","subInfo":"구독자 503만","val":"+2%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":4,"name":"Prime Video","cat":"영화·애니","subInfo":"구독자 1,030만","val":"+1%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":5,"name":"Manchester United","cat":"스포츠","subInfo":"구독자 1,170만","val":"+0.9%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":6,"name":"Red Chillies Entertainment","cat":"영화·애니","subInfo":"구독자 1,440만","val":"+0.7%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":7,"name":"LALIGA EA SPORTS","cat":"스포츠","subInfo":"구독자 1,550만","val":"+0.6%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":8,"name":"Marvel Entertainment","cat":"회사·오피셜","subInfo":"구독자 2,480만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":9,"name":"Unbox Therapy","cat":"과학·기술","subInfo":"구독자 2,580만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":10,"name":"Brawl Stars","cat":"게임","subInfo":"구독자 2,680만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":11,"name":"FC Barcelona","cat":"스포츠","subInfo":"구독자 2,820만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":12,"name":"Zack D. Films","cat":"일상·브이로그","subInfo":"구독자 3,010만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":13,"name":"America's Got Talent","cat":"엔터","subInfo":"구독자 3,190만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":14,"name":"7clouds","cat":"음악","subInfo":"구독자 3,430만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":15,"name":"Alan Becker","cat":"영화·애니","subInfo":"구독자 3,470만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"}]}};
@@ -1333,29 +1321,7 @@ function toast(msg) {
   tmr = setTimeout(() => elToast.classList.remove("show"), 2000);
 }
 
-function renderAdBanner() {
-  return `
-    <div class="ad-banner">
-      <div class="ad-top">
-        <span class="ad-badge">쿠팡 파트너스</span>
-        <span class="ad-type">제휴 광고</span>
-      </div>
-      <div class="ad-grid">
-        <div class="ad-item">
-          <div class="ad-title">크리에이터 필수템 · DJI 무선 마이크</div>
-          <div class="ad-desc">야외·실내 촬영에서 목소리를 또렷하게 담아 주는 DJI 무선 마이크.</div>
-          <a class="ad-btn" href="https://link.coupang.com/a/jRYStmC34u" target="_blank" rel="noopener noreferrer sponsored" data-ad="1">DJI 마이크 보기 ↗</a>
-        </div>
-        <div class="ad-item">
-          <div class="ad-title">유튜브 촬영 입문 · 캐논 카메라 세트</div>
-          <div class="ad-desc">유튜브·브이로그 촬영을 시작할 때 살펴보기 좋은 캐논 카메라 세트.</div>
-          <a class="ad-btn" href="https://link.coupang.com/a/jRYZ29M8bY" target="_blank" rel="noopener noreferrer sponsored" data-ad="1">캐논 카메라 보기 ↗</a>
-        </div>
-      </div>
-      <div class="ad-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-    </div>
-  `;
-}
+let coupangBannerReady = false;
 
 function scope() {
   if (activeRegion === "global") {
@@ -1431,10 +1397,11 @@ function render() {
   const total = rows.length;
   const visible = rows;
   const [leftHead, rightHead] = TAB_LABEL[activeRegion][activeTab];
-  let html = `<div class="board-head"><span>${leftHead} · ${total}개</span><span>${rightHead}</span></div>`;
+  let headHtml = `<div class="board-head"><span>${leftHead} · ${total}개</span><span>${rightHead}</span></div>`;
+  const rowHtmls = [];
 
   if (total === 0) {
-    html += `<div style="padding:28px 16px;text-align:center;font-size:14px;color:var(--quiet);">조건에 맞는 항목이 없어요.</div>`;
+    headHtml += `<div style="padding:28px 16px;text-align:center;font-size:14px;color:var(--quiet);">조건에 맞는 항목이 없어요.</div>`;
   } else {
     visible.forEach((r, idx) => {
       const rankCls = r.rank === 1 ? "r1" : r.rank === 2 ? "r2" : r.rank === 3 ? "r3" : "";
@@ -1459,7 +1426,7 @@ function render() {
         const thumbHtml = thumb
           ? `<img class="thumb" src="${esc(thumb)}" alt="" width="86" height="48" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`
           : "";
-        html += `<a class="row has-link row-linked${thumb ? " has-thumb" : ""}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">
+        rowHtmls.push(`<a class="row has-link row-linked${thumb ? " has-thumb" : ""}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">
           <div class="rank-num ${rankCls}">${r.rank}</div>
           ${thumbHtml}
           <div class="ch-main">
@@ -1468,9 +1435,9 @@ function render() {
           </div>
           ${metricHtml}
           <span class="play-btn" aria-hidden="true">▶<span class="play-txt"> 보기</span></span>
-        </a>`;
+        </a>`);
       } else if (href) {
-        html += `<div class="row row-linked ch-income-row">
+        rowHtmls.push(`<div class="row row-linked ch-income-row">
           <div class="rank-num wide ${rankCls}">${r.rank}</div>
           <div class="ch-main">
             <a class="ch-name row-stretch" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${esc(r.name)}</a>
@@ -1479,27 +1446,27 @@ function render() {
           ${metricHtml}
           <span class="play-btn play-only" aria-hidden="true">▶</span>
           <button type="button" class="income-btn" data-income="${esc(r.name)}" aria-label="${esc(r.name)} 예상 수익 계산하기">수익</button>
-        </div>`;
+        </div>`);
       } else {
-        html += `<div class="row">
+        rowHtmls.push(`<div class="row">
           <div class="rank-num wide ${rankCls}">${r.rank}</div>
           <div class="ch-main">
             <div class="ch-name">${esc(r.name)}</div>
             ${metaHtml}
           </div>
           ${metricHtml}
-        </div>`;
-      }
-      if (showAd && idx === 4) {
-        html += renderAdBanner();
+        </div>`);
       }
     });
-    if (showAd && total < 5) {
-      html += renderAdBanner();
-    }
   }
 
-  elBoard.innerHTML = html;
+  // 순위 5위 아래에 상주 배너(#adBanner)를 끼워 넣는다. 목록 컨테이너 두 개만 다시 그리므로
+  // 배너(와 그 안의 쿠팡 파트너스 iframe)는 탭·필터·검색 전환 때도 그대로 유지된다 (재생성·중복 없음).
+  const AD_POS = 5;
+  document.getElementById("boardTop").innerHTML = headHtml + rowHtmls.slice(0, AD_POS).join("");
+  document.getElementById("boardBottom").innerHTML = rowHtmls.slice(AD_POS).join("");
+  const elAdBanner = document.getElementById("adBanner");
+  elAdBanner.hidden = !(showAd && coupangBannerReady && total > 0);
 }
 
 document.querySelectorAll(".region-btn").forEach(b => {
@@ -1544,19 +1511,19 @@ elAdToggle.addEventListener("click", () => {
   toast(next ? "수익 슬롯을 켰어요" : "수익 슬롯을 숨겼어요");
 });
 
-elBoard.addEventListener("click", e => {
-  const inc = e.target.closest("[data-income]");
-  if (inc) {
-    e.preventDefault();
-    e.stopPropagation();
-    openCalcFor(inc.dataset.income);
-    return;
-  }
-  if (!e.target.closest("[data-ad]")) return;
+function recordAdClick() {
   const next = getClicks() + 1;
   localStorage.setItem(LS_CLICKS, String(next));
   elStatClicks.textContent = next + "회";
   toast("광고 슬롯 클릭 (" + next + "회)");
+}
+
+elBoard.addEventListener("click", e => {
+  const inc = e.target.closest("[data-income]");
+  if (!inc) return;
+  e.preventDefault();
+  e.stopPropagation();
+  openCalcFor(inc.dataset.income);
 });
 
 // ===== 수익 계산기 =====
@@ -2095,6 +2062,32 @@ async function loadData() {
   }
 }
 
+// ===== 쿠팡 파트너스 다이나믹 배너(캐러셀) — 페이지당 정확히 1회만 초기화 =====
+// g.js는 document.write()를 쓰지 않고 <ins><iframe ...></ins>를 만들어 지정한 container에 appendChild한다.
+// 그래서 #coupangDynamicHost(HTML 상주 노드) 안에서 한 번만 실행하고, 탭·필터 전환 시 iframe을 옮기거나 다시 만들지 않는다.
+function initCoupangDynamicBanner() {
+  if (window.__coupangDynamicBannerInit) return;
+  window.__coupangDynamicBannerInit = true;
+  const host = document.getElementById("coupangDynamicHost");
+  const PC = window.PartnersCoupang;
+  if (!host || !PC || typeof PC.G !== "function") return; // g.js 차단·로드 실패 시 배너는 숨김 상태 유지
+  try {
+    new PC.G({
+      id: 1074070,
+      template: "carousel",
+      trackingCode: "AF2305147",
+      width: "680",
+      height: "140",
+      tsource: "",
+      container: host,
+      onClicked: recordAdClick
+    });
+    coupangBannerReady = host.querySelector("ins") !== null;
+  } catch (err) {
+    console.warn("Coupang Partners dynamic banner init failed:", err);
+  }
+}
+initCoupangDynamicBanner();
 loadData();
 </script>
 </body>
