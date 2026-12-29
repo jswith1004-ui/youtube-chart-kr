@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유튜브 차트 프로 — 국내 순위·급상승</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F2F4F7;
+    --fill-strong: #E4E7EC;
+    --text: #111214;
+    --quiet: #5E636B;
+    --faint: #8C929B;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --up: #D92D20;
+    --up-soft: #FEE4E2;
+    --ok: #067647;
+    --ok-soft: #DCFAE6;
+    --blue: #175CD3;
+    --blue-soft: #EFF8FF;
+    --amber: #B54708;
+    --amber-soft: #FEF0C7;
+    --radius-card: 20px;
+    --radius-sm: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0F1115;
+      --card: #191C22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --fill-strong: rgba(255, 255, 255, 0.13);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #787E8A;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --up: #F97066;
+      --up-soft: rgba(249, 112, 102, 0.16);
+      --ok: #47CD89;
+      --ok-soft: rgba(71, 205, 137, 0.14);
+      --blue: #53B1FD;
+      --blue-soft: rgba(83, 177, 253, 0.14);
+      --amber: #FEC84B;
+      --amber-soft: rgba(254, 200, 75, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #101828 0%, #1D2939 58%, #2E1919 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .hero-sub {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .live-pill {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-tile {
+    background: rgba(255, 255, 255, 0.11);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    min-width: 0;
+  }
+
+  .stat-k {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .stat-v {
+    margin-top: 3px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 6px;
+  }
+
+  .tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    height: 44px;
+    padding: 0 4px;
+    border-radius: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+
+  .tab:active { transform: scale(0.97); }
+  .tab.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 12px 16px;
+  }
+
+  .bar-copy { min-width: 0; }
+  .bar-title { font-size: 14px; font-weight: 600; }
+  .bar-desc { margin-top: 2px; font-size: 12px; color: var(--quiet); }
+
+  .switch {
+    appearance: none;
+    position: relative;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--fill-strong);
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 160ms ease-out;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    transition: transform 160ms ease-out;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .switch[aria-checked="true"] { background: var(--ok); }
+  .switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 13px;
+    height: 36px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .search-input {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 0 14px;
+  }
+  .search-input::placeholder { color: var(--faint); }
+  .search-input:focus { outline: 2px solid var(--key); }
+
+  .board {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .board-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 62px;
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--fill);
+  }
+
+  .rank-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rank-num.r1 { background: #FEF0C7; color: #B54708; }
+  .rank-num.r2 { background: #E4E7EC; color: #344054; }
+  .rank-num.r3 { background: #FEE4E2; color: #B42318; }
+
+  .ch-main { min-width: 0; }
+  .ch-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ch-meta {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cat-tag {
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .ch-metric {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .metric-val {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .metric-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--up);
+    background: var(--up-soft);
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .metric-sub.neutral {
+    color: var(--quiet);
+    background: var(--fill);
+  }
+
+  .ad-banner {
+    background: var(--amber-soft);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ad-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ad-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .ad-type {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .ad-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ad-desc {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .ad-btn {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    height: 40px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ad-btn:active { transform: scale(0.97); }
+
+  .biz-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .biz-card h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .biz-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 720px) {
+    .biz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .biz-box {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .biz-box strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .biz-box p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+
+  .source-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--faint);
+    text-align: center;
+    padding: 2px 8px 0;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(14px);
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    z-index: 20;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-row">
+      <div>
+        <h1>유튜브 차트 프로 (KR)</h1>
+        <p class="hero-sub" id="heroSub">Playboard × YouTube-Rank 스타일 한국 유튜브 순위 보드 · 2026-12-29 기준</p>
+      </div>
+      <span class="live-pill" id="livePill">매시간 자동 갱신</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-tile">
+        <div class="stat-k">인기 영상 1위</div>
+        <div class="stat-v" id="statTopVideo">ILLIT 319만</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-k">구독자 1위</div>
+        <div class="stat-v" id="statTopSubs">김프로KIMPRO 1.36억</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-k">광고 슬롯 클릭</div>
+        <div class="stat-v" id="statClicks">0회</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabs" role="tablist" aria-label="순위 기준">
+    <button type="button" class="tab active" data-tab="videos">실시간 영상</button>
+    <button type="button" class="tab" data-tab="daily">일간 조회</button>
+    <button type="button" class="tab" data-tab="subs">구독자</button>
+    <button type="button" class="tab" data-tab="rising">급상승</button>
+  </section>
+
+  <section class="bar">
+    <div class="bar-copy">
+      <div class="bar-title">추천·광고 슬롯 표시</div>
+      <div class="bar-desc">순위 5위 아래 추천 배너(쿠팡 파트너스·애드센스)를 켜고 끌 수 있어요.</div>
+    </div>
+    <button type="button" class="switch" id="adToggle" role="switch" aria-checked="true" aria-label="수익 슬롯 표시"></button>
+  </section>
+
+  <section class="filters">
+    <div class="chips" id="chips">
+      <button type="button" class="chip active" data-cat="전체">전체</button>
+      <button type="button" class="chip" data-cat="엔터·쇼츠">엔터·쇼츠</button>
+      <button type="button" class="chip" data-cat="음악">음악</button>
+      <button type="button" class="chip" data-cat="뉴스">뉴스</button>
+      <button type="button" class="chip" data-cat="게임·라이프">게임·라이프</button>
+      <button type="button" class="chip" data-cat="광고·브랜드">광고·브랜드</button>
+    </div>
+    <input type="search" class="search-input" id="searchInput" placeholder="채널명 검색 (예: 김프로, BTS, 햄지, YTN)" aria-label="채널명 검색">
+  </section>
+
+  <section class="board" id="board"></section>
+
+  <section class="biz-card">
+    <h2>데이터·운영 안내</h2>
+    <div class="biz-grid">
+      <div class="biz-box">
+        <strong>1. 인기 영상 순위</strong>
+        <p>YouTube Data API v3 인기 영상(대한민국) 기준이며, API가 연결되면 매시간 정각에 자동으로 갱신됩니다. 연결 전에는 최근 공개 집계 스냅샷을 보여 줍니다.</p>
+      </div>
+      <div class="biz-box">
+        <strong>2. 구독자·일간 조회·급상승</strong>
+        <p>Playboard, youtube-rank 등 공개 집계를 바탕으로 만든 스냅샷이며, 하루 단위로 참고하는 용도입니다.</p>
+      </div>
+      <div class="biz-box">
+        <strong>3. 광고·제휴 고지</strong>
+        <p>이 사이트는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 광고 슬롯에는 Google AdSense 광고가 게재될 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="source-note" id="sourceNote">
+    데이터 출처: YouTube Data API v3 (인기 영상), youtube-rank.com, playboard.co, kurve.gg, virev.ai 공개 집계 (2026-12-27~29 스냅샷).<br>
+    인기 영상 순위는 매시간 자동 갱신되며, 나머지 탭은 최근 스냅샷입니다.
+  </div>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// 2026-12-29 공개 집계 스냅샷 — data.json 로딩 실패 시 기본 데이터(fallback)로 사용
+const DEFAULT_DATA = {
+  videos: [
+    { rank: 1, name: "ILLIT '체포하겠어' ENCORE in JAPAN", cat: "음악", subInfo: "ILLIT · 12/27 업로드", val: "319만", delta: "NEW", neutral: false },
+    { rank: 2, name: "8년째 월급이 동결된 40대, 16년 공장생활의 끝", cat: "엔터·쇼츠", subInfo: "퇴근남유경우 · 12/28 업로드", val: "307만", delta: "NEW", neutral: false },
+    { rank: 3, name: "충격 그 자체.. 마이스 16화 리뷰", cat: "엔터·쇼츠", subInfo: "욘니와치애 · 12/27 업로드", val: "299만", delta: "▲591", neutral: false },
+    { rank: 4, name: "북한군 부상군인 폭증?...이례적 움직임 [자막뉴스]", cat: "뉴스", subInfo: "YTN · 12/28 업로드", val: "187만", delta: "NEW", neutral: false },
+    { rank: 5, name: "Cookie Live - InfinitePizza World!", cat: "게임·라이프", subInfo: "Cookie World · 12/27 LIVE", val: "175만", delta: "▲741", neutral: false },
+    { rank: 6, name: "ROSÉ & Bruno Mars - APT. (Official MV)", cat: "음악", subInfo: "ROSÉ · 롱런 인기", val: "159만", delta: "유지", neutral: true },
+    { rank: 7, name: "[LIVE] 경북대학교 학생총회 현장 생중계", cat: "뉴스", subInfo: "매일신문 · 12/29 LIVE", val: "159만", delta: "LIVE", neutral: false },
+    { rank: 8, name: "Taste of Wonder, K-Heritage", cat: "광고·브랜드", subInfo: "한국농수산식품유통공사 · 12/07", val: "1,031만", delta: "캠페인", neutral: true },
+    { rank: 9, name: "코리아 프리미엄 K-브랜드 인증 with 아일릿", cat: "광고·브랜드", subInfo: "지식재산처 · 12/07", val: "831만", delta: "캠페인", neutral: true },
+    { rank: 10, name: "2026 Seoul Winter Festival 안내", cat: "광고·브랜드", subInfo: "Seoul City · 11/23", val: "281만", delta: "캠페인", neutral: true }
+  ],
+  subs: [
+    { rank: 1, name: "김프로KIMPRO", cat: "엔터·쇼츠", subInfo: "총 조회수 1,604억 회", val: "1.36억", delta: "+100만", neutral: false },
+    { rank: 2, name: "BLACKPINK", cat: "음악", subInfo: "총 조회수 434억 회", val: "1.02억", delta: "+25만", neutral: false },
+    { rank: 3, name: "BANGTANTV (BTS)", cat: "음악", subInfo: "총 조회수 303억 회", val: "8,690만", delta: "+20만", neutral: false },
+    { rank: 4, name: "HYBE LABELS", cat: "음악", subInfo: "총 조회수 516억 회", val: "8,360만", delta: "+10만", neutral: false },
+    { rank: 5, name: "CuRe 구래", cat: "엔터·쇼츠", subInfo: "2021년 개설 · 엔터", val: "3,540만", delta: "+10만", neutral: false },
+    { rank: 6, name: "SMTOWN", cat: "음악", subInfo: "총 조회수 349억 회", val: "3,390만", delta: "보합", neutral: true },
+    { rank: 7, name: "JYP Entertainment", cat: "음악", subInfo: "총 조회수 288억 회", val: "3,240만", delta: "보합", neutral: true },
+    { rank: 8, name: "승비니 Seungbini", cat: "엔터·쇼츠", subInfo: "쇼츠·코미디", val: "3,080만", delta: "보합", neutral: true },
+    { rank: 9, name: "GH'S", cat: "게임·라이프", subInfo: "총 조회수 308억 회", val: "2,840만", delta: "+10만", neutral: false },
+    { rank: 10, name: "ToyPuddingTV", cat: "게임·라이프", subInfo: "취미·라이프", val: "2,750만", delta: "보합", neutral: true }
+  ],
+  rising: [
+    { rank: 1, name: "ILLIT", cat: "음악", subInfo: "구독자 846만 명", val: "+2.3%", delta: "+19만", neutral: false },
+    { rank: 2, name: "Hearts2Hearts", cat: "음악", subInfo: "구독자 481만 명", val: "+2.3%", delta: "+11만", neutral: false },
+    { rank: 3, name: "CORTIS", cat: "엔터·쇼츠", subInfo: "구독자 862만 명", val: "+1.9%", delta: "+16만", neutral: false },
+    { rank: 4, name: "소맥거핀", cat: "게임·라이프", subInfo: "구독자 1,140만 명", val: "+0.9%", delta: "+10만", neutral: false },
+    { rank: 5, name: "팀일루션 노성율", cat: "게임·라이프", subInfo: "구독자 1,190만 명", val: "+0.8%", delta: "+10만", neutral: false },
+    { rank: 6, name: "김프로KIMPRO", cat: "엔터·쇼츠", subInfo: "구독자 1.36억 명", val: "+0.7%", delta: "+100만", neutral: false },
+    { rank: 7, name: "[햄지]Hamzy", cat: "게임·라이프", subInfo: "구독자 1,430만 명", val: "+0.7%", delta: "+10만", neutral: false },
+    { rank: 8, name: "핑크퐁", cat: "엔터·쇼츠", subInfo: "구독자 1,690만 명", val: "+0.6%", delta: "+10만", neutral: false },
+    { rank: 9, name: "보겸TV", cat: "엔터·쇼츠", subInfo: "구독자 1,870만 명", val: "+0.5%", delta: "+10만", neutral: false },
+    { rank: 10, name: "BANGTANTV", cat: "음악", subInfo: "구독자 8,690만 명", val: "+0.2%", delta: "+20만", neutral: false }
+  ],
+  daily: [
+    { rank: 1, name: "김프로KIMPRO", cat: "엔터·쇼츠", subInfo: "좋아요 115K · 일간", val: "2,988만", delta: "1위", neutral: false },
+    { rank: 2, name: "YTN", cat: "뉴스", subInfo: "좋아요 67K · 실시간", val: "2,139만", delta: "LIVE 강세", neutral: false },
+    { rank: 3, name: "MBCNEWS", cat: "뉴스", subInfo: "좋아요 77K · 일간", val: "1,523만", delta: "상위 유지", neutral: true },
+    { rank: 4, name: "JTBC News", cat: "뉴스", subInfo: "좋아요 72K · 일간", val: "1,208만", delta: "상승", neutral: false },
+    { rank: 5, name: "KNN NEWS", cat: "뉴스", subInfo: "좋아요 112K · 일간", val: "1,033만", delta: "상승", neutral: false },
+    { rank: 6, name: "SBS 뉴스", cat: "뉴스", subInfo: "좋아요 47K · 일간", val: "997만", delta: "보합", neutral: true },
+    { rank: 7, name: "채널A News", cat: "뉴스", subInfo: "좋아요 93K · 일간", val: "965만", delta: "보합", neutral: true },
+    { rank: 8, name: "ILLIT", cat: "음악", subInfo: "좋아요 321K · 일간", val: "656만", delta: "급등", neutral: false },
+    { rank: 9, name: "KBS News", cat: "뉴스", subInfo: "좋아요 33K · 일간", val: "631만", delta: "보합", neutral: true },
+    { rank: 10, name: "뉴스TVCHOSUN", cat: "뉴스", subInfo: "좋아요 83K · 일간", val: "551만", delta: "상승", neutral: false }
+  ]
+};
+
+const TAB_LABEL = {
+  videos: ["유튜브 인기 영상 TOP 10 (대한민국)", "조회수 / 급등"],
+  subs: ["구독자 기준 국내 TOP 10", "구독자 / 최근 증감"],
+  rising: ["증가율 기준 급상승 TOP 10", "증가율 / 증감 인원"],
+  daily: ["일간 채널 조회수 TOP 10 (Playboard)", "일간 조회 / 추세"]
+};
+
+let DATA = DEFAULT_DATA;
+let dataMeta = { updated_at: "2026-12-29T00:00:00+09:00", kind: "snapshot" };
+
+function esc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+let activeTab = sessionStorage.getItem("ytchart_tab") || "videos";
+let activeCat = sessionStorage.getItem("ytchart_cat") || "전체";
+let query = "";
+
+const LS_AD = "ytchart_show_ad";
+const LS_CLICKS = "ytchart_ad_clicks";
+
+function getShowAd() {
+  const v = localStorage.getItem(LS_AD);
+  return v === null ? true : v === "1";
+}
+function getClicks() {
+  return parseInt(localStorage.getItem(LS_CLICKS) || "0", 10) || 0;
+}
+
+const elBoard = document.getElementById("board");
+const elAdToggle = document.getElementById("adToggle");
+const elStatClicks = document.getElementById("statClicks");
+const elSearch = document.getElementById("searchInput");
+const elToast = document.getElementById("toast");
+let tmr = null;
+
+function toast(msg) {
+  elToast.textContent = msg;
+  elToast.classList.add("show");
+  clearTimeout(tmr);
+  tmr = setTimeout(() => elToast.classList.remove("show"), 2000);
+}
+
+function renderAdBanner() {
+  return `
+    <div class="ad-banner">
+      <div class="ad-top">
+        <span class="ad-badge">추천·광고 슬롯</span>
+        <span class="ad-type">쿠팡 파트너스 / 애드센스</span>
+      </div>
+      <div class="ad-title">크리에이터 입문 필수템 · 핀마이크 & 미니 조명 BEST</div>
+      <div class="ad-desc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 광고 영역에는 Google AdSense 광고가 게재될 수 있습니다.</div>
+      <button type="button" class="ad-btn" data-ad="1">추천 장비 보러가기</button>
+    </div>
+  `;
+}
+
+function render() {
+  const showAd = getShowAd();
+  elAdToggle.setAttribute("aria-checked", showAd ? "true" : "false");
+  elStatClicks.textContent = getClicks() + "회";
+
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+  document.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat));
+
+  const q = query.trim().toLowerCase();
+  const rows = (DATA[activeTab] || []).filter(r => {
+    if (activeCat !== "전체" && r.cat !== activeCat) return false;
+    if (q && !(r.name + " " + r.cat + " " + r.subInfo).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const [leftHead, rightHead] = TAB_LABEL[activeTab];
+  let html = `<div class="board-head"><span>${leftHead}</span><span>${rightHead}</span></div>`;
+
+  if (rows.length === 0) {
+    html += `<div style="padding:28px 16px;text-align:center;font-size:14px;color:var(--quiet);">조건에 맞는 채널이 없어요.</div>`;
+  } else {
+    rows.forEach((r, idx) => {
+      const rankCls = r.rank === 1 ? "r1" : r.rank === 2 ? "r2" : r.rank === 3 ? "r3" : "";
+      html += `
+        <div class="row">
+          <div class="rank-num ${rankCls}">${r.rank}</div>
+          <div class="ch-main">
+            <div class="ch-name">${esc(r.name)}</div>
+            <div class="ch-meta">
+              <span class="cat-tag">${esc(r.cat)}</span>
+              <span>${esc(r.subInfo)}</span>
+            </div>
+          </div>
+          <div class="ch-metric">
+            <div class="metric-val">${esc(r.val)}</div>
+            <div class="metric-sub ${r.neutral ? "neutral" : ""}">${esc(r.delta)}</div>
+          </div>
+        </div>
+      `;
+      if (showAd && idx === 4) {
+        html += renderAdBanner();
+      }
+    });
+    if (showAd && rows.length < 5) {
+      html += renderAdBanner();
+    }
+  }
+
+  elBoard.innerHTML = html;
+}
+
+document.querySelectorAll(".tab").forEach(b => {
+  b.addEventListener("click", () => {
+    activeTab = b.dataset.tab;
+    sessionStorage.setItem("ytchart_tab", activeTab);
+    render();
+  });
+});
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  activeCat = b.dataset.cat;
+  sessionStorage.setItem("ytchart_cat", activeCat);
+  render();
+});
+
+elSearch.addEventListener("input", e => {
+  query = e.target.value;
+  render();
+});
+
+elAdToggle.addEventListener("click", () => {
+  const next = !getShowAd();
+  localStorage.setItem(LS_AD, next ? "1" : "0");
+  render();
+  toast(next ? "수익 슬롯을 켰어요" : "수익 슬롯을 숨겼어요");
+});
+
+elBoard.addEventListener("click", e => {
+  if (!e.target.closest("[data-ad]")) return;
+  const next = getClicks() + 1;
+  localStorage.setItem(LS_CLICKS, String(next));
+  elStatClicks.textContent = next + "회";
+  toast("광고 슬롯 클릭 (" + next + "회)");
+});
+
+function fmtUpdated(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  const parts = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  }).formatToParts(d);
+  const g = t => (parts.find(p => p.type === t) || {}).value || "";
+  return `${g("year")}-${g("month")}-${g("day")} ${g("hour")}:${g("minute")} KST`;
+}
+
+function applyMeta(isFallback) {
+  const up = fmtUpdated(dataMeta.updated_at);
+  document.getElementById("heroSub").textContent =
+    "Playboard × YouTube-Rank 스타일 한국 유튜브 순위 보드 · " + (up ? up + " 기준" : "최근 집계 기준");
+  document.getElementById("livePill").textContent = isFallback ? "최근 스냅샷" : "매시간 자동 갱신";
+  const vTop = (DATA.videos || [])[0];
+  const sTop = (DATA.subs || [])[0];
+  document.getElementById("statTopVideo").textContent = vTop ? vTop.name.slice(0, 12) + " " + vTop.val : "-";
+  document.getElementById("statTopSubs").textContent = sTop ? sTop.name + " " + sTop.val : "-";
+}
+
+function normalizeData(json) {
+  if (!json || typeof json !== "object") return null;
+  const out = {};
+  for (const k of ["videos", "daily", "subs", "rising"]) {
+    if (!Array.isArray(json[k])) return null;
+    out[k] = json[k].filter(r => r && typeof r === "object").map((r, i) => ({
+      rank: Number(r.rank) || i + 1,
+      name: String(r.name == null ? "" : r.name),
+      cat: String(r.cat == null ? "기타" : r.cat),
+      subInfo: String(r.subInfo == null ? "" : r.subInfo),
+      val: String(r.val == null ? "" : r.val),
+      delta: String(r.delta == null ? "" : r.delta),
+      neutral: !!r.neutral
+    }));
+  }
+  return out;
+}
+
+async function loadData() {
+  // 1) 내장 2026-12-29 스냅샷으로 먼저 그림 (fallback)
+  applyMeta(true);
+  render();
+  // 2) data.json 이 있으면 불러와 교체 (매시간 Actions가 갱신)
+  try {
+    const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+    const norm = normalizeData(json);
+    if (!norm) throw new Error("invalid data.json");
+    DATA = norm;
+    dataMeta = { updated_at: json.updated_at || json.videos_updated_at || "", kind: "live" };
+    applyMeta(false);
+    render();
+  } catch (e) {
+    // data.json 로딩 실패 → 내장 스냅샷 유지
+    applyMeta(true);
+    render();
+  }
+}
+
+loadData();
+</script>
+</body>
+</html>
