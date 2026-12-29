@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>유튜브 차트 프로 — 한국·전세계 유튜브 조회수·구독자 순위 TOP 100</title>
-<meta name="description" content="한국과 전세계 유튜브 일간 인기 영상, 일간 채널 조회수, 구독자 순위, 급상승 채널을 한 화면에서 최대 100위까지 확인하세요. 유튜브 썸네일·좋아요 수·유튜브 바로 보기 링크 제공 (2026-12-29 집계).">
-<meta name="keywords" content="유튜브 차트, 유튜브 순위, 유튜브 구독자 순위, 유튜브 조회수 순위, 유튜브 급상승, 유튜브 인기 영상, 유튜브 TOP 100, 전세계 유튜브 순위, YouTube chart, 유튜브 랭킹">
+<title>유튜브 차트 프로 — 한국·전세계 유튜브 영상 조회수 순위 (일간·급상승·수익계산기)</title>
+<meta name="description" content="한국과 전세계 유튜브 일간 인기 영상, 일간 채널 조회수, 구독자 순위, 급상승 채널을 한 화면에서 최대 100위까지 확인하고, 채널별 예상 광고 수익까지 계산해 보세요. 유튜브 썸네일·좋아요 수·유튜브 바로 보기 링크 제공 (2026-12-29 집계).">
+<meta name="keywords" content="유튜브 차트, 유튜브 순위, 유튜브 구독자 순위, 유튜브 조회수 순위, 유튜브 급상승, 유튜브 인기 영상, 유튜브 수익 계산기, 유튜브 예상 수익, 유튜브 RPM, 유튜브 TOP 100, 전세계 유튜브 순위, YouTube chart, 유튜브 랭킹">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#101828">
 <link rel="canonical" href="https://jswith1004-ui.github.io/youtube-chart-kr/">
-<meta property="og:title" content="유튜브 차트 프로 — 한국·전세계 유튜브 순위 TOP 100">
-<meta property="og:description" content="한국·전세계 유튜브 일간 인기 영상·채널 조회수·구독자·급상승 순위를 최대 100위까지. 썸네일과 좋아요 수, 유튜브 바로 보기까지 한 화면에.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta property="og:title" content="유튜브 차트 프로 — 한국·전세계 유튜브 영상 조회수 순위 (일간·급상승·수익계산기)">
+<meta property="og:description" content="한국·전세계 유튜브 일간 인기 영상·채널 조회수·구독자·급상승 순위를 최대 100위까지. 채널별 예상 광고 수익 계산기까지 한 화면에.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jswith1004-ui.github.io/youtube-chart-kr/">
 <meta property="og:site_name" content="유튜브 차트 프로">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="유튜브 차트 프로 — 한국·전세계 유튜브 순위 TOP 100">
-<meta name="twitter:description" content="한국·전세계 유튜브 일간 인기 영상·채널 조회수·구독자·급상승 순위를 최대 100위까지.">
+<meta name="twitter:title" content="유튜브 차트 프로 — 한국·전세계 유튜브 영상 조회수 순위 (일간·급상승·수익계산기)">
+<meta name="twitter:description" content="한국·전세계 유튜브 일간 인기 영상·채널 조회수·구독자·급상승 순위와 채널별 예상 광고 수익 계산기.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,6 +81,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
 
   body {
     margin: 0;
@@ -118,6 +120,20 @@
     align-items: flex-start;
     gap: 12px;
   }
+
+  .hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .hero-logo {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .hero-title-text { min-width: 0; }
 
   .hero h1 {
     margin: 0;
@@ -206,7 +222,7 @@
 
   .tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 5px;
     background: var(--card);
     border-radius: var(--radius-card);
@@ -222,7 +238,9 @@
     font-size: 12px;
     font-weight: 700;
     height: 44px;
-    padding: 0 4px;
+    padding: 0 2px;
+    min-width: 0;
+    letter-spacing: -0.025em;
     border-radius: 14px;
     cursor: pointer;
     white-space: nowrap;
@@ -522,6 +540,360 @@
     text-decoration: underline;
   }
 
+  /* ===== 수익 계산기 ===== */
+  .calc-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .calc-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .calc-head p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+
+  .calc-search { position: relative; }
+  .calc-search .search-input { background: var(--fill); }
+  .calc-suggest {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: var(--card);
+    border: 1px solid var(--fill-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 12px 28px rgba(16, 24, 40, 0.16);
+    z-index: 30;
+    overflow: hidden;
+    display: none;
+  }
+  .calc-suggest.show { display: block; }
+  .sug-item {
+    appearance: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    min-height: 48px;
+    font-family: inherit;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .sug-item + .sug-item { border-top: 1px solid var(--fill); }
+  .sug-item:hover, .sug-item:active { background: var(--fill); }
+  .sug-main { min-width: 0; flex: 1; }
+  .sug-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sug-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sug-reg {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .sug-empty {
+    padding: 14px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--quiet);
+    text-align: center;
+  }
+
+  .calc-channel {
+    display: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--blue-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .calc-channel.show { display: flex; }
+  .calc-channel-main { min-width: 0; }
+  .calc-channel-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .calc-channel-meta {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .calc-clear {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 2px;
+    min-height: 32px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .calc-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .calc-label .calc-hint {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--faint);
+    text-align: right;
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 4px;
+  }
+  .seg button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    height: 42px;
+    padding: 0 4px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 140ms ease-out, color 140ms ease-out;
+  }
+  .seg button.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.14);
+  }
+  .seg-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 380px) {
+    .seg-2col { grid-template-columns: 1fr; }
+  }
+
+  .calc-views-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+  }
+  .calc-views-wrap:focus-within { outline: 2px solid var(--key); }
+  .calc-views-wrap input {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    height: 48px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+  .calc-views-wrap input:focus { outline: none; }
+  .calc-views-unit {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .preset-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .preset {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .preset:active { background: var(--fill-strong); }
+
+  .rpm-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rpm-line {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 82px;
+    align-items: center;
+    gap: 8px;
+  }
+  .rpm-line label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .rpm-line output {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .rpm-line input[type="range"] {
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    accent-color: var(--key);
+  }
+
+  .calc-results {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .calc-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .calc-res {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    min-width: 0;
+  }
+  .calc-res.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .calc-res-k {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.72;
+  }
+  .calc-res-v {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .calc-res-usd {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.68;
+    min-height: 14px;
+  }
+  .calc-disclaimer {
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--quiet);
+    background: var(--amber-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .calc-disclaimer strong { color: var(--amber); }
+  .calc-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--faint);
+  }
+
+  /* 순위 행의 '수익' 버튼 (행 전체는 유튜브 검색 링크) */
+  .row.ch-income-row {
+    position: relative;
+    grid-template-columns: 34px minmax(0, 1fr) auto auto auto;
+    gap: 6px;
+    padding: 12px 10px 12px 14px;
+    min-height: 62px;
+  }
+  .row.ch-income-row .row-stretch {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .row.ch-income-row .row-stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .row.ch-income-row .play-btn { pointer-events: none; }
+  .income-btn {
+    appearance: none;
+    border: none;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .income-btn:active { transform: scale(0.96); }
+
   .ad-banner {
     background: var(--amber-soft);
     padding: 14px 16px;
@@ -639,6 +1011,17 @@
 
   @media (max-width: 480px) {
     .hero h1 { font-size: 21px; }
+    .tab { font-size: 11px; }
+    .row.ch-income-row {
+      grid-template-columns: 24px minmax(0, 1fr) auto auto auto;
+      gap: 5px;
+      padding: 10px 8px 10px 10px;
+    }
+    .row.ch-income-row .rank-num { width: 24px; height: 26px; font-size: 11px; border-radius: 7px; }
+    .row.ch-income-row .play-btn { min-width: 30px; height: 32px; padding: 0 7px; }
+    .row.ch-income-row .income-btn { height: 32px; padding: 0 7px; }
+    .row.ch-income-row .ch-name { font-size: 14px; }
+    .row.ch-income-row .metric-val { font-size: 14px; }
     .row.has-link.has-thumb {
       grid-template-columns: 22px 68px minmax(0, 1fr) auto auto;
       gap: 7px;
@@ -659,9 +1042,12 @@
 <div class="wrap">
   <section class="hero">
     <div class="hero-row">
-      <div>
-        <h1>유튜브 차트 프로 <span id="regionLabel" style="font-size:15px;opacity:.8;">한국 (KR)</span></h1>
-        <p class="hero-sub" id="heroSub">한국·전세계 유튜브 조회수·구독자 순위 보드 · 2026-12-29 기준</p>
+      <div class="hero-brand">
+        <img class="hero-logo" src="./favicon.svg" alt="유튜브 차트 프로 로고" width="40" height="40">
+        <div class="hero-title-text">
+          <h1>유튜브 차트 프로 <span id="regionLabel" style="font-size:15px;opacity:.8;">한국 (KR)</span></h1>
+          <p class="hero-sub" id="heroSub">한국·전세계 유튜브 조회수·구독자 순위 보드 · 2026-12-29 기준</p>
+        </div>
       </div>
       <span class="live-pill" id="livePill">최근 스냅샷</span>
     </div>
@@ -681,19 +1067,20 @@
     </div>
   </section>
 
-  <section class="region" role="tablist" aria-label="지역 전환">
+  <section class="region" id="regionSec" role="tablist" aria-label="지역 전환">
     <button type="button" class="region-btn active" data-region="kr" role="tab" aria-selected="true">한국 <span class="region-en">KR</span></button>
     <button type="button" class="region-btn" data-region="global" role="tab" aria-selected="false">전세계 <span class="region-en">Global</span></button>
   </section>
 
   <section class="tabs" role="tablist" aria-label="순위 기준">
-    <button type="button" class="tab active" data-tab="videos">실시간 영상</button>
-    <button type="button" class="tab" data-tab="daily">일간 조회</button>
-    <button type="button" class="tab" data-tab="subs">구독자</button>
-    <button type="button" class="tab" data-tab="rising">급상승</button>
+    <button type="button" class="tab active" data-tab="videos" role="tab" aria-selected="true">실시간 영상</button>
+    <button type="button" class="tab" data-tab="daily" role="tab" aria-selected="false">일간 조회</button>
+    <button type="button" class="tab" data-tab="subs" role="tab" aria-selected="false">구독자</button>
+    <button type="button" class="tab" data-tab="rising" role="tab" aria-selected="false">급상승</button>
+    <button type="button" class="tab" data-tab="calc" role="tab" aria-selected="false">수익 계산기</button>
   </section>
 
-  <section class="bar">
+  <section class="bar" id="adBar">
     <div class="bar-copy">
       <div class="bar-title">추천·광고 슬롯 표시</div>
       <div class="bar-desc">순위 5위 아래 추천 배너(쿠팡 파트너스·애드센스)를 켜고 끌 수 있어요.</div>
@@ -701,12 +1088,102 @@
     <button type="button" class="switch" id="adToggle" role="switch" aria-checked="true" aria-label="수익 슬롯 표시"></button>
   </section>
 
-  <section class="filters">
+  <section class="filters" id="filtersSec">
     <div class="chips" id="chips"></div>
     <input type="search" class="search-input" id="searchInput" placeholder="채널·영상 검색 (예: 김프로, BTS, YTN, MrBeast)" aria-label="채널·영상 검색">
   </section>
 
   <section class="board" id="board"></section>
+
+  <section class="calc-card" id="calcPanel" hidden>
+    <div class="calc-head">
+      <h2>채널 수익 계산기</h2>
+      <p>채널을 검색해 실제 일간 조회수로 예상 광고 수익을 계산하거나, 조회수를 직접 입력해 계산해 보세요.</p>
+    </div>
+
+    <div class="calc-search">
+      <input type="search" class="search-input" id="calcSearch" placeholder="채널 검색 (예: 김프로, ILLIT, YTN, BTS, MrBeast)" aria-label="수익 계산할 채널 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="calcSuggest">
+      <div class="calc-suggest" id="calcSuggest" role="listbox"></div>
+    </div>
+
+    <div class="calc-channel" id="calcChannel">
+      <div class="calc-channel-main">
+        <div class="calc-channel-name" id="calcChannelName"></div>
+        <div class="calc-channel-meta" id="calcChannelMeta"></div>
+      </div>
+      <button type="button" class="calc-clear" id="calcClear">해제</button>
+    </div>
+
+    <div class="seg-2col">
+      <div class="calc-field">
+        <div class="calc-label"><span>영상 포맷</span></div>
+        <div class="seg" id="calcFormat" role="group" aria-label="영상 포맷">
+          <button type="button" data-format="long" class="active" aria-pressed="true">롱폼</button>
+          <button type="button" data-format="short" aria-pressed="false">쇼츠</button>
+        </div>
+      </div>
+      <div class="calc-field">
+        <div class="calc-label"><span>시청 지역</span></div>
+        <div class="seg" id="calcRegion" role="group" aria-label="시청 지역">
+          <button type="button" data-cregion="kr" class="active" aria-pressed="true">한국 (KR)</button>
+          <button type="button" data-cregion="global" aria-pressed="false">해외·영어권 (Global)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-field">
+      <div class="calc-label"><span>1,000회 재생당 광고 수익 (RPM)</span><span class="calc-hint" id="calcRpmHint">롱폼 · 한국 기본값</span></div>
+      <div class="rpm-row">
+        <div class="rpm-line">
+          <label for="rpmLow">최소 RPM</label>
+          <input type="range" id="rpmLow" min="0" max="20000" step="100" value="1500" aria-label="최소 RPM">
+          <output id="rpmLowOut" for="rpmLow">₩1,500</output>
+        </div>
+        <div class="rpm-line">
+          <label for="rpmHigh">최대 RPM</label>
+          <input type="range" id="rpmHigh" min="0" max="20000" step="100" value="4000" aria-label="최대 RPM">
+          <output id="rpmHighOut" for="rpmHigh">₩4,000</output>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-field">
+      <div class="calc-label"><span>일간 조회수</span><span class="calc-hint">유튜브 스튜디오 조회수 기준</span></div>
+      <div class="calc-views-wrap">
+        <input type="text" id="calcViews" inputmode="numeric" placeholder="예: 1,000,000" aria-label="일간 조회수" autocomplete="off">
+        <span class="calc-views-unit">회 / 일</span>
+      </div>
+      <div class="preset-row" id="calcPresets">
+        <button type="button" class="preset" data-views="10000">1만</button>
+        <button type="button" class="preset" data-views="100000">10만</button>
+        <button type="button" class="preset" data-views="1000000">100만</button>
+        <button type="button" class="preset" data-views="10000000">1,000만</button>
+      </div>
+      <div class="calc-note" id="calcViewsNote">채널을 선택하면 확보된 일간 조회수가 자동으로 입력됩니다. 월간 조회수밖에 모른다면 30으로 나눈 값을 입력하세요.</div>
+    </div>
+
+    <div class="calc-results" aria-live="polite">
+      <div class="calc-res primary">
+        <div class="calc-res-k">일간 예상 광고 수익</div>
+        <div class="calc-res-v" id="resDay">—</div>
+        <div class="calc-res-usd" id="resDayUsd"></div>
+      </div>
+      <div class="calc-res">
+        <div class="calc-res-k">월간 (×30)</div>
+        <div class="calc-res-v" id="resMonth">—</div>
+        <div class="calc-res-usd" id="resMonthUsd"></div>
+      </div>
+      <div class="calc-res">
+        <div class="calc-res-k">연간 (×365)</div>
+        <div class="calc-res-v" id="resYear">—</div>
+        <div class="calc-res-usd" id="resYearUsd"></div>
+      </div>
+    </div>
+
+    <div class="calc-disclaimer">
+      <strong>참고</strong> · 예상 수익 = 일간 조회수 ÷ 1,000 × RPM. 환율은 1 USD ≈ 1,400원 참고치이며, 실제 유튜브 수익은 국가·주제·시청지속시간·광고 단가에 따라 크게 달라질 수 있습니다. 광고 수익만 반영한 추정치입니다.
+    </div>
+  </section>
 
   <section class="biz-card">
     <h2>데이터·운영 안내</h2>
@@ -728,7 +1205,7 @@
 
   <div class="source-note" id="sourceNote">
     데이터 출처: playboard.co 일간 영상·채널 차트(한국/전세계), youtube-rank.com 국내 구독자·급상승, worldtopvideo.unclepony.com 전세계 구독자 TOP 100 (2026-12-29 스냅샷), YouTube 영상 페이지 좋아요 수.<br>
-    영상 탭은 조회수 높은 순으로 정렬되며, 행을 누르면 유튜브 영상이 새 탭으로 바로 열립니다. 전체 순위는 탭마다 최대 100위까지 '더 보기'로 확장됩니다.
+    영상 탭은 조회수 높은 순으로 정렬되며, 행을 누르면 유튜브 영상이 새 탭으로 바로 열립니다. 전체 순위(최대 100위)는 한 화면에 모두 표시됩니다.
   </div>
 
 </div>
@@ -740,7 +1217,7 @@
 const DEFAULT_DATA = {"videos":[{"rank":1,"name":"Taste of Wonder, K-Heritage","cat":"광고·브랜드","subInfo":"한국농수산식품유통공사 · 12/7 공개","val":"1,031만","delta":"유지","neutral":true,"views":10312151,"totalViews":135196236,"likes":183,"videoId":"9kENSUfxfIE","url":"https://www.youtube.com/watch?v=9kENSUfxfIE","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":2,"name":"Taste of Wonder, K-Fresh","cat":"광고·브랜드","subInfo":"한국농수산식품유통공사 · 12/7 공개","val":"918만","delta":"유지","neutral":true,"views":9177800,"totalViews":107718328,"likes":304,"videoId":"A5-8yPscaFY","url":"https://www.youtube.com/watch?v=A5-8yPscaFY","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":3,"name":"코리아 프리미엄을 지키는 약속, K-브랜드 정부인증 with 아일릿(ILLIT)","cat":"광고·브랜드","subInfo":"지식재산처 · 12/7 공개","val":"831만","delta":"유지","neutral":true,"views":8306800,"totalViews":148550977,"likes":3809,"videoId":"XmditghXbdQ","url":"https://www.youtube.com/watch?v=XmditghXbdQ","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":4,"name":"iON | 2026 iON Brand Film_Quietness (15s) | Hankook Tire","cat":"광고·브랜드","subInfo":"Hankook Tire Global · 11/18 공개","val":"582만","delta":"유지","neutral":true,"views":5819892,"totalViews":187584888,"likes":178,"videoId":"JIsnTzkB_OE","url":"https://www.youtube.com/watch?v=JIsnTzkB_OE","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":5,"name":"ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)' | PRESS START♥︎ ENCORE in JAPAN","cat":"음악","subInfo":"ILLIT · 12/27 공개","val":"319만","delta":"신규","neutral":false,"views":3190523,"totalViews":3190523,"likes":101330,"videoId":"BACYGuQjvNQ","url":"https://www.youtube.com/watch?v=BACYGuQjvNQ","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":6,"name":"니베아 리페어 케어 바디로션 (TVC)","cat":"광고·브랜드","subInfo":"NIVEA Korea · 10/22 공개","val":"316만","delta":"▼1","neutral":true,"views":3158828,"totalViews":36057844,"likes":27,"videoId":"VxjfRMwbGeg","url":"https://www.youtube.com/watch?v=VxjfRMwbGeg","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":7,"name":"하늘만큼 큰 설렘으로","cat":"광고·브랜드","subInfo":"대한항공 (Korean Air) · 12/17 공개","val":"313만","delta":"유지","neutral":true,"views":3133935,"totalViews":34157248,"likes":null,"videoId":"wxVIO6vL6nY","url":"https://www.youtube.com/watch?v=wxVIO6vL6nY","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":8,"name":"8년째 월급이 동결된 40대, 16년 공장생활의 쓸쓸한 끝.","cat":"기타","subInfo":"퇴근남유경우 · 12/28 공개","val":"307만","delta":"신규","neutral":false,"views":3069478,"totalViews":3069478,"likes":45333,"videoId":"eNiWqWgNed0","url":"https://www.youtube.com/watch?v=eNiWqWgNed0","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":9,"name":"충격 그 자체.. 마이스 16화 리뷰","cat":"교육","subInfo":"욘니와치애 · 12/27 공개","val":"299만","delta":"▲591","neutral":false,"views":2986918,"totalViews":3243022,"likes":5275,"videoId":"Vas-s18FieY","url":"https://www.youtube.com/watch?v=Vas-s18FieY","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":10,"name":"❄️The brightest festival of the winter #2026SeoulWinterFestival is coming!❄️🔁","cat":"광고·브랜드","subInfo":"Seoul City · 11/23 공개","val":"281만","delta":"▼1","neutral":true,"views":2805174,"totalViews":52587207,"likes":null,"videoId":"tsYq4X09vuM","url":"https://www.youtube.com/watch?v=tsYq4X09vuM","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":11,"name":"iON | 2026 iON Brand Film_Quietness (30s) | Hankook Tire","cat":"광고·브랜드","subInfo":"Hankook Tire Global · 11/18 공개","val":"209만","delta":"▲1","neutral":false,"views":2087922,"totalViews":77774120,"likes":216,"videoId":"g03PRGIevGA","url":"https://www.youtube.com/watch?v=g03PRGIevGA","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":12,"name":"[경북대 학생총회] 사전신청만 5천명 육박! 보수의 심장 경북대학교 학생총회","cat":"교육","subInfo":"펜앤마이크TV · 12/28 공개","val":"191만","delta":"신규","neutral":false,"views":1911285,"totalViews":1911667,"likes":35895,"videoId":"hlC6KGGLoG0","url":"https://www.youtube.com/watch?v=hlC6KGGLoG0","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":13,"name":"북한군 부상군인 폭증?...이례적 움직임 [자막뉴스] / YTN","cat":"뉴스","subInfo":"YTN · 12/28 공개","val":"187만","delta":"신규","neutral":false,"views":1874380,"totalViews":1887449,"likes":3501,"videoId":"0QIoYR01nkg","url":"https://www.youtube.com/watch?v=0QIoYR01nkg","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":14,"name":"Cookie Live - InfinitePizza World! Let's Go! #livestream #livegaming","cat":"게임","subInfo":"Cookie World · 12/27 공개","val":"175만","delta":"▲741","neutral":false,"views":1747630,"totalViews":1962937,"likes":null,"videoId":"TvEK44MrOT0","url":"https://www.youtube.com/watch?v=TvEK44MrOT0","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"},{"rank":15,"name":"공스킨 블루니치 페로몬 향수","cat":"광고·브랜드","subInfo":"Gongskin 공스킨 · 10/24 공개","val":"167만","delta":"유지","neutral":true,"views":1668248,"totalViews":18221809,"likes":null,"videoId":"bhgiENANsew","url":"https://www.youtube.com/watch?v=bhgiENANsew","source":"playboard.co 일간 영상 조회수 순위 (2026-12-29)"}],"daily":[{"rank":1,"popularRank":8,"name":"김프로KIMPRO","cat":"엔터","subInfo":"구독자 1.36억 · 일간 채널 조회","val":"2,988만","delta":"인기 8위","neutral":true,"views":29882193,"likes":115472,"channelId":"UCiVs2pnGW5mLIc1jS2nxhjg","subscribers":136000000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":2,"popularRank":1,"name":"YTN","cat":"뉴스","subInfo":"구독자 545만 · 일간 채널 조회","val":"2,140만","delta":"인기 1위","neutral":true,"views":21399249,"likes":67056,"channelId":"UChlgI3UHCOnwUGzWzbJ3H5w","subscribers":5450000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":3,"popularRank":2,"name":"MBCNEWS","cat":"뉴스","subInfo":"구독자 622만 · 일간 채널 조회","val":"1,523만","delta":"인기 2위","neutral":true,"views":15233415,"likes":77270,"channelId":"UCF4Wxdo3inmxP-Y59wXDsFw","subscribers":6220000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":4,"popularRank":5,"name":"JTBC News","cat":"뉴스","subInfo":"구독자 494만 · 일간 채널 조회","val":"1,208만","delta":"인기 5위","neutral":true,"views":12084841,"likes":72413,"channelId":"UCsU-I-vHLiaMfV_ceaYz5rQ","subscribers":4940000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":5,"popularRank":3,"name":"KNN NEWS","cat":"뉴스","subInfo":"구독자 144만 · 일간 채널 조회","val":"1,033만","delta":"인기 3위","neutral":true,"views":10331250,"likes":112134,"channelId":"UC1ifSsWUG241rRfK0ezYCgA","subscribers":1440000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":6,"popularRank":6,"name":"SBS 뉴스","cat":"뉴스","subInfo":"구독자 533만 · 일간 채널 조회","val":"998만","delta":"인기 6위","neutral":true,"views":9978959,"likes":47668,"channelId":"UCkinYTS9IHqOEwR1Sze2JTw","subscribers":5330000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":7,"popularRank":31,"name":"잉여맨 유튜브","cat":"게임","subInfo":"구독자 153만 · 일간 채널 조회","val":"975만","delta":"인기 31위","neutral":true,"views":9748895,"likes":76824,"channelId":"UCeG0ONJtjwE20ThR5iSYdsA","subscribers":1530000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":8,"popularRank":4,"name":"채널A News","cat":"뉴스","subInfo":"구독자 358만 · 일간 채널 조회","val":"965만","delta":"인기 4위","neutral":true,"views":9653224,"likes":93471,"channelId":"UCfq4V1DAuaojnr2ryvWNysw","subscribers":3580000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":9,"popularRank":43,"name":"한입만봐","cat":"영화·애니","subInfo":"구독자 2만 · 일간 채널 조회","val":"755만","delta":"인기 43위","neutral":true,"views":7548103,"likes":54975,"channelId":"UCOPJVRUUaX6e_dQsyaOMKqA","subscribers":19600,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":10,"popularRank":47,"name":"티모준위","cat":"게임","subInfo":"구독자 7만 · 일간 채널 조회","val":"739만","delta":"인기 47위","neutral":true,"views":7393830,"likes":37652,"channelId":"UCzCPlYOprZehqJIWTgcPMYg","subscribers":74600,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":11,"popularRank":48,"name":"롤바라기","cat":"게임","subInfo":"구독자 9,900 · 일간 채널 조회","val":"723만","delta":"인기 48위","neutral":true,"views":7230525,"likes":53823,"channelId":"UCYySiugx0M7l1bpugpRe29g","subscribers":9900,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":12,"popularRank":36,"name":"세상경사","cat":"뉴스","subInfo":"구독자 27만 · 일간 채널 조회","val":"698만","delta":"인기 36위","neutral":true,"views":6982132,"likes":227582,"channelId":"UC8tJM0XF53xTSWXeMLCUoeg","subscribers":269000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":13,"popularRank":50,"name":"Little mation","cat":"음악","subInfo":"구독자 18만 · 일간 채널 조회","val":"695만","delta":"인기 50위","neutral":true,"views":6952630,"likes":71711,"channelId":"UCOmfRe3wx-lY-Z1tX4Dwqow","subscribers":181000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":14,"popularRank":42,"name":"아이돌","cat":"기타","subInfo":"구독자 26만 · 일간 채널 조회","val":"694만","delta":"인기 42위","neutral":true,"views":6942683,"likes":121022,"channelId":"UChEtGAzx_jen_uotZor56Dg","subscribers":261000,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"},{"rank":15,"popularRank":53,"name":"うたのせんせい","cat":"기타","subInfo":"구독자 6,520 · 일간 채널 조회","val":"675만","delta":"인기 53위","neutral":true,"views":6752527,"likes":64035,"channelId":"UCp1qRt0BSzxkoqG3EhPsbWQ","subscribers":6520,"source":"playboard.co 일간 인기 채널 순위 (2026-12-29)"}],"subs":[{"rank":1,"name":"김프로KIMPRO","cat":"엔터","subInfo":"국내 구독자 순위 · BJ/인물/연예인","val":"1.36억","delta":"+100만","neutral":false,"views":136000000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":2,"name":"BLACKPINK","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"1.02억","delta":"–","neutral":true,"views":102000000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":3,"name":"BANGTANTV","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"8,690만","delta":"+20만","neutral":false,"views":86900000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":4,"name":"HYBE LABELS","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"8,360만","delta":"+10만","neutral":false,"views":83600000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":5,"name":"SMTOWN","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"3,390만","delta":"–","neutral":true,"views":33900000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":6,"name":"JYP Entertainment","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"3,240만","delta":"–","neutral":true,"views":32400000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":7,"name":"승비니 Seungbini","cat":"엔터","subInfo":"국내 구독자 순위 · BJ/인물/연예인","val":"3,080만","delta":"–","neutral":true,"views":30800000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":8,"name":"CRAZY GREAPA","cat":"엔터","subInfo":"국내 구독자 순위 · BJ/인물/연예인","val":"2,930만","delta":"–","neutral":true,"views":29300000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":9,"name":"GH'S","cat":"영화·애니","subInfo":"국내 구독자 순위 · 영화/만화/애니","val":"2,840만","delta":"–","neutral":true,"views":28400000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":10,"name":"ToyPuddingTV","cat":"일상·브이로그","subInfo":"국내 구독자 순위 · 취미/라이프","val":"2,750만","delta":"–","neutral":true,"views":27500000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":11,"name":"1MILLION Dance Studio","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,640만","delta":"–","neutral":true,"views":26400000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":12,"name":"Stray Kids","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,600만","delta":"+10만","neutral":false,"views":26000000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":13,"name":"1theK (원더케이)","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,510만","delta":"–","neutral":true,"views":25100000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":14,"name":"Mnet K-POP","cat":"음악","subInfo":"국내 구독자 순위 · 음악/댄스/가수","val":"2,280만","delta":"–","neutral":true,"views":22800000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"},{"rank":15,"name":"KBS WORLD TV","cat":"엔터","subInfo":"국내 구독자 순위 · TV/방송","val":"2,060만","delta":"–","neutral":true,"views":20600000,"likes":null,"source":"youtube-rank.com 국내 구독자 순위 (2026-12-29)"}],"rising":[{"rank":1,"name":"김프로KIMPRO","cat":"엔터","subInfo":"구독자 1.3억","val":"+0.7%","delta":"+100만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":2,"name":"BANGTANTV","cat":"음악","subInfo":"구독자 8,690만","val":"+0.2%","delta":"+20만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":3,"name":"ILLIT","cat":"음악","subInfo":"구독자 846만","val":"+2.3%","delta":"+19만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":4,"name":"CORTIS","cat":"엔터","subInfo":"구독자 862만","val":"+1.9%","delta":"+16만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":5,"name":"Hearts2Hearts","cat":"음악","subInfo":"구독자 481만","val":"+2.3%","delta":"+11만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":6,"name":"소맥거핀","cat":"게임","subInfo":"구독자 1,140만","val":"+0.9%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":7,"name":"팀일루션 노성율","cat":"스포츠","subInfo":"구독자 1,190만","val":"+0.8%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":8,"name":"[햄지]Hamzy","cat":"뷰티·푸드","subInfo":"구독자 1,430만","val":"+0.7%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":9,"name":"핑크퐁 (인기 동요・동화)","cat":"키즈","subInfo":"구독자 1,690만","val":"+0.6%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":10,"name":"보겸TV","cat":"엔터","subInfo":"구독자 1,870만","val":"+0.5%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":11,"name":"Stray Kids","cat":"음악","subInfo":"구독자 2,600만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":12,"name":"HYBE LABELS","cat":"음악","subInfo":"구독자 8,360만","val":"+0.1%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":13,"name":"TWS","cat":"음악","subInfo":"구독자 266만","val":"+2.7%","delta":"+7만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":14,"name":"뜬뜬 DdeunDdeun","cat":"엔터","subInfo":"구독자 352만","val":"+1.7%","delta":"+6만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":15,"name":"DoubleBite","cat":"뷰티·푸드","subInfo":"구독자 404만","val":"+1.5%","delta":"+6만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"}],"global":{"videos":[{"rank":1,"name":"A-Rush. A-Game On.","cat":"게임","subInfo":"Adrenaline Rush_India · 10/9 공개","val":"2,338만","delta":"▲1","neutral":false,"views":23376437,"totalViews":704141698,"likes":9,"videoId":"u9lYAYs-wO8","url":"https://www.youtube.com/watch?v=u9lYAYs-wO8","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":2,"name":"Pyaar toh theek hai, but the love for Lay's? No compromise there! | HINDI","cat":"기타","subInfo":"Frito Lay's India · 3/9 공개","val":"1,967만","delta":"▼1","neutral":true,"views":19669318,"totalViews":908070725,"likes":36,"videoId":"xCHSMdnygIM","url":"https://www.youtube.com/watch?v=xCHSMdnygIM","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":3,"name":"Keep exploring. Keep discovering. Keep thinking.","cat":"회사·오피셜","subInfo":"Claude · 12/12 공개","val":"1,698만","delta":"▲1","neutral":false,"views":16977901,"totalViews":236657741,"likes":6041,"videoId":"oYTDHC3gqug","url":"https://www.youtube.com/watch?v=oYTDHC3gqug","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":4,"name":"DAY 9 BLACKHEAD REMOVAL GAME ASMR LIVE Part 1","cat":"게임","subInfo":"Abi Yuricho · 12/28 공개","val":"1,657만","delta":"신규","neutral":false,"views":16571831,"totalViews":16571831,"likes":null,"videoId":"_sYzHwGvXzM","url":"https://www.youtube.com/watch?v=_sYzHwGvXzM","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":5,"name":"দুনিয়া টাকার গোলাম ৬২ | Prank King | Shoeb Shanto | Lamha Ansu | Tulona | Sobuj | Bangla Natok 2026","cat":"영화·애니","subInfo":"Prank King Entertainment · 12/27 공개","val":"1,643만","delta":"신규","neutral":false,"views":16433921,"totalViews":16433921,"likes":422263,"videoId":"g-HbpbhFofY","url":"https://www.youtube.com/watch?v=g-HbpbhFofY","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":6,"name":"King Ka Music Spotify Pe Chalao","cat":"음악","subInfo":"Spotify India · 12/15 공개","val":"1,603만","delta":"▼3","neutral":true,"views":16031419,"totalViews":226105439,"likes":6087,"videoId":"F2ZHK2S8-I0","url":"https://www.youtube.com/watch?v=F2ZHK2S8-I0","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":7,"name":"온라인 예약 16x9","cat":"기타","subInfo":"HUNO - Luxury Hotels Guide · 3/7 공개","val":"1,406만","delta":"▼2","neutral":true,"views":14061237,"totalViews":283039730,"likes":4368,"videoId":"9WC4q7FS61o","url":"https://www.youtube.com/watch?v=9WC4q7FS61o","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":8,"name":"Monster Title Glimpse - Salman Khan | Nayanthara | Vamshi Paidipally | Vishal Mishra | Dil Raju","cat":"기타","subInfo":"Dil Raju · 12/27 공개","val":"1,405만","delta":"▲615","neutral":false,"views":14049995,"totalViews":16157848,"likes":315798,"videoId":"GYgYqnsIUnU","url":"https://www.youtube.com/watch?v=GYgYqnsIUnU","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":9,"name":"GET. SET. STING® | 20 Sec","cat":"기타","subInfo":"Sting India · 9/17 공개","val":"1,233만","delta":"▲9","neutral":false,"views":12331512,"totalViews":1785952025,"likes":46,"videoId":"Ug88L09NtqQ","url":"https://www.youtube.com/watch?v=Ug88L09NtqQ","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":10,"name":"LIVE | Mochi","cat":"기타","subInfo":"評局同學 · 12/28 공개","val":"1,189만","delta":"신규","neutral":false,"views":11892452,"totalViews":11892452,"likes":12847,"videoId":"BJD13UkRdo0","url":"https://www.youtube.com/watch?v=BJD13UkRdo0","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":11,"name":"나눠 나눠 나눔 동요 | 동요 | Momoral - Nursery Rhymes","cat":"키즈","subInfo":"MoMoral - Nursery Rhymes · 8/20 공개","val":"1,118만","delta":"유지","neutral":true,"views":11184805,"totalViews":173897103,"likes":82206,"videoId":"GPlfEGQCxR0","url":"https://www.youtube.com/watch?v=GPlfEGQCxR0","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":12,"name":"Dudi Dudi Dam Dam Dance | Dodi Dodi Dum Dum Kids Dance | Farm Animals | Kids & Babies Rhymes","cat":"키즈","subInfo":"SH kids · 7/29 공개","val":"1,107만","delta":"▲5","neutral":false,"views":11070701,"totalViews":187774110,"likes":null,"videoId":"RgNEJgaFYTs","url":"https://www.youtube.com/watch?v=RgNEJgaFYTs","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":13,"name":"Rimjhim - Choti Umar Bada Safar | Full Episode 438 | 27 Dec  2026 | Full HD #Newepisode | Dangal TV","cat":"기타","subInfo":"Dangal TV Channel · 12/28 공개","val":"1,086만","delta":"신규","neutral":false,"views":10855689,"totalViews":10855689,"likes":null,"videoId":"TxFoKu0gqhg","url":"https://www.youtube.com/watch?v=TxFoKu0gqhg","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":14,"name":"อย่าให้ผีเข้ามาเด็ดขาด !!!  | Roblox","cat":"게임","subInfo":"KinoHed (คิโนเห็ด) · 12/28 공개","val":"1,056만","delta":"신규","neutral":false,"views":10556978,"totalViews":10556978,"likes":10781,"videoId":"M3VGbKGY96Y","url":"https://www.youtube.com/watch?v=M3VGbKGY96Y","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"},{"rank":15,"name":"A CHILD CALLED STAY. STARRING BIMBO ADEMOYE ,BAMBAM,EKAMA ETIM-IYANG AND JOHN EKANEM..","cat":"기타","subInfo":"Bimbo Ademoye TV · 12/25 공개","val":"1,039만","delta":"▼2","neutral":true,"views":10385990,"totalViews":25853467,"likes":813418,"videoId":"2srDeu-HQxo","url":"https://www.youtube.com/watch?v=2srDeu-HQxo","source":"playboard.co 전세계 일간 영상 조회수 순위 (2026-12-29)"}],"daily":[{"rank":1,"popularRank":8,"name":"HolaDupper","cat":"게임","subInfo":"구독자 150만 · 일간 채널 조회","val":"8,216만","delta":"인기 8위","neutral":true,"views":82158086,"likes":1600331,"channelId":"UChi2zziUCM2dl-64Ks6RBLg","subscribers":1500000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":2,"popularRank":20,"name":"Anatoxich","cat":"기타","subInfo":"구독자 540만 · 일간 채널 조회","val":"7,305만","delta":"인기 20위","neutral":true,"views":73049171,"likes":357519,"channelId":"UC_2o3kcnVhg0TsjBZnWlWxQ","subscribers":5400000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":3,"popularRank":32,"name":"Dan","cat":"키즈","subInfo":"구독자 894만 · 일간 채널 조회","val":"5,897만","delta":"인기 32위","neutral":true,"views":58973465,"likes":422172,"channelId":"UCkz3CAJxsszcjceBW49_QDA","subscribers":8940000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":4,"popularRank":47,"name":"Catfish Blox","cat":"동물","subInfo":"구독자 895만 · 일간 채널 조회","val":"4,848만","delta":"인기 47위","neutral":true,"views":48482324,"likes":701485,"channelId":"UCbhdo6mLnFy16cDqmDwmqYg","subscribers":8950000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":5,"popularRank":1,"name":"Dangal TV Channel","cat":"뉴스","subInfo":"구독자 6,780만 · 일간 채널 조회","val":"4,669만","delta":"인기 1위","neutral":true,"views":46686903,"likes":544440,"channelId":"UCNzmmbXIbMzlqE8nD1PBXfg","subscribers":67800000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":6,"popularRank":45,"name":"SoyGelo","cat":"게임","subInfo":"구독자 597만 · 일간 채널 조회","val":"4,163만","delta":"인기 45위","neutral":true,"views":41631710,"likes":836508,"channelId":"UChEkE9e8zXMgmNNoTUTiHJg","subscribers":5970000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":7,"popularRank":50,"name":"Jorge Floresss","cat":"게임","subInfo":"구독자 123만 · 일간 채널 조회","val":"4,158만","delta":"인기 50위","neutral":true,"views":41581349,"likes":625186,"channelId":"UCp7xyDDsBr777d1hpxfG7Kw","subscribers":1230000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":8,"popularRank":81,"name":"Wita Marantika","cat":"기타","subInfo":"구독자 1,530만 · 일간 채널 조회","val":"3,979만","delta":"인기 81위","neutral":true,"views":39789293,"likes":279626,"channelId":"UChOsgq2PDzYFc1BCHoh69WQ","subscribers":15300000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":9,"popularRank":80,"name":"Lucan Pevidor","cat":"게임","subInfo":"구독자 5,390만 · 일간 채널 조회","val":"3,584만","delta":"인기 80위","neutral":true,"views":35840322,"likes":773621,"channelId":"UCuz_0MPcY5O0vsIfFPKFpGg","subscribers":53900000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":10,"popularRank":85,"name":"Atlas Documentary","cat":"게임","subInfo":"구독자 65만 · 일간 채널 조회","val":"3,356만","delta":"인기 85위","neutral":true,"views":33563334,"likes":531123,"channelId":"UCMMZraVRZn7M12t42Az6pAA","subscribers":648000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":11,"popularRank":2,"name":"Ekattor TV","cat":"뉴스","subInfo":"구독자 1,630만 · 일간 채널 조회","val":"3,083만","delta":"인기 2위","neutral":true,"views":30825050,"likes":312716,"channelId":"UCtqvtAVmad5zywaziN6CbfA","subscribers":16300000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":12,"popularRank":36,"name":"PuthiyathalaimuraiTV","cat":"뉴스","subInfo":"구독자 1,650만 · 일간 채널 조회","val":"3,054만","delta":"인기 36위","neutral":true,"views":30544280,"likes":191828,"channelId":"UCmyKnNRH0wH-r8I-ceP-dsg","subscribers":16500000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":13,"popularRank":29,"name":"NDTV India","cat":"뉴스","subInfo":"구독자 2,780만 · 일간 채널 조회","val":"2,927만","delta":"인기 29위","neutral":true,"views":29265545,"likes":129854,"channelId":"UC9CYT9gSNLevX5ey2_6CK0Q","subscribers":27800000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":14,"popularRank":66,"name":"FrabyESP","cat":"게임","subInfo":"구독자 151만 · 일간 채널 조회","val":"2,849만","delta":"인기 66위","neutral":true,"views":28486819,"likes":480787,"channelId":"UCsQ7shYAbcbzBIZV9Mccq0g","subscribers":1510000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"},{"rank":15,"popularRank":3,"name":"Channel 24","cat":"뉴스","subInfo":"구독자 1,730만 · 일간 채널 조회","val":"2,674만","delta":"인기 3위","neutral":true,"views":26739478,"likes":239852,"channelId":"UCHLqIOMPk20w-6cFgkA90jw","subscribers":17300000,"source":"playboard.co 전세계 일간 인기 채널 순위 (2026-12-29)"}],"subs":[{"rank":1,"name":"MrBeast","cat":"엔터","subInfo":"총 조회수 1523억회 · US","val":"5.3억","delta":"–","neutral":true,"views":530000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":2,"name":"T-Series","cat":"음악","subInfo":"총 조회수 3703억회 · IN","val":"3.2억","delta":"–","neutral":true,"views":320000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":3,"name":"Cocomelon - Nursery Rhymes","cat":"키즈","subInfo":"총 조회수 2317억회 · US","val":"2억","delta":"–","neutral":true,"views":200000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":4,"name":"SET India","cat":"음악","subInfo":"총 조회수 1963억회 · IN","val":"1.9억","delta":"–","neutral":true,"views":190000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":5,"name":"Stokes Twins","cat":"영화·애니","subInfo":"총 조회수 345억회 · US","val":"1.5억","delta":"–","neutral":true,"views":150000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":6,"name":"Vlad and Niki","cat":"키즈","subInfo":"총 조회수 1249억회 · US","val":"1.5억","delta":"–","neutral":true,"views":150000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":7,"name":"✿ Kids Diana Show","cat":"키즈","subInfo":"총 조회수 1272억회 · US","val":"1.4억","delta":"–","neutral":true,"views":140000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":8,"name":"김프로KIMPRO","cat":"엔터","subInfo":"총 조회수 1605억회 · 한국","val":"1.4억","delta":"–","neutral":true,"views":140000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":9,"name":"Like Nastya","cat":"키즈","subInfo":"총 조회수 1243억회 · US","val":"1.3억","delta":"–","neutral":true,"views":130000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":10,"name":"Zee Music Company","cat":"음악","subInfo":"총 조회수 941억회 · IN","val":"1.2억","delta":"–","neutral":true,"views":120000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":11,"name":"WWE","cat":"스포츠","subInfo":"총 조회수 1095억회","val":"1.1억","delta":"–","neutral":true,"views":110000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":12,"name":"PewDiePie","cat":"일상·브이로그","subInfo":"총 조회수 296억회 · JP","val":"1.1억","delta":"–","neutral":true,"views":110000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":13,"name":"BLACKPINK","cat":"음악","subInfo":"총 조회수 434억회 · 한국","val":"1억","delta":"–","neutral":true,"views":100000000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":14,"name":"Topper Guild","cat":"영화·애니","subInfo":"총 조회수 373억회 · US","val":"9,670만","delta":"–","neutral":true,"views":96700000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"},{"rank":15,"name":"Mark Rober","cat":"엔터","subInfo":"총 조회수 216억회 · US","val":"8,970만","delta":"–","neutral":true,"views":89700000,"likes":null,"source":"worldtopvideo.unclepony.com 세계 구독자 TOP 100 (2026-12-29)"}],"rising":[{"rank":1,"name":"MrBeast","cat":"엔터","subInfo":"구독자 5.3억","val":"+0.4%","delta":"+200만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":2,"name":"Mark Rober","cat":"교육","subInfo":"구독자 8,970만","val":"+0.7%","delta":"+60만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":3,"name":"Shunkiwii","cat":"일상·브이로그","subInfo":"구독자 503만","val":"+2%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":4,"name":"Prime Video","cat":"영화·애니","subInfo":"구독자 1,030만","val":"+1%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":5,"name":"Manchester United","cat":"스포츠","subInfo":"구독자 1,170만","val":"+0.9%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":6,"name":"Red Chillies Entertainment","cat":"영화·애니","subInfo":"구독자 1,440만","val":"+0.7%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":7,"name":"LALIGA EA SPORTS","cat":"스포츠","subInfo":"구독자 1,550만","val":"+0.6%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":8,"name":"Marvel Entertainment","cat":"회사·오피셜","subInfo":"구독자 2,480만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":9,"name":"Unbox Therapy","cat":"과학·기술","subInfo":"구독자 2,580만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":10,"name":"Brawl Stars","cat":"게임","subInfo":"구독자 2,680만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":11,"name":"FC Barcelona","cat":"스포츠","subInfo":"구독자 2,820만","val":"+0.4%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":12,"name":"Zack D. Films","cat":"일상·브이로그","subInfo":"구독자 3,010만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":13,"name":"America's Got Talent","cat":"엔터","subInfo":"구독자 3,190만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":14,"name":"7clouds","cat":"음악","subInfo":"구독자 3,430만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"},{"rank":15,"name":"Alan Becker","cat":"영화·애니","subInfo":"구독자 3,470만","val":"+0.3%","delta":"+10만","neutral":false,"likes":null,"source":"youtube-rank.com 급상승 순위 · 최근 7일 (2026-12-29)"}]}};
 
 const TABS = ["videos", "daily", "subs", "rising"];
-const PAGE_SIZE = 10;
+const ALL_TABS = TABS.concat("calc");
 const TAB_LABEL = {
   kr: {
     videos: ["한국 일간 인기 영상 · 조회수 순", "일간 조회수 / 순위 변동"],
@@ -759,10 +1236,9 @@ const TAB_LABEL = {
 let DATA = normalizeData(DEFAULT_DATA) || DEFAULT_DATA;
 let dataMeta = { updated_at: "2026-12-29T08:09:00+09:00", kind: "snapshot" };
 let activeRegion = sessionStorage.getItem("ytchart_region") === "global" ? "global" : "kr";
-let activeTab = TABS.includes(sessionStorage.getItem("ytchart_tab")) ? sessionStorage.getItem("ytchart_tab") : "videos";
+let activeTab = ALL_TABS.includes(sessionStorage.getItem("ytchart_tab")) ? sessionStorage.getItem("ytchart_tab") : "videos";
 let activeCat = sessionStorage.getItem("ytchart_cat") || "전체";
 let query = new URLSearchParams(location.search).get("q") || "";
-let shown = PAGE_SIZE;
 
 function esc(v) {
   return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -869,6 +1345,13 @@ function renderChips() {
 }
 
 function render() {
+  const isCalc = activeTab === "calc";
+  document.getElementById("regionSec").hidden = isCalc;
+  document.getElementById("adBar").hidden = isCalc;
+  document.getElementById("filtersSec").hidden = isCalc;
+  elBoard.hidden = isCalc;
+  elCalcPanel.hidden = !isCalc;
+
   const showAd = getShowAd();
   elAdToggle.setAttribute("aria-checked", showAd ? "true" : "false");
   elStatClicks.textContent = getClicks() + "회";
@@ -878,7 +1361,16 @@ function render() {
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
   });
-  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+  document.querySelectorAll(".tab").forEach(b => {
+    const on = b.dataset.tab === activeTab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+
+  if (isCalc) {
+    renderCalc();
+    return;
+  }
   renderChips();
 
   const q = query.trim().toLowerCase();
@@ -898,7 +1390,7 @@ function render() {
   }
 
   const total = rows.length;
-  const visible = rows.slice(0, shown);
+  const visible = rows;
   const [leftHead, rightHead] = TAB_LABEL[activeRegion][activeTab];
   let html = `<div class="board-head"><span>${leftHead} · ${total}개</span><span>${rightHead}</span></div>`;
 
@@ -910,47 +1402,53 @@ function render() {
       const isVideo = activeTab === "videos";
       const thumb = isVideo ? thumbUrlOf(r) : "";
       let href = "";
-      let playLabel = "";
-      let playCls = "";
       let aria = "";
       if (isVideo) {
         href = r.url || "https://www.youtube.com/results?search_query=" + encodeURIComponent(r.name);
-        playLabel = `▶<span class="play-txt"> 보기</span>`;
         aria = r.name + " 유튜브에서 보기 (새 탭)";
       } else if (/^[A-Za-z0-9가-힣]/.test(r.name || "")) {
         href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(r.name + " 채널");
-        playLabel = "▶";
-        playCls = " play-only";
         aria = r.name + " 유튜브 채널 검색 (새 탭)";
       }
       const likeHtml = (r.likes !== null && r.likes !== undefined && r.likes !== "" && Number(r.likes) > 0)
         ? `<span class="like-tag" title="좋아요 ${Number(r.likes).toLocaleString()}개" aria-label="좋아요 ${Number(r.likes).toLocaleString()}개">♥ ${esc(fmtLikes(r.likes))}</span>`
         : "";
-      const thumbHtml = thumb
-        ? `<img class="thumb" src="${esc(thumb)}" alt="" width="86" height="48" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`
-        : "";
-      const inner = `
-          <div class="rank-num ${rankCls}${isVideo ? "" : " wide"}">${r.rank}</div>
+      const metaHtml = `<div class="ch-meta"><span class="cat-tag">${esc(r.cat)}</span><span>${esc(r.subInfo)}</span>${likeHtml}</div>`;
+      const metricHtml = `<div class="ch-metric"><div class="metric-val">${esc(r.val)}</div><div class="metric-sub ${r.neutral ? "neutral" : ""}">${esc(r.delta)}</div></div>`;
+
+      if (isVideo) {
+        const thumbHtml = thumb
+          ? `<img class="thumb" src="${esc(thumb)}" alt="" width="86" height="48" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`
+          : "";
+        html += `<a class="row has-link row-linked${thumb ? " has-thumb" : ""}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">
+          <div class="rank-num ${rankCls}">${r.rank}</div>
           ${thumbHtml}
           <div class="ch-main">
             <div class="ch-name">${esc(r.name)}</div>
-            <div class="ch-meta">
-              <span class="cat-tag">${esc(r.cat)}</span>
-              <span>${esc(r.subInfo)}</span>
-              ${likeHtml}
-            </div>
+            ${metaHtml}
           </div>
-          <div class="ch-metric">
-            <div class="metric-val">${esc(r.val)}</div>
-            <div class="metric-sub ${r.neutral ? "neutral" : ""}">${esc(r.delta)}</div>
-          </div>`;
-      if (href) {
-        const cls = "row has-link row-linked" + (thumb ? " has-thumb" : "");
-        html += `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${inner}
-          <span class="play-btn${playCls}" aria-hidden="true">${playLabel}</span>
+          ${metricHtml}
+          <span class="play-btn" aria-hidden="true">▶<span class="play-txt"> 보기</span></span>
         </a>`;
+      } else if (href) {
+        html += `<div class="row row-linked ch-income-row">
+          <div class="rank-num wide ${rankCls}">${r.rank}</div>
+          <div class="ch-main">
+            <a class="ch-name row-stretch" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${esc(r.name)}</a>
+            ${metaHtml}
+          </div>
+          ${metricHtml}
+          <span class="play-btn play-only" aria-hidden="true">▶</span>
+          <button type="button" class="income-btn" data-income="${esc(r.name)}" aria-label="${esc(r.name)} 예상 수익 계산하기">수익</button>
+        </div>`;
       } else {
-        html += `<div class="row">${inner}
+        html += `<div class="row">
+          <div class="rank-num wide ${rankCls}">${r.rank}</div>
+          <div class="ch-main">
+            <div class="ch-name">${esc(r.name)}</div>
+            ${metaHtml}
+          </div>
+          ${metricHtml}
         </div>`;
       }
       if (showAd && idx === 4) {
@@ -959,11 +1457,6 @@ function render() {
     });
     if (showAd && total < 5) {
       html += renderAdBanner();
-    }
-    if (total > shown) {
-      html += `<button type="button" class="more-btn" data-more="1">더 보기 (10개씩) · ${shown}/${total}</button>`;
-    } else if (total > PAGE_SIZE) {
-      html += `<div class="more-done">전체 ${total}개 표시 중 · <button type="button" class="link-btn" data-collapse="1">접기</button></div>`;
     }
   }
 
@@ -976,33 +1469,32 @@ document.querySelectorAll(".region-btn").forEach(b => {
     activeRegion = b.dataset.region;
     sessionStorage.setItem("ytchart_region", activeRegion);
     activeCat = "전체";
-    shown = PAGE_SIZE;
     applyMeta();
     render();
   });
 });
 
 document.querySelectorAll(".tab").forEach(b => {
-  b.addEventListener("click", () => {
-    activeTab = b.dataset.tab;
-    sessionStorage.setItem("ytchart_tab", activeTab);
-    shown = PAGE_SIZE;
-    render();
-  });
+  b.addEventListener("click", () => setActiveTab(b.dataset.tab));
 });
+
+function setActiveTab(tab) {
+  if (!ALL_TABS.includes(tab)) return;
+  activeTab = tab;
+  sessionStorage.setItem("ytchart_tab", activeTab);
+  render();
+}
 
 elChips.addEventListener("click", e => {
   const b = e.target.closest(".chip");
   if (!b) return;
   activeCat = b.dataset.cat;
   sessionStorage.setItem("ytchart_cat", activeCat);
-  shown = PAGE_SIZE;
   render();
 });
 
 elSearch.addEventListener("input", e => {
   query = e.target.value;
-  shown = PAGE_SIZE;
   render();
 });
 
@@ -1014,14 +1506,11 @@ elAdToggle.addEventListener("click", () => {
 });
 
 elBoard.addEventListener("click", e => {
-  if (e.target.closest("[data-more]")) {
-    shown += PAGE_SIZE;
-    render();
-    return;
-  }
-  if (e.target.closest("[data-collapse]")) {
-    shown = PAGE_SIZE;
-    render();
+  const inc = e.target.closest("[data-income]");
+  if (inc) {
+    e.preventDefault();
+    e.stopPropagation();
+    openCalcFor(inc.dataset.income);
     return;
   }
   if (!e.target.closest("[data-ad]")) return;
@@ -1029,6 +1518,450 @@ elBoard.addEventListener("click", e => {
   localStorage.setItem(LS_CLICKS, String(next));
   elStatClicks.textContent = next + "회";
   toast("광고 슬롯 클릭 (" + next + "회)");
+});
+
+// ===== 수익 계산기 =====
+const KRW_USD = 1400;
+const RPM_TABLE = {
+  long: {
+    kr: { low: 1500, high: 4000, max: 20000, step: 100 },
+    global: { low: 4000, high: 12000, max: 40000, step: 100 }
+  },
+  short: {
+    kr: { low: 50, high: 200, max: 1000, step: 10 },
+    global: { low: 200, high: 600, max: 3000, step: 10 }
+  }
+};
+const CHANNEL_ALIAS = {
+  bangtantv: ["bts", "방탄소년단", "방탄"],
+  blackpink: ["블랙핑크"],
+  kimprokimpro: ["김프로", "kimpro", "kim pro"]
+};
+
+let CHANNELS = [];
+let CHANNEL_MAP = {};
+const calc = {
+  format: "long",
+  region: activeRegion === "global" ? "global" : "kr",
+  low: 1500,
+  high: 4000,
+  views: null,
+  viewsAuto: false,
+  channelKey: null
+};
+
+const elCalcPanel = document.getElementById("calcPanel");
+const elCalcSearch = document.getElementById("calcSearch");
+const elCalcSuggest = document.getElementById("calcSuggest");
+const elCalcChannel = document.getElementById("calcChannel");
+const elCalcChannelName = document.getElementById("calcChannelName");
+const elCalcChannelMeta = document.getElementById("calcChannelMeta");
+const elCalcClear = document.getElementById("calcClear");
+const elCalcFormat = document.getElementById("calcFormat");
+const elCalcRegion = document.getElementById("calcRegion");
+const elRpmLow = document.getElementById("rpmLow");
+const elRpmHigh = document.getElementById("rpmHigh");
+const elRpmLowOut = document.getElementById("rpmLowOut");
+const elRpmHighOut = document.getElementById("rpmHighOut");
+const elRpmHint = document.getElementById("calcRpmHint");
+const elCalcViews = document.getElementById("calcViews");
+const elCalcViewsNote = document.getElementById("calcViewsNote");
+const elCalcPresets = document.getElementById("calcPresets");
+const elResDay = document.getElementById("resDay");
+const elResDayUsd = document.getElementById("resDayUsd");
+const elResMonth = document.getElementById("resMonth");
+const elResMonthUsd = document.getElementById("resMonthUsd");
+const elResYear = document.getElementById("resYear");
+const elResYearUsd = document.getElementById("resYearUsd");
+
+function fmtViews(n) {
+  n = Number(n);
+  if (!isFinite(n) || n <= 0) return "0";
+  if (n >= 100000000) {
+    const v = n / 100000000;
+    return (v >= 10 ? Math.round(v).toLocaleString("ko-KR") : (Math.round(v * 100) / 100).toString()) + "억";
+  }
+  if (n >= 10000) {
+    const v = n / 10000;
+    return (v >= 100 ? Math.round(v).toLocaleString("ko-KR") : (Math.round(v * 10) / 10).toString()) + "만";
+  }
+  return Math.round(n).toLocaleString("ko-KR");
+}
+
+function subFromSubInfo(s) {
+  const m = String(s || "").match(/구독자\s*([0-9.,]+\s*[억만천]?)/);
+  return m ? parseVal(m[1]) : 0;
+}
+
+function buildChannels() {
+  CHANNELS = [];
+  CHANNEL_MAP = {};
+  const add = (r, region, kind) => {
+    const key = String(r.name || "").trim().toLowerCase().replace(/\s+/g, "");
+    if (!key) return;
+    let ch = CHANNEL_MAP[key];
+    if (!ch) {
+      ch = { key, name: r.name, cat: r.cat || "기타", subs: 0, daily: {}, kinds: {}, dailyRank: {} };
+      CHANNEL_MAP[key] = ch;
+      CHANNELS.push(ch);
+    }
+    if (r.cat && r.cat !== "기타") ch.cat = r.cat;
+    ch.kinds[region + ":" + kind] = true;
+    let subs = 0;
+    if (kind === "daily") subs = Number(r.subscribers) || 0;
+    else if (kind === "subs") subs = Number(r.subscribers) || Number(r.views) || parseVal(r.val);
+    else subs = Number(r.subscribers) || subFromSubInfo(r.subInfo);
+    if (subs > ch.subs) ch.subs = subs;
+    if (kind === "daily" && Number(r.views) > 0) {
+      ch.daily[region] = Number(r.views);
+      ch.dailyRank[region] = r.rank;
+    }
+  };
+  for (const region of ["kr", "global"]) {
+    const s = region === "kr" ? DATA : ((DATA && DATA.global) || {});
+    for (const kind of ["daily", "subs", "rising"]) {
+      for (const r of (s[kind] || [])) add(r, region, kind);
+    }
+  }
+  CHANNELS.sort((a, b) => (b.subs || 0) - (a.subs || 0) || a.name.localeCompare(b.name));
+}
+
+function searchChannels(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return [];
+  const compactQ = q.replace(/\s+/g, "");
+  const scored = [];
+  for (const ch of CHANNELS) {
+    const name = ch.name.toLowerCase();
+    const compact = name.replace(/\s+/g, "");
+    const aliases = CHANNEL_ALIAS[compact] || [];
+    const aliasHay = aliases.join(" ");
+    let score = -1;
+    if (compact.startsWith(compactQ) || aliases.some(a => a.replace(/\s+/g, "").startsWith(compactQ))) score = 0;
+    else if (compact.includes(compactQ) || aliasHay.includes(compactQ)) score = 1;
+    else if (name.includes(q)) score = 2;
+    if (score >= 0) scored.push({ ch, score });
+  }
+  scored.sort((a, b) => a.score - b.score || (b.ch.subs || 0) - (a.ch.subs || 0));
+  return scored.slice(0, 8).map(x => x.ch);
+}
+
+function regsOfChannel(ch) {
+  const regs = [];
+  if (ch.daily.kr) regs.push("KR");
+  if (ch.daily.global) regs.push("GL");
+  if (!regs.length) {
+    if (ch.kinds["kr:subs"] || ch.kinds["kr:rising"]) regs.push("KR");
+    if (ch.kinds["global:subs"] || ch.kinds["global:rising"]) regs.push("GL");
+  }
+  return regs.join("·");
+}
+
+function calcDay() {
+  return (dataMeta.updated_at || "").slice(0, 10) || "2026-12-29";
+}
+
+function rpmCfg() {
+  return RPM_TABLE[calc.format][calc.region];
+}
+
+function applyRpmDefaults() {
+  const cfg = rpmCfg();
+  calc.low = cfg.low;
+  calc.high = cfg.high;
+  elRpmLow.min = 0;
+  elRpmLow.max = cfg.max;
+  elRpmLow.step = cfg.step;
+  elRpmLow.value = cfg.low;
+  elRpmHigh.min = 0;
+  elRpmHigh.max = cfg.max;
+  elRpmHigh.step = cfg.step;
+  elRpmHigh.value = cfg.high;
+}
+
+function fmtKrw(n) {
+  n = Math.max(0, Math.round(Number(n) || 0));
+  if (n >= 1e12) {
+    const jo = Math.floor(n / 1e12);
+    const eok = Math.round((n % 1e12) / 1e8);
+    return jo.toLocaleString("ko-KR") + "조" + (eok ? " " + eok.toLocaleString("ko-KR") + "억" : "") + "원";
+  }
+  if (n >= 1e8) {
+    const eok = Math.floor(n / 1e8);
+    if (eok >= 100) return eok.toLocaleString("ko-KR") + "억원";
+    const man = Math.round((n % 1e8) / 1e4);
+    return eok.toLocaleString("ko-KR") + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") + "원";
+  }
+  if (n >= 1e4) return Math.round(n / 1e4).toLocaleString("ko-KR") + "만원";
+  return n.toLocaleString("ko-KR") + "원";
+}
+
+function fmtUsdFromKrw(krw) {
+  const usd = (Number(krw) || 0) / KRW_USD;
+  const trim = s => s.replace(/\.0+$/, "");
+  if (usd >= 1e9) return "$" + trim((usd / 1e9).toFixed(2)) + "B";
+  if (usd >= 1e6) return "$" + trim((usd / 1e6).toFixed(2)) + "M";
+  return "$" + Math.round(usd).toLocaleString("ko-KR");
+}
+
+function fmtRangeKrw(low, high) {
+  const a = fmtKrw(low);
+  const b = fmtKrw(high);
+  return a === b ? a : a + " ~ " + b;
+}
+
+function fmtRangeUsd(low, high) {
+  const a = fmtUsdFromKrw(low);
+  const b = fmtUsdFromKrw(high);
+  return "≈ " + (a === b ? a : a + " ~ " + b);
+}
+
+function closeSuggest() {
+  elCalcSuggest.classList.remove("show");
+  elCalcSearch.setAttribute("aria-expanded", "false");
+}
+
+function renderSuggest() {
+  const q = elCalcSearch.value.trim();
+  if (calc.channelKey) {
+    const sel = CHANNEL_MAP[calc.channelKey];
+    if (!sel || sel.name !== elCalcSearch.value) {
+      calc.channelKey = null;
+      renderCalc();
+    }
+  }
+  if (!q) { closeSuggest(); return; }
+  const list = searchChannels(q);
+  if (!list.length) {
+    elCalcSuggest.innerHTML = `<div class="sug-empty">검색 결과가 없어요. 채널 이름을 다르게 입력하거나 조회수를 직접 입력해 보세요.</div>`;
+  } else {
+    elCalcSuggest.innerHTML = list.map(ch => {
+      const daily = ch.daily.kr || ch.daily.global;
+      const subsTxt = ch.subs ? "구독자 " + fmtViews(ch.subs) : "";
+      const dailyTxt = daily ? "일간 조회 " + fmtViews(daily) : "일간 조회 데이터 없음";
+      return `<button type="button" class="sug-item" role="option" data-key="${esc(ch.key)}">
+        <span class="sug-main">
+          <span class="sug-name">${esc(ch.name)}</span>
+          <span class="sug-meta">${esc([subsTxt, dailyTxt].filter(Boolean).join(" · "))}</span>
+        </span>
+        <span class="sug-reg">${esc(regsOfChannel(ch))}</span>
+      </button>`;
+    }).join("");
+  }
+  elCalcSuggest.classList.add("show");
+  elCalcSearch.setAttribute("aria-expanded", "true");
+}
+
+function applyChannel(key) {
+  const ch = CHANNEL_MAP[key];
+  if (!ch) return;
+  calc.channelKey = ch.key;
+  elCalcSearch.value = ch.name;
+  closeSuggest();
+  let reg = calc.region;
+  if (!ch.daily[reg]) {
+    if (ch.daily.kr) reg = "kr";
+    else if (ch.daily.global) reg = "global";
+  }
+  if (reg !== calc.region) {
+    calc.region = reg;
+    applyRpmDefaults();
+  }
+  const dv = ch.daily[calc.region] || 0;
+  if (dv > 0) {
+    calc.views = dv;
+    calc.viewsAuto = true;
+    elCalcViews.value = dv.toLocaleString("ko-KR");
+  } else {
+    calc.views = null;
+    calc.viewsAuto = false;
+    elCalcViews.value = "";
+  }
+  renderCalc();
+}
+
+function openCalcFor(name) {
+  const key = String(name || "").trim().toLowerCase().replace(/\s+/g, "");
+  const ch = CHANNEL_MAP[key] || CHANNELS.find(c => c.name === name);
+  if (!ch) return;
+  activeTab = "calc";
+  sessionStorage.setItem("ytchart_tab", activeTab);
+  if (!ch.daily.kr && !ch.daily.global) {
+    const reg = activeRegion === "global" ? "global" : "kr";
+    if (reg !== calc.region) {
+      calc.region = reg;
+      applyRpmDefaults();
+    }
+  }
+  applyChannel(ch.key);
+  render();
+  elCalcPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderCalc() {
+  const cfg = rpmCfg();
+  const regName = calc.region === "kr" ? "한국" : "전세계";
+
+  elCalcFormat.querySelectorAll("button").forEach(b => {
+    const on = b.dataset.format === calc.format;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  elCalcRegion.querySelectorAll("button").forEach(b => {
+    const on = b.dataset.cregion === calc.region;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  elRpmLow.min = 0;
+  elRpmLow.max = cfg.max;
+  elRpmLow.step = cfg.step;
+  elRpmLow.value = calc.low;
+  elRpmHigh.min = 0;
+  elRpmHigh.max = cfg.max;
+  elRpmHigh.step = cfg.step;
+  elRpmHigh.value = calc.high;
+  elRpmLowOut.textContent = "₩" + calc.low.toLocaleString("ko-KR");
+  elRpmHighOut.textContent = "₩" + calc.high.toLocaleString("ko-KR");
+  elRpmHint.textContent = (calc.format === "long" ? "롱폼" : "쇼츠") + " · " + (calc.region === "kr" ? "한국" : "해외·영어권") + " 기본값";
+
+  const ch = calc.channelKey ? CHANNEL_MAP[calc.channelKey] : null;
+  if (ch) {
+    elCalcChannel.classList.add("show");
+    elCalcChannelName.textContent = ch.name;
+    const parts = [];
+    parts.push([ch.cat, ch.subs ? "구독자 " + fmtViews(ch.subs) : ""].filter(Boolean).join(" · "));
+    const dv = ch.daily[calc.region];
+    if (dv) parts.push(`${regName} 일간 조회 ${fmtViews(dv)} · ${calcDay()} 기준`);
+    else parts.push(`${regName} 일간 조회수 데이터 없음 · 직접 입력`);
+    elCalcChannelMeta.textContent = parts.filter(Boolean).join(" · ");
+  } else {
+    elCalcChannel.classList.remove("show");
+  }
+
+  if (ch && !ch.daily[calc.region]) {
+    elCalcViewsNote.textContent = "이 채널은 " + (calc.region === "kr" ? "한국" : "전세계") + " 일간 조회수 차트에 없어요. 유튜브 스튜디오의 일간 조회수를 직접 입력해 주세요 (월간 조회수만 알면 30으로 나눈 값).";
+  } else if (ch) {
+    elCalcViewsNote.textContent = `${regName} 일간 조회 ${fmtViews(ch.daily[calc.region])} (${calcDay()} Playboard 기준)이 자동 입력되었어요. 직접 수정할 수도 있어요.`;
+  } else {
+    elCalcViewsNote.textContent = "채널을 선택하면 확보된 일간 조회수가 자동으로 입력됩니다. 월간 조회수밖에 모른다면 30으로 나눈 값을 입력하세요.";
+  }
+
+  const v = calc.views;
+  const placements = [
+    [1, elResDay, elResDayUsd],
+    [30, elResMonth, elResMonthUsd],
+    [365, elResYear, elResYearUsd]
+  ];
+  for (const [days, elV, elU] of placements) {
+    if (!v || v <= 0) {
+      elV.textContent = "—";
+      elU.textContent = "";
+      continue;
+    }
+    const lo = v * days / 1000 * calc.low;
+    const hi = v * days / 1000 * calc.high;
+    elV.textContent = fmtRangeKrw(lo, hi);
+    elU.textContent = fmtRangeUsd(lo, hi);
+  }
+}
+
+function initCalc() {
+  applyRpmDefaults();
+  renderCalc();
+}
+
+elCalcFormat.addEventListener("click", e => {
+  const b = e.target.closest("button[data-format]");
+  if (!b || b.dataset.format === calc.format) return;
+  calc.format = b.dataset.format;
+  applyRpmDefaults();
+  renderCalc();
+});
+
+elCalcRegion.addEventListener("click", e => {
+  const b = e.target.closest("button[data-cregion]");
+  if (!b || b.dataset.cregion === calc.region) return;
+  calc.region = b.dataset.cregion;
+  applyRpmDefaults();
+  if (calc.channelKey) {
+    const ch = CHANNEL_MAP[calc.channelKey];
+    if (ch) {
+      if (ch.daily[calc.region]) {
+        calc.views = ch.daily[calc.region];
+        calc.viewsAuto = true;
+        elCalcViews.value = calc.views.toLocaleString("ko-KR");
+      } else if (calc.viewsAuto) {
+        calc.views = null;
+        calc.viewsAuto = false;
+        elCalcViews.value = "";
+      }
+    }
+  }
+  renderCalc();
+});
+
+function onRpmInput(which) {
+  if (which === "low") {
+    const v = Number(elRpmLow.value) || 0;
+    calc.low = Math.min(v, calc.high);
+    elRpmLow.value = calc.low;
+  } else {
+    const v = Number(elRpmHigh.value) || 0;
+    calc.high = Math.max(v, calc.low);
+    elRpmHigh.value = calc.high;
+  }
+  renderCalc();
+}
+elRpmLow.addEventListener("input", () => onRpmInput("low"));
+elRpmHigh.addEventListener("input", () => onRpmInput("high"));
+
+elCalcViews.addEventListener("input", () => {
+  const digits = elCalcViews.value.replace(/[^0-9]/g, "");
+  const n = digits ? parseInt(digits, 10) : 0;
+  calc.views = n > 0 ? n : null;
+  calc.viewsAuto = false;
+  renderCalc();
+});
+elCalcViews.addEventListener("blur", () => {
+  if (calc.views) elCalcViews.value = calc.views.toLocaleString("ko-KR");
+});
+
+elCalcPresets.addEventListener("click", e => {
+  const b = e.target.closest(".preset");
+  if (!b) return;
+  calc.views = Number(b.dataset.views) || null;
+  calc.viewsAuto = false;
+  elCalcViews.value = calc.views ? calc.views.toLocaleString("ko-KR") : "";
+  renderCalc();
+});
+
+elCalcSearch.addEventListener("input", renderSuggest);
+elCalcSearch.addEventListener("focus", () => {
+  if (elCalcSearch.value.trim() && !calc.channelKey) renderSuggest();
+});
+elCalcSearch.addEventListener("blur", () => { setTimeout(closeSuggest, 160); });
+elCalcSearch.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const first = elCalcSuggest.querySelector(".sug-item");
+    if (first) applyChannel(first.dataset.key);
+  } else if (e.key === "Escape") {
+    closeSuggest();
+  }
+});
+elCalcSuggest.addEventListener("click", e => {
+  const b = e.target.closest(".sug-item");
+  if (b) applyChannel(b.dataset.key);
+});
+elCalcClear.addEventListener("click", () => {
+  calc.channelKey = null;
+  calc.views = null;
+  calc.viewsAuto = false;
+  elCalcSearch.value = "";
+  elCalcViews.value = "";
+  closeSuggest();
+  renderCalc();
 });
 
 function fmtUpdated(iso) {
@@ -1070,6 +2003,8 @@ function normalizeRow(r, i) {
     neutral: !!r.neutral,
     views: Number(r.views) || 0,
     likes: isFinite(likesNum) ? likesNum : null,
+    subscribers: Number(r.subscribers) || 0,
+    channelId: String(r.channelId || r.channel_id || ""),
     videoId: videoId || "",
     url: typeof r.url === "string" ? r.url : (videoId ? "https://www.youtube.com/watch?v=" + videoId : ""),
     source: typeof r.source === "string" ? r.source : ""
@@ -1097,6 +2032,8 @@ function normalizeData(json) {
 
 async function loadData() {
   elSearch.value = query;
+  buildChannels();
+  initCalc();
   // 1) 내장 2026-12-29 스냅샷으로 먼저 그림 (fallback)
   applyMeta();
   render();
@@ -1109,6 +2046,7 @@ async function loadData() {
     if (!norm) throw new Error("invalid data.json");
     DATA = norm;
     dataMeta = { updated_at: json.updated_at || json.videos_updated_at || "", kind: json.api_updated_at ? "live" : "snapshot" };
+    buildChannels();
     applyMeta();
     render();
   } catch (e) {
