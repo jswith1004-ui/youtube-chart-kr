@@ -27,6 +27,7 @@ from pathlib import Path
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data.json"
+HISTORY_DIR = ROOT / "data" / "history"
 API_URL = "https://www.googleapis.com/youtube/v3/videos"
 
 # 한 번에 최대 50개, 2페이지 → 최대 100개
@@ -182,6 +183,89 @@ def build_videos(items: list[dict], prev_videos: list[dict]) -> list[dict]:
     return rows
 
 
+def channel_from_subinfo(row: dict) -> str:
+    """subInfo('채널명 · 12/26 공개' / '채널명 · 12/28 LIVE')에서 채널명만 추출."""
+    sub = str(row.get("subInfo") or "")
+    if " · " in sub:
+        return sub.split(" · ", 1)[0].strip()
+    return sub.strip()
+
+
+def build_history_snapshot(data: dict, date: str, updated_at: str) -> dict:
+    """그날의 핵심 요약 스냅샷 — KR 상위 영상 30개 + KR 상위 채널 20개 (기존 data.json에서 발췌)."""
+    kr_top_videos = []
+    for v in (data.get("videos") or [])[:30]:
+        if not isinstance(v, dict):
+            continue
+        likes = v.get("likes")
+        kr_top_videos.append({
+            "id": str(v.get("videoId") or ""),
+            "title": str(v.get("name") or ""),
+            "channel": channel_from_subinfo(v),
+            "category": str(v.get("cat") or ""),
+            "views": int(v.get("views") or 0),
+            "likes": int(likes) if isinstance(likes, (int, float)) else None,
+        })
+
+    subs_by_name = {
+        str(r.get("name") or ""): r
+        for r in (data.get("subs") or [])
+        if isinstance(r, dict)
+    }
+    kr_top_channels = []
+    for c in (data.get("daily") or [])[:20]:
+        if not isinstance(c, dict):
+            continue
+        name = str(c.get("name") or "")
+        subs = c.get("subscribers")
+        if not isinstance(subs, (int, float)) or not subs:
+            s = subs_by_name.get(name)
+            subs = int(s.get("views") or 0) if isinstance(s, dict) else 0
+        kr_top_channels.append({
+            "name": name,
+            "category": str(c.get("cat") or ""),
+            "subs": int(subs or 0),
+            "dailyViews": int(c.get("views") or 0),
+        })
+
+    return {
+        "date": date,
+        "updated_at": updated_at,
+        "kr_top_videos": kr_top_videos,
+        "kr_top_channels": kr_top_channels,
+    }
+
+
+def write_history_snapshot(data: dict, now_kst: datetime) -> Path:
+    """data/history/{YYYY-MM-DD}.json 저장 + data/history/index.json(날짜 배열) 갱신."""
+    date = now_kst.strftime("%Y-%m-%d")
+    updated_at = str(data.get("updated_at") or now_kst.isoformat())
+    snapshot = build_history_snapshot(data, date, updated_at)
+    HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+    path = HISTORY_DIR / f"{date}.json"
+    path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    index_path = HISTORY_DIR / "index.json"
+    dates: list[str] = []
+    if index_path.exists():
+        try:
+            prev = json.loads(index_path.read_text(encoding="utf-8"))
+            if isinstance(prev, list):
+                dates = [str(x) for x in prev if isinstance(x, str)]
+            elif isinstance(prev, dict) and isinstance(prev.get("dates"), list):
+                dates = [str(x) for x in prev["dates"] if isinstance(x, str)]
+        except (json.JSONDecodeError, OSError):
+            dates = []
+    if date not in dates:
+        dates.append(date)
+    dates = sorted(set(dates))
+    index_path.write_text(json.dumps(dates, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[ok] data/history/{date}.json saved "
+          f"({len(snapshot['kr_top_videos'])} videos / {len(snapshot['kr_top_channels'])} channels)"
+          f" — index.json: {len(dates)} day(s)")
+    return path
+
+
 def main() -> int:
     api_key = (os.environ.get("YOUTUBE_API_KEY") or "").strip()
     if not api_key:
@@ -196,6 +280,7 @@ def main() -> int:
 
     now_kst = datetime.now(KST).replace(microsecond=0)
     failed = False
+    updated_any = False
 
     for region, target in REGIONS:
         if target == "global":
@@ -223,6 +308,7 @@ def main() -> int:
             continue
 
         rows = build_videos(items, prev_videos)
+        updated_any = True
         if target == "global":
             data.setdefault("global", {})
             data["global"]["videos"] = rows
@@ -240,8 +326,33 @@ def main() -> int:
     top = data["videos"][0] if data.get("videos") else {}
     print(f"[ok] data.json updated at {data['updated_at']} — KR {len(data.get('videos', []))} / "
           f"GL {len((data.get('global') or {}).get('videos', []))} videos (top: {top.get('name', '-')})")
+
+    # 성공적으로 갱신된 날에만 일별 실측 스냅샷 누적 (data/history/)
+    if updated_any:
+        write_history_snapshot(data, now_kst)
     return 1 if failed else 0
 
 
+def snapshot_from_current_data() -> int:
+    """API 키 없이 현재 data.json 기준으로 오늘 스냅샷만 생성 (초기 누적·백필용)."""
+    if not DATA_PATH.exists():
+        print("[error] data.json not found", file=sys.stderr)
+        return 1
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    date_str = str(data.get("snapshot_date") or "")
+    updated_at = str(data.get("updated_at") or "")
+    try:
+        when = parse_dt(updated_at) if updated_at else datetime.now(KST)
+    except ValueError:
+        when = datetime.now(KST)
+    if date_str:
+        y, m, d = (int(x) for x in date_str.split("-"))
+        when = when.replace(year=y, month=m, day=d)
+    write_history_snapshot(data, when.replace(microsecond=0))
+    return 0
+
+
 if __name__ == "__main__":
+    if "--snapshot-only" in sys.argv[1:]:
+        sys.exit(snapshot_from_current_data())
     sys.exit(main())
