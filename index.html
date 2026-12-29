@@ -1254,6 +1254,42 @@
     padding: 2px 8px 0;
   }
 
+  .visit-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 8px 4px;
+    text-align: center;
+  }
+
+  .visit-badge {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    border-radius: 3px;
+    transition: opacity .15s ease;
+  }
+
+  .visit-badge:hover { opacity: .82; }
+
+  .visit-badge:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .visit-badge img {
+    display: block;
+    height: 20px;
+    width: auto;
+  }
+
+  .visit-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--faint);
+  }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -1519,6 +1555,13 @@
     데이터 출처: playboard.co 일간 영상·채널 차트(한국/전세계), youtube-rank.com 국내 구독자·급상승, worldtopvideo.unclepony.com 전세계 구독자 TOP 100 (2026-12-29 스냅샷), YouTube 영상 페이지 좋아요 수.<br>
     영상 탭은 조회수 높은 순으로 정렬되며, 행을 누르면 유튜브 영상이 새 탭으로 바로 열립니다. 전체 순위(최대 100위)는 한 화면에 모두 표시됩니다.
   </div>
+
+  <footer class="visit-counter" id="visitCounter" aria-label="사이트 방문 카운터">
+    <a class="visit-badge" href="https://hits.sh/jswith1004-ui.github.io/youtube-chart-kr/" target="_blank" rel="noopener noreferrer" title="hits.sh 공개 방문 카운터">
+      <img src="https://hits.sh/jswith1004-ui.github.io/youtube-chart-kr.svg?view=today-total&style=flat-square&label=%EC%98%A4%EB%8A%98%20%2F%20%EB%88%84%EC%A0%81%20%EB%B0%A9%EB%AC%B8&labelColor=111827&color=ec4899" alt="오늘 / 누적 방문" height="20" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </a>
+    <div class="visit-note">공개 방문 카운터 (재방문 포함 · 실시간 정확 수치는 GA4 기준)</div>
+  </footer>
 
 </div>
 
