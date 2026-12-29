@@ -730,11 +730,13 @@
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
-    height: 42px;
-    padding: 0 4px;
+    min-height: 42px;
+    padding: 4px;
     border-radius: 11px;
     cursor: pointer;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.25;
+    word-break: keep-all;
     transition: background 140ms ease-out, color 140ms ease-out;
   }
   .seg button.active {
@@ -747,7 +749,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-  @media (max-width: 380px) {
+  @media (max-width: 480px) {
     .seg-2col { grid-template-columns: 1fr; }
   }
 
