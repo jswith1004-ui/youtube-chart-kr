@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유튜브 예상 수익 계산기 (조회수·구독자·월수익) | 유튜브 차트 프로</title>
+<meta name="description" content="유튜브 조회수와 RPM(1,000회 재생당 광고 수익)으로 예상 일간·월간·연간 수익의 범위와 중간값을 계산하는 무료 유튜브 수익 계산기입니다. 롱폼·쇼츠, 한국·해외 RPM 프리셋과 인기 채널 자동완성(실제 일간 조회수 자동 입력)을 제공합니다.">
+<meta name="keywords" content="유튜브 수익 계산기, 유튜브 예상 수익, 유튜브 조회수 수익, 유튜브 쇼츠 수익, 유튜브 RPM, 유튜브 월수익, 유튜브 구독자 수익, 유튜브 수익 계산, 유튜브 광고 수익">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101828">
+<link rel="canonical" href="https://jswith1004-ui.github.io/youtube-chart-kr/calculator.html">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta property="og:title" content="유튜브 예상 수익 계산기 (조회수·구독자·월수익) | 유튜브 차트 프로">
+<meta property="og:description" content="조회수와 RPM만 넣으면 유튜브 예상 월수익의 범위와 중간값을 바로 계산. 롱폼·쇼츠, 한국·해외 프리셋과 인기 채널 자동완성까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jswith1004-ui.github.io/youtube-chart-kr/calculator.html">
+<meta property="og:site_name" content="유튜브 차트 프로">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="유튜브 예상 수익 계산기 (조회수·구독자·월수익) | 유튜브 차트 프로">
+<meta name="twitter:description" content="유튜브 조회수·RPM으로 예상 월수익 범위와 중간값을 계산하는 무료 수익 계산기.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "유튜브 예상 수익 계산기",
+      "url": "https://jswith1004-ui.github.io/youtube-chart-kr/calculator.html",
+      "description": "유튜브 조회수와 RPM(1,000회 재생당 광고 수익)으로 예상 일간·월간·연간 수익의 범위와 중간값을 계산하는 무료 웹 도구. 롱폼·쇼츠, 한국·해외 시청 지역별 RPM 프리셋과 인기 채널 자동완성 검색 제공",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "JavaScript를 지원하는 모던 웹 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "일간 조회수 입력 → 예상 일간·월간(×30)·연간(×365) 광고 수익 범위와 중간값",
+        "롱폼·쇼츠, 한국(KR)·해외(Global) RPM 프리셋",
+        "최소·최대 RPM 슬라이더 직접 조절",
+        "인기 채널 자동완성 검색으로 실제 일간 조회수 자동 입력",
+        "원화·달러(≈1,400원) 환산 표시"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "유튜브 차트 프로",
+        "url": "https://jswith1004-ui.github.io/youtube-chart-kr/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "유튜브 조회수 1회당 수익은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "유튜브 광고 수익은 조회수 1회당이 아니라 1,000회 재생당 광고 수익(RPM)으로 계산합니다. 이 계산기의 한국 롱폼 기본 RPM 1,500~4,000원을 1,000으로 나누면 조회수 1회당 약 1.5~4원 수준이고, 한국 쇼츠 기본 RPM 50~200원은 조회수 1회당 약 0.05~0.2원 수준입니다. 실제 단가는 주제, 시청자 국가, 광고 시즌에 따라 크게 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쇼츠와 롱폼 RPM 차이는 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쇼츠는 광고 노출 방식이 짧고 시청 단가가 낮아 같은 조회수라도 롱폼보다 훨씬 낮게 잡힙니다. 이 계산기의 기본값은 한국 쇼츠 50~200원, 한국 롱폼 1,500~4,000원(1,000회 재생당)으로 롱폼이 약 20~30배 높으며, 해외 시청도 쇼츠 200~600원, 롱폼 4,000~12,000원으로 차이가 큽니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "구독자 수만으로 유튜브 수익을 계산할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구독자 수만으로는 실제 조회수를 알 수 없어 수익을 정확히 추정하기 어렵습니다. 위 검색창에 채널 이름을 입력해 일간 조회수 데이터가 있는 채널을 고르면 실제 일간 조회수가 자동으로 입력되어 계산됩니다. 구독자 수는 자동완성 목록에서 채널 규모를 판단하는 참고값으로 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여기서 나온 금액이 실제 유튜브 수익인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 광고 수익만 기준으로 한 추정치입니다. 입력한 RPM 범위와 환율(1달러 ≈ 1,400원)을 단순 적용한 값이라 실제 정산액은 유튜브 애드센스 정책, 시청 지속시간, 주제·시청자 국가별 광고 단가, 세금 등에 따라 달라질 수 있습니다. 멤버십, 슈퍼챗, 브랜드 협찬 수익은 포함되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 조회수만 아는데 수익을 계산할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월간 조회수를 30으로 나눈 값을 일간 조회수에 입력하면 월 기준에 가깝게 계산됩니다. 결과는 일간·월간(×30)·연간(×365) 예상 수익으로 함께 표시됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense (게시자 ID ca-pub-4023030421367303) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4023030421367303" crossorigin="anonymous"></script>
+<!-- Google Tag Manager / gtag (GTM-K5NVCTWB) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5NVCTWB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Analytics 4 (G-XPGTCSCQ9S) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XPGTCSCQ9S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XPGTCSCQ9S');
+</script>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F2F4F7;
+    --fill-strong: #E4E7EC;
+    --text: #111214;
+    --quiet: #5E636B;
+    --faint: #8C929B;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --up: #D92D20;
+    --up-soft: #FEE4E2;
+    --ok: #067647;
+    --ok-soft: #DCFAE6;
+    --blue: #175CD3;
+    --blue-soft: #EFF8FF;
+    --amber: #B54708;
+    --amber-soft: #FEF0C7;
+    --radius-card: 20px;
+    --radius-sm: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0F1115;
+      --card: #191C22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --fill-strong: rgba(255, 255, 255, 0.13);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #787E8A;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --up: #F97066;
+      --up-soft: rgba(249, 112, 102, 0.16);
+      --ok: #47CD89;
+      --ok-soft: rgba(71, 205, 137, 0.14);
+      --blue: #53B1FD;
+      --blue-soft: rgba(83, 177, 253, 0.14);
+      --amber: #FEC84B;
+      --amber-soft: rgba(254, 200, 75, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ===== 상단 네비게이션 ===== */
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 8px 10px;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .site-brand img { display: block; width: 26px; height: 26px; }
+  .site-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .site-links a {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    padding: 8px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 140ms ease-out, color 140ms ease-out;
+  }
+  .site-links a:hover { background: var(--fill); color: var(--text); }
+  .site-links a[aria-current="page"] { background: var(--key); color: var(--on-key); }
+
+  /* ===== Hero v5 (index.html과 동일한 다크 글래스 히어로) ===== */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(244, 63, 94, 0.20) 0%, rgba(244, 63, 94, 0) 46%),
+      radial-gradient(120% 100% at 0% 100%, rgba(99, 102, 241, 0.20) 0%, rgba(99, 102, 241, 0) 48%),
+      linear-gradient(135deg, #0b0d14 0%, #131624 54%, #1a1120 100%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+      0 22px 48px -18px rgba(9, 11, 22, 0.62),
+      0 2px 6px rgba(9, 11, 22, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -150px;
+    right: -110px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244, 63, 94, 0.34) 0%, rgba(244, 63, 94, 0.10) 38%, rgba(244, 63, 94, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -170px;
+    left: -120px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.30) 0%, rgba(99, 102, 241, 0.08) 40%, rgba(99, 102, 241, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      radial-gradient(rgba(255, 255, 255, 0.20) 1px, transparent 1.2px);
+    background-size: 32px 32px, 32px 32px, 16px 16px;
+    -webkit-mask-image: radial-gradient(120% 100% at 18% 0%, #000 0%, rgba(0, 0, 0, 0.55) 44%, transparent 82%);
+    mask-image: radial-gradient(120% 100% at 18% 0%, #000 0%, rgba(0, 0, 0, 0.55) 44%, transparent 82%);
+  }
+  .hero-top, .hero-sub, .hero-stats { position: relative; z-index: 1; }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+  }
+  .hero-logo-wrap {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 10px 24px -8px rgba(244, 63, 94, 0.65),
+      0 0 0 4px rgba(244, 63, 94, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .hero-logo { width: 38px; height: 38px; flex-shrink: 0; display: block; }
+  .hero-title-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    min-width: 0;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hero-pill-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #FDA4AF;
+    flex-shrink: 0;
+  }
+  .hero-scope {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(244, 63, 94, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.34);
+    color: #FECDD3;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .hero-sub {
+    margin: -4px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: rgba(255, 255, 255, 0.70);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .kpi {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 12px 11px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.035) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 16px -10px rgba(0, 0, 0, 0.5);
+  }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--kpi-a, #FB7185) 0%, rgba(255, 255, 255, 0) 88%);
+    opacity: 0.95;
+  }
+  .kpi::after {
+    content: "";
+    position: absolute;
+    right: -34px;
+    top: -34px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--kpi-glow, rgba(244, 63, 94, 0.20)) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .kpi > * { position: relative; z-index: 1; }
+  .kpi-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .kpi-ico {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--kpi-a, #FB7185);
+    background: var(--kpi-soft, rgba(244, 63, 94, 0.17));
+    box-shadow: inset 0 0 0 1px var(--kpi-ring, rgba(244, 63, 94, 0.30));
+  }
+  .kpi-ico svg { width: 13px; height: 13px; display: block; }
+  .kpi-k {
+    min-width: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.62);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-v {
+    font-size: clamp(15px, 1.8vw, 19px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .kpi-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.50);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-crimson { --kpi-a: #FB7185; --kpi-soft: rgba(244, 63, 94, 0.17); --kpi-ring: rgba(244, 63, 94, 0.30); --kpi-glow: rgba(244, 63, 94, 0.22); }
+  .kpi-amber { --kpi-a: #FBBF24; --kpi-soft: rgba(245, 158, 11, 0.16); --kpi-ring: rgba(245, 158, 11, 0.30); --kpi-glow: rgba(245, 158, 11, 0.20); }
+  .kpi-emerald { --kpi-a: #34D399; --kpi-soft: rgba(16, 185, 129, 0.16); --kpi-ring: rgba(16, 185, 129, 0.30); --kpi-glow: rgba(16, 185, 129, 0.20); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 16px 14px 14px; gap: 12px; }
+    .hero h1 { font-size: 20px; }
+    .hero-meta { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 8px; width: 100%; justify-content: flex-start; }
+    .hero-pill-row { justify-content: flex-start; }
+    .hero-sub { margin-top: -2px; font-size: 11.5px; letter-spacing: -0.02em; }
+    .hero-stats { grid-template-columns: 1fr; gap: 8px; }
+    .kpi { padding: 10px 10px 9px; }
+  }
+
+  /* ===== 수익 계산기 카드 (index.html과 동일한 컴포넌트) ===== */
+  .calc-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .calc-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .calc-head p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .calc-data-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+  }
+
+  .calc-search { position: relative; }
+  .search-input {
+    appearance: none;
+    border: none;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .search-input::placeholder { color: var(--faint); font-weight: 500; }
+  .search-input:focus { outline: 2px solid var(--key); outline-offset: 1px; }
+  .calc-search .search-input { background: var(--fill); }
+  .calc-suggest {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: var(--card);
+    border: 1px solid var(--fill-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 12px 28px rgba(16, 24, 40, 0.16);
+    z-index: 30;
+    overflow: hidden;
+    display: none;
+  }
+  .calc-suggest.show { display: block; }
+  .sug-item {
+    appearance: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    min-height: 48px;
+    font-family: inherit;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .sug-item + .sug-item { border-top: 1px solid var(--fill); }
+  .sug-item:hover, .sug-item:active { background: var(--fill); }
+  .sug-main { min-width: 0; flex: 1; }
+  .sug-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sug-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sug-reg {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .sug-empty {
+    padding: 14px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--quiet);
+    text-align: center;
+  }
+
+  .calc-channel {
+    display: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--blue-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .calc-channel.show { display: flex; }
+  .calc-channel-main { min-width: 0; }
+  .calc-channel-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .calc-channel-meta {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .calc-clear {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 2px;
+    min-height: 32px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .calc-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .calc-label .calc-hint {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--faint);
+    text-align: right;
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 4px;
+  }
+  .seg button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    min-height: 42px;
+    padding: 4px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: normal;
+    line-height: 1.25;
+    word-break: keep-all;
+    transition: background 140ms ease-out, color 140ms ease-out;
+  }
+  .seg button.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.14);
+  }
+  .seg-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 480px) {
+    .seg-2col { grid-template-columns: 1fr; }
+  }
+
+  .calc-views-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+  }
+  .calc-views-wrap:focus-within { outline: 2px solid var(--key); }
+  .calc-views-wrap input {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    height: 48px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+  .calc-views-wrap input:focus { outline: none; }
+  .calc-views-unit {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .preset-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .preset {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .preset:active { background: var(--fill-strong); }
+
+  .rpm-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rpm-line {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 82px;
+    align-items: center;
+    gap: 8px;
+  }
+  .rpm-line label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .rpm-line output {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .rpm-line input[type="range"] {
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    accent-color: var(--key);
+  }
+
+  .calc-results {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .calc-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .calc-res {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    min-width: 0;
+  }
+  .calc-res.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .calc-res-k {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.72;
+  }
+  .calc-res-v {
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .calc-res-range {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.78;
+    line-height: 1.4;
+  }
+  .calc-res-usd {
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.68;
+    min-height: 14px;
+  }
+  .calc-disclaimer {
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--quiet);
+    background: var(--amber-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .calc-disclaimer strong { color: var(--amber); }
+  .calc-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--faint);
+  }
+
+  /* ===== 광고 배너 (쿠팡 파트너스 다이나믹 배너) ===== */
+  .ad-banner {
+    background: var(--amber-soft);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ad-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ad-badge { font-size: 11px; font-weight: 700; color: var(--amber); }
+  .ad-type { font-size: 11px; font-weight: 600; color: var(--quiet); }
+  .coupang-carousel-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    justify-content: center;
+    justify-content: safe center;
+    align-items: center;
+    border-radius: 10px;
+    background: var(--card);
+    padding: 4px;
+  }
+  #coupangDynamicHost { flex: 0 0 auto; line-height: 0; }
+  .ad-disclosure { font-size: 11px; color: var(--quiet); line-height: 1.4; }
+
+  /* ===== 안내·FAQ 카드 ===== */
+  .info-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .info-card h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .info-card p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--quiet);
+  }
+  .table-wrap { overflow-x: auto; }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 420px;
+  }
+  .spec-table th, .spec-table td {
+    text-align: left;
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--fill);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .spec-table th { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td:last-child, .spec-table th:last-child { text-align: right; }
+  .formula-box {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--quiet);
+  }
+  .formula-box strong { color: var(--text); }
+
+  .faq-list { display: flex; flex-direction: column; gap: 8px; }
+  .faq-item { background: var(--fill); border-radius: var(--radius-sm); padding: 0 12px; }
+  .faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 12px 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 16px;
+    line-height: 1;
+    color: var(--quiet);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { margin: 0 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+
+  /* ===== 푸터 ===== */
+  .site-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 8px 4px;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--faint);
+  }
+  .site-foot a { color: var(--quiet); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="사이트 이동">
+    <a class="site-brand" href="./">
+      <img src="./favicon.svg" width="26" height="26" alt="유튜브 차트 프로">
+      <span>유튜브 차트 프로</span>
+    </a>
+    <div class="site-links">
+      <a href="./">순위 차트</a>
+      <a href="./thumbnail.html">썸네일 추출기</a>
+      <a href="./calculator.html" aria-current="page">수익 계산기</a>
+    </div>
+  </nav>
+
+  <section class="hero" aria-label="유튜브 예상 수익 계산기 소개">
+    <div class="hero-texture" aria-hidden="true"></div>
+    <div class="hero-top">
+      <div class="hero-brand">
+        <span class="hero-logo-wrap">
+          <img class="hero-logo" src="./favicon.svg" alt="유튜브 차트 프로 로고" width="38" height="38">
+        </span>
+        <div class="hero-title-line">
+          <h1>유튜브 예상 수익 계산기</h1>
+          <span class="hero-tag">REVENUE CALC</span>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-pill-row">
+          <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>무료 · 즉시 계산</span>
+          <span class="hero-scope">조회수 · RPM</span>
+        </div>
+      </div>
+    </div>
+    <p class="hero-sub">조회수와 RPM(1,000회 재생당 광고 수익)만 알면 예상 일간·월간·연간 수익을 범위와 중간값으로 계산해요. 인기 채널을 검색하면 실제 일간 조회수가 자동 입력됩니다.</p>
+    <div class="hero-stats">
+      <div class="kpi kpi-crimson">
+        <div class="kpi-head">
+          <span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5l5.5-6 4 4L21 6.5"/><path d="M15.5 6.5H21v5.5"/></svg></span>
+          <span class="kpi-k">예상 수익 범위</span>
+        </div>
+        <div class="kpi-v">일간 · 월간 · 연간</div>
+        <div class="kpi-sub">최소~최대 범위와 중간값</div>
+      </div>
+      <div class="kpi kpi-amber">
+        <div class="kpi-head">
+          <span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></span>
+          <span class="kpi-k">RPM 프리셋</span>
+        </div>
+        <div class="kpi-v">롱폼 · 쇼츠</div>
+        <div class="kpi-sub">한국(KR) · 해외(Global)</div>
+      </div>
+      <div class="kpi kpi-emerald">
+        <div class="kpi-head">
+          <span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></svg></span>
+          <span class="kpi-k">채널 자동완성</span>
+        </div>
+        <div class="kpi-v">실제 일간 조회수</div>
+        <div class="kpi-sub">유튜브 차트 프로 인기 채널 data.json 기준</div>
+      </div>
+    </div>
+  </section>
+
+  <main style="display:contents">
+  <section class="calc-card" id="calcPanel" aria-labelledby="calcTitle">
+    <div class="calc-head">
+      <h2 id="calcTitle">조회수로 유튜브 예상 수익 계산하기</h2>
+      <p>채널을 검색해 실제 일간 조회수로 계산하거나, 조회수를 직접 입력해 계산해 보세요. 영상 포맷과 시청 지역을 고르면 기본 RPM이 자동으로 적용됩니다.</p>
+    </div>
+
+    <p class="calc-data-note" id="calcDataNote" role="status" hidden></p>
+
+    <div class="calc-search">
+      <label class="sr-only" for="calcSearch">수익 계산할 채널 검색</label>
+      <input type="search" class="search-input" id="calcSearch" placeholder="채널 검색 (예: 김프로, ILLIT, YTN, BTS, MrBeast)" aria-label="수익 계산할 채널 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="calcSuggest">
+      <div class="calc-suggest" id="calcSuggest" role="listbox"></div>
+    </div>
+
+    <div class="calc-channel" id="calcChannel">
+      <div class="calc-channel-main">
+        <div class="calc-channel-name" id="calcChannelName"></div>
+        <div class="calc-channel-meta" id="calcChannelMeta"></div>
+      </div>
+      <button type="button" class="calc-clear" id="calcClear">해제</button>
+    </div>
+
+    <div class="seg-2col">
+      <div class="calc-field">
+        <div class="calc-label"><span>영상 포맷</span></div>
+        <div class="seg" id="calcFormat" role="group" aria-label="영상 포맷">
+          <button type="button" data-format="long" class="active" aria-pressed="true">롱폼</button>
+          <button type="button" data-format="short" aria-pressed="false">쇼츠</button>
+        </div>
+      </div>
+      <div class="calc-field">
+        <div class="calc-label"><span>시청 지역</span></div>
+        <div class="seg" id="calcRegion" role="group" aria-label="시청 지역">
+          <button type="button" data-cregion="kr" class="active" aria-pressed="true">한국 (KR)</button>
+          <button type="button" data-cregion="global" aria-pressed="false">해외·영어권 (Global)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-field">
+      <div class="calc-label"><span>1,000회 재생당 광고 수익 (RPM)</span><span class="calc-hint" id="calcRpmHint">롱폼 · 한국 기본값</span></div>
+      <div class="rpm-row">
+        <div class="rpm-line">
+          <label for="rpmLow">최소 RPM</label>
+          <input type="range" id="rpmLow" min="0" max="20000" step="100" value="1500" aria-label="최소 RPM">
+          <output id="rpmLowOut" for="rpmLow">₩1,500</output>
+        </div>
+        <div class="rpm-line">
+          <label for="rpmHigh">최대 RPM</label>
+          <input type="range" id="rpmHigh" min="0" max="20000" step="100" value="4000" aria-label="최대 RPM">
+          <output id="rpmHighOut" for="rpmHigh">₩4,000</output>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-field">
+      <div class="calc-label"><span>일간 조회수</span><span class="calc-hint">유튜브 스튜디오 조회수 기준</span></div>
+      <div class="calc-views-wrap">
+        <input type="text" id="calcViews" inputmode="numeric" placeholder="예: 1,000,000" aria-label="일간 조회수" autocomplete="off">
+        <span class="calc-views-unit">회 / 일</span>
+      </div>
+      <div class="preset-row" id="calcPresets">
+        <button type="button" class="preset" data-views="10000">1만</button>
+        <button type="button" class="preset" data-views="100000">10만</button>
+        <button type="button" class="preset" data-views="1000000">100만</button>
+        <button type="button" class="preset" data-views="10000000">1,000만</button>
+      </div>
+      <div class="calc-note" id="calcViewsNote">채널을 선택하면 확보된 일간 조회수가 자동으로 입력됩니다. 월간 조회수밖에 모른다면 30으로 나눈 값을 입력하세요.</div>
+    </div>
+
+    <div class="calc-results" aria-live="polite">
+      <div class="calc-res primary">
+        <div class="calc-res-k">일간 예상 광고 수익</div>
+        <div class="calc-res-v" id="resDay">—</div>
+        <div class="calc-res-range" id="resDayRange"></div>
+        <div class="calc-res-usd" id="resDayUsd"></div>
+      </div>
+      <div class="calc-res">
+        <div class="calc-res-k">월간 (×30)</div>
+        <div class="calc-res-v" id="resMonth">—</div>
+        <div class="calc-res-range" id="resMonthRange"></div>
+        <div class="calc-res-usd" id="resMonthUsd"></div>
+      </div>
+      <div class="calc-res">
+        <div class="calc-res-k">연간 (×365)</div>
+        <div class="calc-res-v" id="resYear">—</div>
+        <div class="calc-res-range" id="resYearRange"></div>
+        <div class="calc-res-usd" id="resYearUsd"></div>
+      </div>
+    </div>
+
+    <div class="calc-disclaimer">
+      <strong>참고</strong> · 큰 금액은 일간 조회수 ÷ 1,000 × RPM(최소~최대 중간값) 기준 추정치이고, 최소~최대 범위는 입력한 RPM 범위 그대로 계산했습니다. 환율은 1 USD ≈ 1,400원 참고치이며, 국가·주제·시청지속시간·광고 단가에 따라 실제 수익과 다를 수 있는 추정치입니다. 광고 수익만 반영한 값입니다.
+    </div>
+  </section>
+
+  <aside class="ad-banner" id="adBanner" aria-label="쿠팡 파트너스 제휴 광고" hidden>
+    <div class="ad-top">
+      <span class="ad-badge">쿠팡 파트너스</span>
+      <span class="ad-type">제휴 광고</span>
+    </div>
+    <div class="coupang-carousel-wrap">
+      <div id="coupangDynamicHost"></div>
+    </div>
+    <div class="ad-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+  </aside>
+
+  <section class="info-card" aria-labelledby="formulaTitle">
+    <h2 id="formulaTitle">유튜브 수익 계산 공식과 RPM 프리셋</h2>
+    <div class="formula-box">
+      <strong>일간 예상 수익 = 일간 조회수 ÷ 1,000 × RPM</strong><br>
+      월간 = 일간 × 30 · 연간 = 일간 × 365 · 중간값 = 최소~최대 RPM의 가운데 값 적용 · 환율 1 USD ≈ 1,400원
+    </div>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr><th>영상 포맷</th><th>시청 지역</th><th>최소 RPM</th><th>최대 RPM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>롱폼</td><td>한국 (KR)</td><td>₩1,500</td><td>₩4,000</td></tr>
+          <tr><td>롱폼</td><td>해외·영어권 (Global)</td><td>₩4,000</td><td>₩12,000</td></tr>
+          <tr><td>쇼츠</td><td>한국 (KR)</td><td>₩50</td><td>₩200</td></tr>
+          <tr><td>쇼츠</td><td>해외·영어권 (Global)</td><td>₩200</td><td>₩600</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>위 값은 1,000회 재생당 광고 수익(RPM)의 기본 프리셋이며, 슬라이더로 직접 조절할 수 있습니다. 광고 수익만 기준으로 한 추정치로 멤버십·슈퍼챗·브랜드 협찬 수익은 포함되지 않습니다.</p>
+  </section>
+
+  <section class="info-card faq-card" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">유튜브 수익 계산기 자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>유튜브 조회수 1회당 수익은 얼마인가요?</summary>
+        <p>유튜브 광고 수익은 조회수 1회당이 아니라 1,000회 재생당 광고 수익(RPM)으로 계산합니다. 이 계산기의 한국 롱폼 기본 RPM 1,500~4,000원을 1,000으로 나누면 조회수 1회당 약 1.5~4원 수준이고, 한국 쇼츠 기본 RPM 50~200원은 조회수 1회당 약 0.05~0.2원 수준입니다. 실제 단가는 주제, 시청자 국가, 광고 시즌에 따라 크게 달라집니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>쇼츠와 롱폼 RPM 차이는 얼마나 되나요?</summary>
+        <p>쇼츠는 광고 노출 방식이 짧고 시청 단가가 낮아 같은 조회수라도 롱폼보다 훨씬 낮게 잡힙니다. 이 계산기의 기본값은 한국 쇼츠 50~200원, 한국 롱폼 1,500~4,000원(1,000회 재생당)으로 롱폼이 약 20~30배 높으며, 해외 시청도 쇼츠 200~600원, 롱폼 4,000~12,000원으로 차이가 큽니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>구독자 수만으로 유튜브 수익을 계산할 수 있나요?</summary>
+        <p>구독자 수만으로는 실제 조회수를 알 수 없어 수익을 정확히 추정하기 어렵습니다. 위 검색창에 채널 이름을 입력해 일간 조회수 데이터가 있는 채널을 고르면 실제 일간 조회수가 자동으로 입력되어 계산됩니다. 구독자 수는 자동완성 목록에서 채널 규모를 판단하는 참고값으로 보여 줍니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>여기서 나온 금액이 실제 유튜브 수익인가요?</summary>
+        <p>아니요. 광고 수익만 기준으로 한 추정치입니다. 입력한 RPM 범위와 환율(1달러 ≈ 1,400원)을 단순 적용한 값이라 실제 정산액은 유튜브 애드센스 정책, 시청 지속시간, 주제·시청자 국가별 광고 단가, 세금 등에 따라 달라질 수 있습니다. 멤버십, 슈퍼챗, 브랜드 협찬 수익은 포함되지 않습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>월 조회수만 아는데 수익을 계산할 수 있나요?</summary>
+        <p>월간 조회수를 30으로 나눈 값을 일간 조회수에 입력하면 월 기준에 가깝게 계산됩니다. 결과는 일간·월간(×30)·연간(×365) 예상 수익으로 함께 표시됩니다.</p>
+      </details>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot">
+    <div>© 2026 유튜브 차트 프로 · <a href="./">한국·전세계 유튜브 순위 차트</a> · <a href="./thumbnail.html">유튜브 썸네일 고화질 추출기</a></div>
+    <div>채널 일간 조회수는 유튜브 차트 프로의 data.json(Playboard 공개 일간 차트 기반)을 불러오며, 모든 계산은 브라우저에서 이뤄집니다.</div>
+  </footer>
+</div>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 공식 스크립트 — 페이지 전체에서 1회만 로드 -->
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ===== 수익 계산기 (index.html 과 동일한 계산 로직) =====
+  var KRW_USD = 1400;
+  var RPM_TABLE = {
+    long: {
+      kr: { low: 1500, high: 4000, max: 20000, step: 100 },
+      global: { low: 4000, high: 12000, max: 40000, step: 100 }
+    },
+    short: {
+      kr: { low: 50, high: 200, max: 1000, step: 10 },
+      global: { low: 200, high: 600, max: 3000, step: 10 }
+    }
+  };
+  var CHANNEL_ALIAS = {
+    bangtantv: ["bts", "방탄소년단", "방탄"],
+    blackpink: ["블랙핑크"],
+    kimprokimpro: ["김프로", "kimpro", "kim pro"]
+  };
+  var TABS = ["videos", "daily", "subs", "rising"];
+
+  var DATA = null;
+  var dataMeta = { updated_at: "" };
+  var CHANNELS = [];
+  var CHANNEL_MAP = {};
+  var calc = {
+    format: "long",
+    region: "kr",
+    low: 1500,
+    high: 4000,
+    views: null,
+    viewsAuto: false,
+    channelKey: null
+  };
+
+  var elCalcSearch = document.getElementById("calcSearch");
+  var elCalcSuggest = document.getElementById("calcSuggest");
+  var elCalcChannel = document.getElementById("calcChannel");
+  var elCalcChannelName = document.getElementById("calcChannelName");
+  var elCalcChannelMeta = document.getElementById("calcChannelMeta");
+  var elCalcClear = document.getElementById("calcClear");
+  var elCalcFormat = document.getElementById("calcFormat");
+  var elCalcRegion = document.getElementById("calcRegion");
+  var elRpmLow = document.getElementById("rpmLow");
+  var elRpmHigh = document.getElementById("rpmHigh");
+  var elRpmLowOut = document.getElementById("rpmLowOut");
+  var elRpmHighOut = document.getElementById("rpmHighOut");
+  var elRpmHint = document.getElementById("calcRpmHint");
+  var elCalcViews = document.getElementById("calcViews");
+  var elCalcViewsNote = document.getElementById("calcViewsNote");
+  var elCalcPresets = document.getElementById("calcPresets");
+  var elResDay = document.getElementById("resDay");
+  var elResDayRange = document.getElementById("resDayRange");
+  var elResDayUsd = document.getElementById("resDayUsd");
+  var elResMonth = document.getElementById("resMonth");
+  var elResMonthRange = document.getElementById("resMonthRange");
+  var elResMonthUsd = document.getElementById("resMonthUsd");
+  var elResYear = document.getElementById("resYear");
+  var elResYearRange = document.getElementById("resYearRange");
+  var elResYearUsd = document.getElementById("resYearUsd");
+  var elDataNote = document.getElementById("calcDataNote");
+  var elBanner = document.getElementById("adBanner");
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // "1,031만" / "1.36억" 같은 표시값을 숫자로 변환 — views 필드가 없을 때 대비
+  function parseVal(v) {
+    var m = String(v == null ? "" : v).replace(/,/g, "").match(/([0-9.]+)\s*(억|만|천)?/);
+    if (!m) return 0;
+    var n = parseFloat(m[1]) || 0;
+    if (m[2] === "억") return Math.round(n * 100000000);
+    if (m[2] === "만") return Math.round(n * 10000);
+    if (m[2] === "천") return Math.round(n * 1000);
+    return Math.round(n);
+  }
+
+  function normalizeRow(r, i) {
+    var likesNum = (r.likes === null || r.likes === undefined || r.likes === "") ? null : Number(r.likes);
+    return {
+      rank: Number(r.rank) || i + 1,
+      name: String(r.name == null ? "" : r.name),
+      cat: String(r.cat == null ? "기타" : r.cat),
+      subInfo: String(r.subInfo == null ? "" : r.subInfo),
+      val: String(r.val == null ? "" : r.val),
+      delta: String(r.delta == null ? "" : r.delta),
+      neutral: !!r.neutral,
+      views: Number(r.views) || 0,
+      likes: isFinite(likesNum) ? likesNum : null,
+      subscribers: Number(r.subscribers) || 0,
+      channelId: String(r.channelId || r.channel_id || ""),
+      videoId: String(r.videoId || r.video_id || ""),
+      source: typeof r.source === "string" ? r.source : ""
+    };
+  }
+
+  function normalizeData(json) {
+    if (!json || typeof json !== "object") return null;
+    var out = {};
+    for (var i = 0; i < TABS.length; i++) {
+      var k = TABS[i];
+      if (!Array.isArray(json[k])) return null;
+      out[k] = json[k].filter(function (r) { return r && typeof r === "object"; }).map(normalizeRow);
+    }
+    var g = json.global;
+    out.global = {};
+    for (var j = 0; j < TABS.length; j++) {
+      var gk = TABS[j];
+      out.global[gk] = (g && Array.isArray(g[gk])) ? g[gk].filter(function (r) { return r && typeof r === "object"; }).map(normalizeRow) : [];
+    }
+    return out;
+  }
+
+  function fmtViews(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return "0";
+    if (n >= 100000000) {
+      var v = n / 100000000;
+      return (v >= 10 ? Math.round(v).toLocaleString("ko-KR") : (Math.round(v * 100) / 100).toString()) + "억";
+    }
+    if (n >= 10000) {
+      var w = n / 10000;
+      return (w >= 100 ? Math.round(w).toLocaleString("ko-KR") : (Math.round(w * 10) / 10).toString()) + "만";
+    }
+    return Math.round(n).toLocaleString("ko-KR");
+  }
+
+  function subFromSubInfo(s) {
+    var m = String(s || "").match(/구독자\s*([0-9.,]+\s*[억만천]?)/);
+    return m ? parseVal(m[1]) : 0;
+  }
+
+  function buildChannels() {
+    CHANNELS = [];
+    CHANNEL_MAP = {};
+    if (!DATA) return;
+    var add = function (r, region, kind) {
+      var key = String(r.name || "").trim().toLowerCase().replace(/\s+/g, "");
+      if (!key) return;
+      var ch = CHANNEL_MAP[key];
+      if (!ch) {
+        ch = { key: key, name: r.name, cat: r.cat || "기타", subs: 0, daily: {}, kinds: {}, dailyRank: {} };
+        CHANNEL_MAP[key] = ch;
+        CHANNELS.push(ch);
+      }
+      if (r.cat && r.cat !== "기타") ch.cat = r.cat;
+      ch.kinds[region + ":" + kind] = true;
+      var subs = 0;
+      if (kind === "daily") subs = Number(r.subscribers) || 0;
+      else if (kind === "subs") subs = Number(r.subscribers) || Number(r.views) || parseVal(r.val);
+      else subs = Number(r.subscribers) || subFromSubInfo(r.subInfo);
+      if (subs > ch.subs) ch.subs = subs;
+      if (kind === "daily" && Number(r.views) > 0) {
+        ch.daily[region] = Number(r.views);
+        ch.dailyRank[region] = r.rank;
+      }
+    };
+    var regions = ["kr", "global"];
+    for (var i = 0; i < regions.length; i++) {
+      var region = regions[i];
+      var s = region === "kr" ? DATA : ((DATA && DATA.global) || {});
+      var kinds = ["daily", "subs", "rising"];
+      for (var k = 0; k < kinds.length; k++) {
+        var list = s[kinds[k]] || [];
+        for (var r = 0; r < list.length; r++) add(list[r], region, kinds[k]);
+      }
+    }
+    CHANNELS.sort(function (a, b) { return (b.subs || 0) - (a.subs || 0) || a.name.localeCompare(b.name); });
+  }
+
+  function searchChannels(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return [];
+    var compactQ = q.replace(/\s+/g, "");
+    var scored = [];
+    for (var i = 0; i < CHANNELS.length; i++) {
+      var ch = CHANNELS[i];
+      var name = ch.name.toLowerCase();
+      var compact = name.replace(/\s+/g, "");
+      var aliases = CHANNEL_ALIAS[compact] || [];
+      var aliasHay = aliases.join(" ");
+      var score = -1;
+      if (compact.indexOf(compactQ) === 0 || aliases.some(function (a) { return a.replace(/\s+/g, "").indexOf(compactQ) === 0; })) score = 0;
+      else if (compact.indexOf(compactQ) !== -1 || aliasHay.indexOf(compactQ) !== -1) score = 1;
+      else if (name.indexOf(q) !== -1) score = 2;
+      if (score >= 0) scored.push({ ch: ch, score: score });
+    }
+    scored.sort(function (a, b) { return a.score - b.score || (b.ch.subs || 0) - (a.ch.subs || 0); });
+    return scored.slice(0, 8).map(function (x) { return x.ch; });
+  }
+
+  function regsOfChannel(ch) {
+    var regs = [];
+    if (ch.daily.kr) regs.push("KR");
+    if (ch.daily.global) regs.push("GL");
+    if (!regs.length) {
+      if (ch.kinds["kr:subs"] || ch.kinds["kr:rising"]) regs.push("KR");
+      if (ch.kinds["global:subs"] || ch.kinds["global:rising"]) regs.push("GL");
+    }
+    return regs.join("·");
+  }
+
+  function calcDay() {
+    return (dataMeta.updated_at || "").slice(0, 10);
+  }
+
+  function rpmCfg() {
+    return RPM_TABLE[calc.format][calc.region];
+  }
+
+  function applyRpmDefaults() {
+    var cfg = rpmCfg();
+    calc.low = cfg.low;
+    calc.high = cfg.high;
+    elRpmLow.min = 0;
+    elRpmLow.max = cfg.max;
+    elRpmLow.step = cfg.step;
+    elRpmLow.value = cfg.low;
+    elRpmHigh.min = 0;
+    elRpmHigh.max = cfg.max;
+    elRpmHigh.step = cfg.step;
+    elRpmHigh.value = cfg.high;
+  }
+
+  function fmtKrw(n) {
+    n = Math.max(0, Math.round(Number(n) || 0));
+    if (n >= 1e12) {
+      var jo = Math.floor(n / 1e12);
+      var eokJo = Math.round((n % 1e12) / 1e8);
+      return jo.toLocaleString("ko-KR") + "조" + (eokJo ? " " + eokJo.toLocaleString("ko-KR") + "억" : "") + "원";
+    }
+    if (n >= 1e8) {
+      var eok = Math.floor(n / 1e8);
+      if (eok >= 100) return eok.toLocaleString("ko-KR") + "억원";
+      var man = Math.round((n % 1e8) / 1e4);
+      return eok.toLocaleString("ko-KR") + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") + "원";
+    }
+    if (n >= 1e4) return Math.round(n / 1e4).toLocaleString("ko-KR") + "만원";
+    return n.toLocaleString("ko-KR") + "원";
+  }
+
+  // 큰 금액을 한 덩어리로 읽기 쉽게: 24.6억원 / 1억 2,300만원 / 8,300만원 / 450만원 / 2,750원
+  function fmtKrwMid(n) {
+    n = Math.max(0, Math.round(Number(n) || 0));
+    var oneDec = function (x) { return x.toLocaleString("ko-KR", { maximumFractionDigits: 1 }); };
+    if (n >= 1e12) return oneDec(Math.round(n / 1e11) / 10) + "조원";
+    if (n >= 1e9) return oneDec(Math.round(n / 1e7) / 10) + "억원";
+    if (n >= 1e8) {
+      var eok = Math.floor(n / 1e8);
+      var man = Math.round((n % 1e8) / 1e6) * 100;
+      if (man >= 1e4) return oneDec(Math.round(n / 1e7) / 10) + "억원";
+      return eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만원" : "원");
+    }
+    if (n >= 1e4) return Math.round(n / 1e4).toLocaleString("ko-KR") + "만원";
+    return n.toLocaleString("ko-KR") + "원";
+  }
+
+  function fmtUsdFromKrw(krw) {
+    var usd = (Number(krw) || 0) / KRW_USD;
+    var trim = function (s) { return s.replace(/\.0+$/, ""); };
+    if (usd >= 1e9) return "$" + trim((usd / 1e9).toFixed(2)) + "B";
+    if (usd >= 1e6) return "$" + trim((usd / 1e6).toFixed(2)) + "M";
+    return "$" + Math.round(usd).toLocaleString("ko-KR");
+  }
+
+  function fmtRangeKrw(low, high) {
+    var a = fmtKrw(low);
+    var b = fmtKrw(high);
+    return a === b ? a : a + " ~ " + b;
+  }
+
+  function fmtRangeUsd(low, high) {
+    var a = fmtUsdFromKrw(low);
+    var b = fmtUsdFromKrw(high);
+    return "≈ " + (a === b ? a : a + " ~ " + b);
+  }
+
+  function closeSuggest() {
+    elCalcSuggest.classList.remove("show");
+    elCalcSearch.setAttribute("aria-expanded", "false");
+  }
+
+  function renderSuggest() {
+    var q = elCalcSearch.value.trim();
+    if (calc.channelKey) {
+      var sel = CHANNEL_MAP[calc.channelKey];
+      if (!sel || sel.name !== elCalcSearch.value) {
+        calc.channelKey = null;
+        renderCalc();
+      }
+    }
+    if (!q) { closeSuggest(); return; }
+    var list = searchChannels(q);
+    if (!list.length) {
+      elCalcSuggest.innerHTML = '<div class="sug-empty">검색 결과가 없어요. 채널 이름을 다르게 입력하거나 조회수를 직접 입력해 보세요.</div>';
+    } else {
+      elCalcSuggest.innerHTML = list.map(function (ch) {
+        var daily = ch.daily.kr || ch.daily.global;
+        var subsTxt = ch.subs ? "구독자 " + fmtViews(ch.subs) : "";
+        var dailyTxt = daily ? "일간 조회 " + fmtViews(daily) : "일간 조회 데이터 없음";
+        return '<button type="button" class="sug-item" role="option" data-key="' + esc(ch.key) + '">' +
+          '<span class="sug-main">' +
+          '<span class="sug-name">' + esc(ch.name) + '</span>' +
+          '<span class="sug-meta">' + esc([subsTxt, dailyTxt].filter(Boolean).join(" · ")) + '</span>' +
+          '</span>' +
+          '<span class="sug-reg">' + esc(regsOfChannel(ch)) + '</span>' +
+          '</button>';
+      }).join("");
+    }
+    elCalcSuggest.classList.add("show");
+    elCalcSearch.setAttribute("aria-expanded", "true");
+  }
+
+  function applyChannel(key) {
+    var ch = CHANNEL_MAP[key];
+    if (!ch) return;
+    calc.channelKey = ch.key;
+    elCalcSearch.value = ch.name;
+    closeSuggest();
+    var reg = calc.region;
+    if (!ch.daily[reg]) {
+      if (ch.daily.kr) reg = "kr";
+      else if (ch.daily.global) reg = "global";
+    }
+    if (reg !== calc.region) {
+      calc.region = reg;
+      applyRpmDefaults();
+    }
+    var dv = ch.daily[calc.region] || 0;
+    if (dv > 0) {
+      calc.views = dv;
+      calc.viewsAuto = true;
+      elCalcViews.value = dv.toLocaleString("ko-KR");
+    } else {
+      calc.views = null;
+      calc.viewsAuto = false;
+      elCalcViews.value = "";
+    }
+    renderCalc();
+  }
+
+  function renderCalc() {
+    var cfg = rpmCfg();
+    var regName = calc.region === "kr" ? "한국" : "전세계";
+
+    elCalcFormat.querySelectorAll("button").forEach(function (b) {
+      var on = b.dataset.format === calc.format;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    elCalcRegion.querySelectorAll("button").forEach(function (b) {
+      var on = b.dataset.cregion === calc.region;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    elRpmLow.min = 0;
+    elRpmLow.max = cfg.max;
+    elRpmLow.step = cfg.step;
+    elRpmLow.value = calc.low;
+    elRpmHigh.min = 0;
+    elRpmHigh.max = cfg.max;
+    elRpmHigh.step = cfg.step;
+    elRpmHigh.value = calc.high;
+    elRpmLowOut.textContent = "₩" + calc.low.toLocaleString("ko-KR");
+    elRpmHighOut.textContent = "₩" + calc.high.toLocaleString("ko-KR");
+    elRpmHint.textContent = (calc.format === "long" ? "롱폼" : "쇼츠") + " · " + (calc.region === "kr" ? "한국" : "해외·영어권") + " 기본값";
+
+    var ch = calc.channelKey ? CHANNEL_MAP[calc.channelKey] : null;
+    if (ch) {
+      elCalcChannel.classList.add("show");
+      elCalcChannelName.textContent = ch.name;
+      var parts = [];
+      parts.push([ch.cat, ch.subs ? "구독자 " + fmtViews(ch.subs) : ""].filter(Boolean).join(" · "));
+      var dv = ch.daily[calc.region];
+      if (dv) parts.push(regName + " 일간 조회 " + fmtViews(dv) + (calcDay() ? " · " + calcDay() + " 기준" : ""));
+      else parts.push(regName + " 일간 조회수 데이터 없음 · 직접 입력");
+      elCalcChannelMeta.textContent = parts.filter(Boolean).join(" · ");
+    } else {
+      elCalcChannel.classList.remove("show");
+    }
+
+    if (ch && !ch.daily[calc.region]) {
+      elCalcViewsNote.textContent = "이 채널은 " + (calc.region === "kr" ? "한국" : "전세계") + " 일간 조회수 차트에 없어요. 유튜브 스튜디오의 일간 조회수를 직접 입력해 주세요 (월간 조회수만 알면 30으로 나눈 값).";
+    } else if (ch) {
+      elCalcViewsNote.textContent = regName + " 일간 조회 " + fmtViews(ch.daily[calc.region]) + (calcDay() ? " (" + calcDay() + " Playboard 기준)" : "") + "이 자동 입력되었어요. 직접 수정할 수도 있어요.";
+    } else {
+      elCalcViewsNote.textContent = "채널을 선택하면 확보된 일간 조회수가 자동으로 입력됩니다. 월간 조회수밖에 모른다면 30으로 나눈 값을 입력하세요.";
+    }
+
+    var v = calc.views;
+    var placements = [
+      [1, elResDay, elResDayRange, elResDayUsd],
+      [30, elResMonth, elResMonthRange, elResMonthUsd],
+      [365, elResYear, elResYearRange, elResYearUsd]
+    ];
+    for (var i = 0; i < placements.length; i++) {
+      var days = placements[i][0];
+      var elV = placements[i][1];
+      var elR = placements[i][2];
+      var elU = placements[i][3];
+      if (!v || v <= 0) {
+        elV.textContent = "—";
+        elR.textContent = "";
+        elU.textContent = "";
+        continue;
+      }
+      var lo = v * days / 1000 * calc.low;
+      var hi = v * days / 1000 * calc.high;
+      elV.textContent = "약 " + fmtKrwMid((lo + hi) / 2);
+      elR.textContent = "최소 " + fmtKrw(lo) + " ~ 최대 " + fmtKrw(hi);
+      elU.textContent = fmtRangeUsd(lo, hi);
+    }
+  }
+
+  function initCalc() {
+    applyRpmDefaults();
+    renderCalc();
+  }
+
+  elCalcFormat.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-format]");
+    if (!b || b.dataset.format === calc.format) return;
+    calc.format = b.dataset.format;
+    applyRpmDefaults();
+    renderCalc();
+  });
+
+  elCalcRegion.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cregion]");
+    if (!b || b.dataset.cregion === calc.region) return;
+    calc.region = b.dataset.cregion;
+    applyRpmDefaults();
+    if (calc.channelKey) {
+      var ch = CHANNEL_MAP[calc.channelKey];
+      if (ch) {
+        if (ch.daily[calc.region]) {
+          calc.views = ch.daily[calc.region];
+          calc.viewsAuto = true;
+          elCalcViews.value = calc.views.toLocaleString("ko-KR");
+        } else if (calc.viewsAuto) {
+          calc.views = null;
+          calc.viewsAuto = false;
+          elCalcViews.value = "";
+        }
+      }
+    }
+    renderCalc();
+  });
+
+  function onRpmInput(which) {
+    if (which === "low") {
+      var v = Number(elRpmLow.value) || 0;
+      calc.low = Math.min(v, calc.high);
+      elRpmLow.value = calc.low;
+    } else {
+      var h = Number(elRpmHigh.value) || 0;
+      calc.high = Math.max(h, calc.low);
+      elRpmHigh.value = calc.high;
+    }
+    renderCalc();
+  }
+  elRpmLow.addEventListener("input", function () { onRpmInput("low"); });
+  elRpmHigh.addEventListener("input", function () { onRpmInput("high"); });
+
+  elCalcViews.addEventListener("input", function () {
+    var digits = elCalcViews.value.replace(/[^0-9]/g, "");
+    var n = digits ? parseInt(digits, 10) : 0;
+    calc.views = n > 0 ? n : null;
+    calc.viewsAuto = false;
+    renderCalc();
+  });
+  elCalcViews.addEventListener("blur", function () {
+    if (calc.views) elCalcViews.value = calc.views.toLocaleString("ko-KR");
+  });
+
+  elCalcPresets.addEventListener("click", function (e) {
+    var b = e.target.closest(".preset");
+    if (!b) return;
+    calc.views = Number(b.dataset.views) || null;
+    calc.viewsAuto = false;
+    elCalcViews.value = calc.views ? calc.views.toLocaleString("ko-KR") : "";
+    renderCalc();
+  });
+
+  elCalcSearch.addEventListener("input", renderSuggest);
+  elCalcSearch.addEventListener("focus", function () {
+    if (elCalcSearch.value.trim() && !calc.channelKey) renderSuggest();
+  });
+  elCalcSearch.addEventListener("blur", function () { setTimeout(closeSuggest, 160); });
+  elCalcSearch.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = elCalcSuggest.querySelector(".sug-item");
+      if (first) applyChannel(first.dataset.key);
+    } else if (e.key === "Escape") {
+      closeSuggest();
+    }
+  });
+  elCalcSuggest.addEventListener("click", function (e) {
+    var b = e.target.closest(".sug-item");
+    if (b) applyChannel(b.dataset.key);
+  });
+  elCalcClear.addEventListener("click", function () {
+    calc.channelKey = null;
+    calc.views = null;
+    calc.viewsAuto = false;
+    elCalcSearch.value = "";
+    elCalcViews.value = "";
+    closeSuggest();
+    renderCalc();
+  });
+
+  async function loadData() {
+    initCalc();
+    try {
+      var res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var json = await res.json();
+      var norm = normalizeData(json);
+      if (!norm) throw new Error("invalid data.json");
+      DATA = norm;
+      dataMeta = { updated_at: json.updated_at || json.videos_updated_at || "" };
+      buildChannels();
+      renderCalc();
+    } catch (e) {
+      // data.json 로딩 실패 → 조회수 직접 입력으로도 계산 가능
+      if (elDataNote) {
+        elDataNote.hidden = false;
+        elDataNote.textContent = "채널 자동완성 목록(data.json)을 불러오지 못했어요. 아래에 일간 조회수를 직접 입력해도 계산할 수 있습니다.";
+      }
+    }
+  }
+
+  // ===== 쿠팡 파트너스 다이나믹 배너(캐러셀) — 페이지당 1회 초기화 =====
+  function initCoupangDynamicBanner() {
+    if (window.__coupangDynamicBannerInit) return;
+    window.__coupangDynamicBannerInit = true;
+    var host = document.getElementById("coupangDynamicHost");
+    var PC = window.PartnersCoupang;
+    if (!host || !PC || typeof PC.G !== "function") return; // g.js 차단·로드 실패 시 배너 숨김 유지
+    try {
+      new PC.G({
+        id: 1074070,
+        template: "carousel",
+        trackingCode: "AF2305147",
+        width: "680",
+        height: "140",
+        tsource: "",
+        container: host
+      });
+      var ready = host.querySelector("ins") !== null;
+      if (ready) elBanner.hidden = false;
+    } catch (err) {
+      console.warn("Coupang Partners dynamic banner init failed:", err);
+    }
+  }
+  initCoupangDynamicBanner();
+  loadData();
+})();
+</script>
+</body>
+</html>

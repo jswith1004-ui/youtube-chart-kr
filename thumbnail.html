@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유튜브 썸네일 고화질 추출기 (원본 다운로드) | 유튜브 차트 프로</title>
+<meta name="description" content="유튜브 영상 URL이나 11자리 영상 ID만 붙여넣으면 최고 화질(maxresdefault 1280×720)부터 sddefault(640×480)·hqdefault(480×360)·mqdefault(320×180)까지 4가지 해상도 썸네일을 즉시 미리보고 새 탭에서 원본 열기·JPG 저장할 수 있는 무료 유튜브 썸네일 추출기입니다.">
+<meta name="keywords" content="유튜브 썸네일 추출기, 유튜브 썸네일 다운로드, 유튜브 썸네일 고화질, 유튜브 썸네일 저장, maxresdefault, hqdefault, 쇼츠 썸네일, 유튜브 영상 ID, 유튜브 썸네일 추출">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101828">
+<link rel="canonical" href="https://jswith1004-ui.github.io/youtube-chart-kr/thumbnail.html">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta property="og:title" content="유튜브 썸네일 고화질 추출기 (원본 다운로드) | 유튜브 차트 프로">
+<meta property="og:description" content="유튜브 영상 주소만 넣으면 1280×720 고화질 썸네일부터 4가지 해상도를 즉시 미리보고 원본 열기·저장. 무료·설치 없이 브라우저에서 바로.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jswith1004-ui.github.io/youtube-chart-kr/thumbnail.html">
+<meta property="og:site_name" content="유튜브 차트 프로">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="유튜브 썸네일 고화질 추출기 (원본 다운로드) | 유튜브 차트 프로">
+<meta name="twitter:description" content="유튜브 영상 주소로 4가지 해상도(최대 1280×720) 썸네일을 미리보고 원본 열기·저장하는 무료 도구.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "유튜브 썸네일 고화질 추출기",
+      "url": "https://jswith1004-ui.github.io/youtube-chart-kr/thumbnail.html",
+      "description": "유튜브 영상 URL 또는 11자리 영상 ID로 최고 화질(maxresdefault 1280×720)부터 sddefault(640×480)·hqdefault(480×360)·mqdefault(320×180)까지 4가지 해상도 썸네일을 미리보고 원본 열기·저장할 수 있는 무료 웹 도구",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "browserRequirements": "JavaScript를 지원하는 모던 웹 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "youtube.com/watch?v=, youtu.be, shorts, embed 주소와 11자리 영상 ID 인식",
+        "maxresdefault(1280×720), sddefault(640×480), hqdefault(480×360), mqdefault(320×180) 미리보기",
+        "새 탭에서 원본 열기 및 JPG 저장",
+        "고화질 썸네일이 없는 영상 안내"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "유튜브 차트 프로",
+        "url": "https://jswith1004-ui.github.io/youtube-chart-kr/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "유튜브 썸네일 고화질 원본은 어떻게 저장하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "영상 주소를 입력한 뒤 1280×720 카드의 저장 버튼을 누르면 maxresdefault.jpg 파일로 내려받습니다. 저장이 막히는 환경에서는 새 탭에서 원본 열기를 누른 뒤 이미지를 길게 눌러 저장하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고화질(1280×720) 썸네일이 없는 영상은 왜 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "유튜브는 모든 영상에 최고 화질 썸네일을 자동 생성하지 않습니다. maxresdefault.jpg가 120×90 회색 플레이스홀더로 나오거나 불러오지 못하면 HD 원본이 없는 것이며, hqdefault.jpg(480×360)를 사용하면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쇼츠 영상도 썸네일을 추출할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. youtube.com/shorts/ 주소나 11자리 영상 ID를 그대로 넣으면 같은 방식으로 추출됩니다. 세로형 쇼츠도 기본 썸네일 파일은 가로형 프레임으로 제공됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유튜브 썸네일을 다운로드해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "썸네일은 영상 제작자의 저작물입니다. 내 영상이거나 미리보기·인용 목적으로는 사용할 수 있지만, 타인의 썸네일을 무단으로 판매·재배포하면 저작권 침해가 될 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google AdSense (게시자 ID ca-pub-4023030421367303) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4023030421367303" crossorigin="anonymous"></script>
+<!-- Google Tag Manager / gtag (GTM-K5NVCTWB) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5NVCTWB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Analytics 4 (G-XPGTCSCQ9S) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XPGTCSCQ9S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XPGTCSCQ9S');
+</script>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F2F4F7;
+    --fill-strong: #E4E7EC;
+    --text: #111214;
+    --quiet: #5E636B;
+    --faint: #8C929B;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --up: #D92D20;
+    --up-soft: #FEE4E2;
+    --ok: #067647;
+    --ok-soft: #DCFAE6;
+    --blue: #175CD3;
+    --blue-soft: #EFF8FF;
+    --amber: #B54708;
+    --amber-soft: #FEF0C7;
+    --radius-card: 20px;
+    --radius-sm: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0F1115;
+      --card: #191C22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --fill-strong: rgba(255, 255, 255, 0.13);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #787E8A;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --up: #F97066;
+      --up-soft: rgba(249, 112, 102, 0.16);
+      --ok: #47CD89;
+      --ok-soft: rgba(71, 205, 137, 0.14);
+      --blue: #53B1FD;
+      --blue-soft: rgba(83, 177, 253, 0.14);
+      --amber: #FEC84B;
+      --amber-soft: rgba(254, 200, 75, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ===== 상단 네비게이션 ===== */
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 8px 10px;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .site-brand img { display: block; width: 26px; height: 26px; }
+  .site-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .site-links a {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    padding: 8px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 140ms ease-out, color 140ms ease-out;
+  }
+  .site-links a:hover { background: var(--fill); color: var(--text); }
+  .site-links a[aria-current="page"] { background: var(--key); color: var(--on-key); }
+
+  /* ===== Hero v5 (index.html과 동일한 다크 글래스 히어로) ===== */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(244, 63, 94, 0.20) 0%, rgba(244, 63, 94, 0) 46%),
+      radial-gradient(120% 100% at 0% 100%, rgba(99, 102, 241, 0.20) 0%, rgba(99, 102, 241, 0) 48%),
+      linear-gradient(135deg, #0b0d14 0%, #131624 54%, #1a1120 100%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+      0 22px 48px -18px rgba(9, 11, 22, 0.62),
+      0 2px 6px rgba(9, 11, 22, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -150px;
+    right: -110px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244, 63, 94, 0.34) 0%, rgba(244, 63, 94, 0.10) 38%, rgba(244, 63, 94, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -170px;
+    left: -120px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.30) 0%, rgba(99, 102, 241, 0.08) 40%, rgba(99, 102, 241, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      radial-gradient(rgba(255, 255, 255, 0.20) 1px, transparent 1.2px);
+    background-size: 32px 32px, 32px 32px, 16px 16px;
+    -webkit-mask-image: radial-gradient(120% 100% at 18% 0%, #000 0%, rgba(0, 0, 0, 0.55) 44%, transparent 82%);
+    mask-image: radial-gradient(120% 100% at 18% 0%, #000 0%, rgba(0, 0, 0, 0.55) 44%, transparent 82%);
+  }
+  .hero-top, .hero-sub, .hero-stats { position: relative; z-index: 1; }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+  }
+  .hero-logo-wrap {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 10px 24px -8px rgba(244, 63, 94, 0.65),
+      0 0 0 4px rgba(244, 63, 94, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .hero-logo { width: 38px; height: 38px; flex-shrink: 0; display: block; }
+  .hero-title-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    min-width: 0;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hero-pill-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #FDA4AF;
+    flex-shrink: 0;
+  }
+  .hero-scope {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(244, 63, 94, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.34);
+    color: #FECDD3;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .hero-sub {
+    margin: -4px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: rgba(255, 255, 255, 0.70);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .kpi {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 12px 11px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.035) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 16px -10px rgba(0, 0, 0, 0.5);
+  }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--kpi-a, #FB7185) 0%, rgba(255, 255, 255, 0) 88%);
+    opacity: 0.95;
+  }
+  .kpi::after {
+    content: "";
+    position: absolute;
+    right: -34px;
+    top: -34px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--kpi-glow, rgba(244, 63, 94, 0.20)) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .kpi > * { position: relative; z-index: 1; }
+  .kpi-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .kpi-ico {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--kpi-a, #FB7185);
+    background: var(--kpi-soft, rgba(244, 63, 94, 0.17));
+    box-shadow: inset 0 0 0 1px var(--kpi-ring, rgba(244, 63, 94, 0.30));
+  }
+  .kpi-ico svg { width: 13px; height: 13px; display: block; }
+  .kpi-k {
+    min-width: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.62);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-v {
+    font-size: clamp(15px, 1.8vw, 19px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .kpi-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.50);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-crimson { --kpi-a: #FB7185; --kpi-soft: rgba(244, 63, 94, 0.17); --kpi-ring: rgba(244, 63, 94, 0.30); --kpi-glow: rgba(244, 63, 94, 0.22); }
+  .kpi-amber { --kpi-a: #FBBF24; --kpi-soft: rgba(245, 158, 11, 0.16); --kpi-ring: rgba(245, 158, 11, 0.30); --kpi-glow: rgba(245, 158, 11, 0.20); }
+  .kpi-emerald { --kpi-a: #34D399; --kpi-soft: rgba(16, 185, 129, 0.16); --kpi-ring: rgba(16, 185, 129, 0.30); --kpi-glow: rgba(16, 185, 129, 0.20); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 16px 14px 14px; gap: 12px; }
+    .hero h1 { font-size: 20px; }
+    .hero-meta { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 8px; width: 100%; justify-content: flex-start; }
+    .hero-pill-row { justify-content: flex-start; }
+    .hero-sub { margin-top: -2px; font-size: 11.5px; letter-spacing: -0.02em; }
+    .hero-stats { grid-template-columns: 1fr; gap: 8px; }
+    .kpi { padding: 10px 10px 9px; }
+  }
+
+  /* ===== 도구 카드 ===== */
+  .tool-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tool-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .tool-head p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+
+  .url-form { display: flex; gap: 8px; }
+  .url-input {
+    flex: 1;
+    min-width: 0;
+    appearance: none;
+    border: 1px solid transparent;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    height: 50px;
+    padding: 0 14px;
+    border-radius: 14px;
+  }
+  .url-input:focus {
+    outline: 2px solid var(--key);
+    outline-offset: 1px;
+    background: var(--card);
+    border-color: var(--fill-strong);
+  }
+  .url-input::placeholder { color: var(--faint); font-weight: 500; }
+
+  .btn {
+    appearance: none;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background 140ms ease-out, opacity 140ms ease-out;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn-solid { background: var(--key); color: var(--on-key); height: 50px; padding: 0 18px; }
+  .btn-outline { background: var(--blue-soft); color: var(--blue); height: 40px; padding: 0 10px; flex: 1; font-size: 12px; }
+  .btn-ghost { background: var(--fill); color: var(--text); height: 36px; padding: 0 13px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .btn-ghost:hover { background: var(--fill-strong); }
+
+  @media (max-width: 520px) {
+    .url-form { flex-direction: column; }
+    .btn-solid { width: 100%; }
+  }
+
+  .form-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .form-msg { margin: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+  .form-msg.is-error { color: var(--up); font-weight: 600; }
+  .form-msg strong { color: var(--text); }
+  .form-msg a { color: var(--blue); font-weight: 700; }
+  .url-examples { margin: -4px 0 0; font-size: 11px; line-height: 1.55; color: var(--faint); }
+  .url-examples code { font-size: 10.5px; }
+
+  .hq-notice {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .hq-notice code {
+    font-size: 11px;
+    background: rgba(128, 128, 128, 0.12);
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  .empty-state {
+    border: 1.5px dashed var(--fill-strong);
+    border-radius: var(--radius-sm);
+    padding: 28px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .empty-state svg { width: 34px; height: 34px; color: var(--faint); }
+  .empty-state p { margin: 0; }
+
+  /* ===== 썸네일 결과 카드 ===== */
+  .thumbs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .thumbs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .thumb-card {
+    border: 1px solid var(--fill-strong);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .thumb-card.is-hq {
+    border-color: rgba(244, 63, 94, 0.50);
+    box-shadow: 0 12px 26px -18px rgba(244, 63, 94, 0.65);
+  }
+  .thumb-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0b0d14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .thumb-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(244, 63, 94, 0.92);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+  }
+  .thumb-ph {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+    padding: 8px;
+    line-height: 1.5;
+  }
+  .thumb-ph small { display: block; margin-top: 2px; font-weight: 500; font-size: 11px; color: rgba(255, 255, 255, 0.40); }
+
+  .thumb-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .thumb-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .thumb-name { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  .thumb-dims { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .thumb-file {
+    font-size: 11px;
+    color: var(--faint);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .thumb-missing {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .thumb-actions { display: flex; gap: 6px; margin-top: auto; }
+
+  /* ===== 광고 배너 (쿠팡 파트너스 다이나믹 배너) ===== */
+  .ad-banner {
+    background: var(--amber-soft);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ad-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ad-badge { font-size: 11px; font-weight: 700; color: var(--amber); }
+  .ad-type { font-size: 11px; font-weight: 600; color: var(--quiet); }
+  .coupang-carousel-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    justify-content: center;
+    justify-content: safe center;
+    align-items: center;
+    border-radius: 10px;
+    background: var(--card);
+    padding: 4px;
+  }
+  #coupangDynamicHost { flex: 0 0 auto; line-height: 0; }
+  .ad-disclosure { font-size: 11px; color: var(--quiet); line-height: 1.4; }
+
+  /* ===== 안내·FAQ 카드 ===== */
+  .info-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .info-card h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .info-card p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--quiet);
+  }
+  .table-wrap { overflow-x: auto; }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 480px;
+  }
+  .spec-table th, .spec-table td {
+    text-align: left;
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--fill);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .spec-table th { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .spec-table td code { font-size: 11px; }
+  .spec-table tr:last-child td { border-bottom: none; }
+
+  .faq-list { display: flex; flex-direction: column; gap: 8px; }
+  .faq-item { background: var(--fill); border-radius: var(--radius-sm); padding: 0 12px; }
+  .faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 12px 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 16px;
+    line-height: 1;
+    color: var(--quiet);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { margin: 0 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+
+  /* ===== 푸터 ===== */
+  .site-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 8px 4px;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--faint);
+  }
+  .site-foot a { color: var(--quiet); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(14px);
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    z-index: 20;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="사이트 이동">
+    <a class="site-brand" href="./">
+      <img src="./favicon.svg" width="26" height="26" alt="유튜브 차트 프로">
+      <span>유튜브 차트 프로</span>
+    </a>
+    <div class="site-links">
+      <a href="./">순위 차트</a>
+      <a href="./thumbnail.html" aria-current="page">썸네일 추출기</a>
+      <a href="./calculator.html">수익 계산기</a>
+    </div>
+  </nav>
+
+  <section class="hero" aria-label="유튜브 썸네일 고화질 추출기 소개">
+    <div class="hero-texture" aria-hidden="true"></div>
+    <div class="hero-top">
+      <div class="hero-brand">
+        <span class="hero-logo-wrap">
+          <img class="hero-logo" src="./favicon.svg" alt="유튜브 차트 프로 로고" width="38" height="38">
+        </span>
+        <div class="hero-title-line">
+          <h1>유튜브 썸네일 고화질 추출기</h1>
+          <span class="hero-tag">THUMBNAIL</span>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-pill-row">
+          <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>무료 · 설치 없음</span>
+          <span class="hero-scope">MAX 1280×720</span>
+        </div>
+      </div>
+    </div>
+    <p class="hero-sub">유튜브 영상 주소나 11자리 영상 ID만 붙여넣으면 원본 화질(maxresdefault)부터 4가지 해상도 썸네일을 즉시 미리보고, 새 탭에서 원본을 열거나 JPG로 저장할 수 있어요.</p>
+    <div class="hero-stats">
+      <div class="kpi kpi-crimson">
+        <div class="kpi-head">
+          <span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 15.5l5-4.5 4.2 3.8 3.3-2.8 5.5 4.5"/><circle cx="8.4" cy="8.8" r="1.4"/></svg></span>
+          <span class="kpi-k">최고 해상도</span>
+        </div>
+        <div class="kpi-v">1280 × 720</div>
+        <div class="kpi-sub">maxresdefault.jpg · HD 원본</div>
+      </div>
+      <div class="kpi kpi-amber">
+        <div class="kpi-head">
+          <span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+          <span class="kpi-k">미리보기 해상도</span>
+        </div>
+        <div class="kpi-v">4가지</div>
+        <div class="kpi-sub">Max · SD · HQ · MQ</div>
+      </div>
+      <div class="kpi kpi-emerald">
+        <div class="kpi-head">
+          <span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg></span>
+          <span class="kpi-k">이용 요금</span>
+        </div>
+        <div class="kpi-v">무료 · 무제한</div>
+        <div class="kpi-sub">서버 업로드 없이 브라우저에서 처리</div>
+      </div>
+    </div>
+  </section>
+
+  <main style="display:contents">
+  <section class="tool-card" aria-labelledby="toolTitle">
+    <div class="tool-head">
+      <h2 id="toolTitle">영상 주소를 넣고 썸네일 추출하기</h2>
+      <p>youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…, youtube.com/embed/… 주소와 11자리 영상 ID를 모두 인식합니다.</p>
+    </div>
+
+    <form class="url-form" id="thumbForm" novalidate>
+      <label class="sr-only" for="videoInput">유튜브 영상 URL 또는 11자리 영상 ID</label>
+      <input type="text" class="url-input" id="videoInput" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=..." aria-describedby="formMsg">
+      <button type="submit" class="btn btn-solid" id="extractBtn">썸네일 추출</button>
+    </form>
+
+    <div class="form-row">
+      <button type="button" class="btn btn-ghost" id="exampleBtn">예시 영상으로 테스트</button>
+      <button type="button" class="btn btn-ghost" id="clearBtn">입력 지우기</button>
+    </div>
+
+    <p class="form-msg" id="formMsg" role="status" aria-live="polite">유튜브 영상 주소나 11자리 영상 ID를 입력하면 바로 4가지 해상도 썸네일이 나타납니다.</p>
+    <p class="url-examples">지원 형식: <code>youtube.com/watch?v=영상ID</code> · <code>youtu.be/영상ID</code> · <code>youtube.com/shorts/영상ID</code> · <code>youtube.com/embed/영상ID</code> · <code>11자리 영상 ID</code></p>
+
+    <div class="hq-notice" id="hqNotice" role="status" hidden>
+      <strong>고화질(1280×720) 썸네일이 없어요.</strong> 이 영상은 <code>maxresdefault.jpg</code>가 제공되지 않아 120×90 회색 플레이스홀더가 나옵니다. 아래 SD·HQ·MQ 해상도를 이용하세요.
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 15.5l5-4.5 4.2 3.8 3.3-2.8 5.5 4.5"/><circle cx="8.4" cy="8.8" r="1.4"/></svg>
+      <p>영상 주소를 입력하면 여기에 <strong>4가지 해상도</strong> 썸네일이 나타납니다.</p>
+      <p>위의 <strong>예시 영상으로 테스트</strong> 버튼을 눌러 바로 확인해 볼 수도 있어요.</p>
+    </div>
+
+    <div class="thumbs-grid" id="thumbsGrid" hidden></div>
+  </section>
+
+  <aside class="ad-banner" id="adBanner" aria-label="쿠팡 파트너스 제휴 광고" hidden>
+    <div class="ad-top">
+      <span class="ad-badge">쿠팡 파트너스</span>
+      <span class="ad-type">제휴 광고</span>
+    </div>
+    <div class="coupang-carousel-wrap">
+      <div id="coupangDynamicHost"></div>
+    </div>
+    <div class="ad-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+  </aside>
+
+  <section class="info-card" aria-labelledby="specTitle">
+    <h2 id="specTitle">유튜브 썸네일 해상도 4가지와 주소 규칙</h2>
+    <p>유튜브 썸네일은 <code>i.ytimg.com/vi/영상ID/파일명.jpg</code> 주소로 바로 열립니다. 이 도구는 서버에 영상을 올리지 않고 브라우저에서 해당 주소의 이미지만 불러옵니다.</p>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr><th>해상도</th><th>파일명</th><th>특징</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1280 × 720</td><td><code>maxresdefault.jpg</code></td><td>최고 화질(16:9). 모든 영상에 생성되지는 않아요.</td></tr>
+          <tr><td>640 × 480</td><td><code>sddefault.jpg</code></td><td>표준 화질(4:3). 좌우에 검은 여백이 있을 수 있어요.</td></tr>
+          <tr><td>480 × 360</td><td><code>hqdefault.jpg</code></td><td>고화질(4:3). 거의 모든 영상에 존재해요.</td></tr>
+          <tr><td>320 × 180</td><td><code>mqdefault.jpg</code></td><td>중간 화질(16:9). 목록·미리보기용으로 가볍습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>썸네일은 영상 제작자의 저작물이에요. 내 영상이거나 미리보기·인용 목적이라면 자유롭게 쓸 수 있지만, 타인의 썸네일을 무단으로 판매하거나 재배포하면 저작권 침해가 될 수 있습니다.</p>
+  </section>
+
+  <section class="info-card faq-card" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">유튜브 썸네일 추출기 자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>유튜브 썸네일 고화질 원본은 어떻게 저장하나요?</summary>
+        <p>영상 주소를 입력한 뒤 1280×720 카드의 <strong>저장</strong> 버튼을 누르면 <code>maxresdefault.jpg</code> 파일로 내려받습니다. 저장이 막히는 환경에서는 <strong>새 탭에서 원본 열기</strong>를 누른 뒤 이미지를 길게 눌러 저장하세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>고화질(1280×720) 썸네일이 없는 영상은 왜 있나요?</summary>
+        <p>유튜브는 모든 영상에 최고 화질 썸네일을 자동 생성하지 않습니다. <code>maxresdefault.jpg</code>가 120×90 회색 플레이스홀더로 나오거나 불러오지 못하면 HD 원본이 없는 것이며, <code>hqdefault.jpg</code>(480×360)를 쓰면 됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>쇼츠 영상도 썸네일을 추출할 수 있나요?</summary>
+        <p>네. <code>youtube.com/shorts/</code> 주소나 11자리 영상 ID를 그대로 넣으면 같은 방식으로 추출됩니다. 세로형 쇼츠도 기본 썸네일 파일은 가로형 프레임으로 제공됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>유튜브 썸네일을 다운로드해도 되나요?</summary>
+        <p>썸네일은 영상 제작자의 저작물입니다. 내 영상이거나 미리보기·인용 목적으로는 사용할 수 있지만, 타인의 썸네일을 무단으로 판매·재배포하면 저작권 침해가 될 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot">
+    <div>© 2026 유튜브 차트 프로 · <a href="./">한국·전세계 유튜브 순위 차트</a> · <a href="./calculator.html">유튜브 예상 수익 계산기</a></div>
+    <div>썸네일 이미지는 유튜브 공개 이미지 서버(i.ytimg.com)에서 불러오며, 이 페이지는 유튜브와 제휴하거나 보증받은 서비스가 아닙니다.</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 공식 스크립트 — 페이지 전체에서 1회만 로드 -->
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var RESOLUTIONS = [
+    {
+      key: "maxres",
+      file: "maxresdefault.jpg",
+      label: "최고 화질 (Max)",
+      dims: "1280 × 720",
+      hq: true,
+      missing: "이 영상은 1280×720 고화질(maxresdefault) 썸네일이 제공되지 않아요. 아래 SD·HQ·MQ 해상도를 이용하세요."
+    },
+    {
+      key: "sd",
+      file: "sddefault.jpg",
+      label: "표준 화질 (SD)",
+      dims: "640 × 480",
+      hq: false,
+      missing: "이 영상은 640×480(sddefault) 썸네일이 제공되지 않아요. 아래 HQ·MQ 해상도를 이용하세요."
+    },
+    {
+      key: "hq",
+      file: "hqdefault.jpg",
+      label: "고화질 (HQ)",
+      dims: "480 × 360",
+      hq: false,
+      missing: "이 영상은 480×360(hqdefault) 썸네일을 불러오지 못했어요."
+    },
+    {
+      key: "mq",
+      file: "mqdefault.jpg",
+      label: "중간 화질 (MQ)",
+      dims: "320 × 180",
+      hq: false,
+      missing: "이 영상은 320×180(mqdefault) 썸네일을 불러오지 못했어요."
+    }
+  ];
+
+  var EXAMPLE_URL = "https://www.youtube.com/watch?v=BACYGuQjvNQ";
+  var THUMB_BASE = "https://i.ytimg.com/vi/";
+
+  var elForm = document.getElementById("thumbForm");
+  var elInput = document.getElementById("videoInput");
+  var elMsg = document.getElementById("formMsg");
+  var elNotice = document.getElementById("hqNotice");
+  var elEmpty = document.getElementById("emptyState");
+  var elGrid = document.getElementById("thumbsGrid");
+  var elExample = document.getElementById("exampleBtn");
+  var elClear = document.getElementById("clearBtn");
+  var elToast = document.getElementById("toast");
+  var elBanner = document.getElementById("adBanner");
+
+  var currentId = null;
+  var debounceTimer = null;
+  var toastTimer = null;
+
+  var MSG_DEFAULT = "유튜브 영상 주소나 11자리 영상 ID를 입력하면 바로 4가지 해상도 썸네일이 나타납니다.";
+
+  function toast(msg) {
+    elToast.textContent = msg;
+    elToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { elToast.classList.remove("show"); }, 2600);
+  }
+
+  // 어떤 형식의 유튜브 주소/영상 ID라도 11자리 영상 ID만 뽑아낸다.
+  function parseVideoId(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return null;
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+
+    // 공유 문구 사이에 섞여 있어도 URL 패턴을 먼저 찾는다.
+    var m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+    if (m) return m[1];
+    // 'watch?v=ID' 부분만 잘라 붙여넣은 경우
+    if (/^(?:watch\?|\?v=|\/?\?v=)/i.test(s)) {
+      m = s.match(/[?&]?v=([A-Za-z0-9_-]{11})(?:[&#\s]|$)/);
+      if (m) return m[1];
+    }
+
+    // URL 객체로 한 번 더 확인 (m.youtube.com, music.youtube.com 등)
+    try {
+      var hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(s);
+      var u = new URL(hasScheme ? s : "https://" + s);
+      var host = u.hostname.toLowerCase().replace(/^www\./, "");
+      if (host === "youtu.be") {
+        var shortId = u.pathname.split("/").filter(Boolean)[0];
+        if (shortId && /^[A-Za-z0-9_-]{11}$/.test(shortId)) return shortId;
+      }
+      if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com" || host === "youtube-nocookie.com") {
+        var v = u.searchParams.get("v");
+        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        var parts = u.pathname.split("/").filter(Boolean);
+        if (parts.length >= 2 && ["shorts", "embed", "live", "v"].indexOf(parts[0].toLowerCase()) !== -1) {
+          if (/^[A-Za-z0-9_-]{11}$/.test(parts[1])) return parts[1];
+        }
+      }
+    } catch (e) { /* URL이 아니면 아래에서 null */ }
+    return null;
+  }
+
+  function setMsg(html, isError) {
+    elMsg.innerHTML = html;
+    elMsg.classList.toggle("is-error", !!isError);
+  }
+
+  function buildCard(res) {
+    var card = document.createElement("article");
+    card.className = "thumb-card" + (res.hq ? " is-hq" : "");
+    card.setAttribute("data-key", res.key);
+
+    var frame = document.createElement("div");
+    frame.className = "thumb-frame";
+
+    var img = document.createElement("img");
+    img.className = "thumb-img";
+    img.alt = res.label + " " + res.dims + " 유튜브 썸네일 미리보기";
+    img.loading = "eager";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+
+    var ph = document.createElement("div");
+    ph.className = "thumb-ph";
+    ph.hidden = true;
+    ph.innerHTML = "썸네일 없음<small>" + res.file + "</small>";
+
+    frame.appendChild(img);
+    frame.appendChild(ph);
+
+    if (res.hq) {
+      var badge = document.createElement("span");
+      badge.className = "thumb-badge";
+      badge.textContent = "추천 · HD";
+      frame.appendChild(badge);
+    }
+
+    var body = document.createElement("div");
+    body.className = "thumb-body";
+
+    var titleRow = document.createElement("div");
+    titleRow.className = "thumb-title-row";
+    var name = document.createElement("div");
+    name.className = "thumb-name";
+    name.textContent = res.label;
+    var dims = document.createElement("div");
+    dims.className = "thumb-dims";
+    dims.textContent = res.dims;
+    titleRow.appendChild(name);
+    titleRow.appendChild(dims);
+
+    var file = document.createElement("div");
+    file.className = "thumb-file";
+    file.textContent = res.file;
+
+    var miss = document.createElement("p");
+    miss.className = "thumb-missing";
+    miss.hidden = true;
+    miss.textContent = res.missing;
+
+    var actions = document.createElement("div");
+    actions.className = "thumb-actions";
+
+    var open = document.createElement("a");
+    open.className = "btn btn-outline thumb-open";
+    open.target = "_blank";
+    open.rel = "noopener noreferrer";
+    open.textContent = "새 탭에서 원본 열기";
+
+    var save = document.createElement("button");
+    save.type = "button";
+    save.className = "btn btn-outline thumb-save";
+    save.textContent = "저장";
+    save.style.background = "var(--key)";
+    save.style.color = "var(--on-key)";
+    save.setAttribute("data-url", "");
+    save.setAttribute("data-file", res.file);
+
+    actions.appendChild(open);
+    actions.appendChild(save);
+
+    body.appendChild(titleRow);
+    body.appendChild(file);
+    body.appendChild(miss);
+    body.appendChild(actions);
+
+    card.appendChild(frame);
+    card.appendChild(body);
+
+    card._res = res;
+    return card;
+  }
+
+  function ensureCards() {
+    if (elGrid.children.length) return;
+    for (var i = 0; i < RESOLUTIONS.length; i++) {
+      elGrid.appendChild(buildCard(RESOLUTIONS[i]));
+    }
+  }
+
+  function markMissing(card, img, ph, miss, open, save) {
+    card.classList.add("is-missing");
+    img.hidden = true;
+    ph.hidden = false;
+    miss.hidden = false;
+    open.hidden = true;
+    save.disabled = true;
+  }
+
+  function loadCard(card, id) {
+    var res = card._res;
+    var img = card.querySelector(".thumb-img");
+    var ph = card.querySelector(".thumb-ph");
+    var miss = card.querySelector(".thumb-missing");
+    var open = card.querySelector(".thumb-open");
+    var save = card.querySelector(".thumb-save");
+    var url = THUMB_BASE + id + "/" + res.file;
+
+    card.classList.remove("is-missing");
+    img.hidden = false;
+    ph.hidden = true;
+    miss.hidden = true;
+    save.disabled = false;
+    open.textContent = "새 탭에서 원본 열기";
+    open.href = url;
+    open.hidden = false;
+    save.setAttribute("data-url", url);
+    save.setAttribute("data-file", res.file);
+
+    var token = (card._token || 0) + 1;
+    card._token = token;
+
+    function check() {
+      if (card._token !== token) return;
+      // 없는 썸네일은 120×90 회색 플레이스홀더로 내려온다.
+      if (img.naturalWidth > 0 && (img.naturalWidth <= 120 || img.naturalHeight <= 90)) {
+        markMissing(card, img, ph, miss, open, save);
+      }
+      updateHqNotice();
+    }
+    img.onload = check;
+    img.onerror = function () {
+      if (card._token !== token) return;
+      markMissing(card, img, ph, miss, open, save);
+      updateHqNotice();
+    };
+    img.src = url;
+
+    return res;
+  }
+
+  function updateHqNotice() {
+    var hqCard = elGrid.querySelector('.thumb-card[data-key="maxres"]');
+    var missing = !!(hqCard && hqCard.classList.contains("is-missing"));
+    elNotice.hidden = !missing;
+  }
+
+  function extract(id, viaSubmit) {
+    currentId = id;
+    ensureCards();
+    elEmpty.hidden = true;
+    elGrid.hidden = false;
+    elNotice.hidden = true;
+
+    var cards = elGrid.querySelectorAll(".thumb-card");
+    for (var i = 0; i < cards.length; i++) loadCard(cards[i], id);
+
+    var link = "https://www.youtube.com/watch?v=" + id;
+    setMsg('영상 ID <strong>' + id + '</strong>를 찾았어요. 아래 4가지 해상도에서 <strong>새 탭에서 원본 열기</strong>나 <strong>저장</strong>을 눌러보세요. <a href="' + link + '" target="_blank" rel="noopener noreferrer">유튜브에서 영상 보기 ↗</a>', false);
+    if (viaSubmit) {
+      elGrid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function reset() {
+    currentId = null;
+    elGrid.hidden = true;
+    elEmpty.hidden = false;
+    elNotice.hidden = true;
+    setMsg(MSG_DEFAULT, false);
+  }
+
+  function handleInput(raw, viaSubmit) {
+    var trimmed = String(raw || "").trim();
+    if (!trimmed) { reset(); return; }
+    var id = parseVideoId(trimmed);
+    if (id) {
+      if (viaSubmit || id !== currentId) extract(id, viaSubmit);
+      else {
+        // 같은 영상 재입력: 메시지만 복원
+        setMsg('영상 ID <strong>' + id + '</strong>를 찾았어요. 아래 4가지 해상도에서 원본 열기·저장을 할 수 있어요.', false);
+      }
+    } else if (viaSubmit) {
+      setMsg('유튜브 영상 주소나 11자리 영상 ID를 확인해 주세요. 예: https://www.youtube.com/watch?v=BACYGuQjvNQ 또는 BACYGuQjvNQ', true);
+      elInput.focus();
+    } else {
+      setMsg('아직 유튜브 영상 주소로 인식되지 않았어요. 주소를 끝까지 붙여넣거나 11자리 영상 ID를 입력해 주세요.', false);
+    }
+  }
+
+  elForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearTimeout(debounceTimer);
+    handleInput(elInput.value, true);
+  });
+
+  elInput.addEventListener("input", function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function () { handleInput(elInput.value, false); }, 180);
+  });
+
+  elExample.addEventListener("click", function () {
+    elInput.value = EXAMPLE_URL;
+    clearTimeout(debounceTimer);
+    handleInput(EXAMPLE_URL, true);
+  });
+
+  elClear.addEventListener("click", function () {
+    elInput.value = "";
+    clearTimeout(debounceTimer);
+    reset();
+    elInput.focus();
+  });
+
+  // 저장 버튼 — i.ytimg.com은 CORS(allow-origin: *)를 허용하므로 blob으로 받아 파일명을 붙여 저장한다.
+  elGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".thumb-save") : null;
+    if (!btn || btn.disabled) return;
+    var url = btn.getAttribute("data-url");
+    var id = currentId;
+    if (!url || !id) return;
+    var file = btn.getAttribute("data-file") || "thumbnail.jpg";
+    var filename = "youtube-thumbnail-" + id + "-" + file;
+
+    btn.disabled = true;
+    var prevText = btn.textContent;
+    btn.textContent = "저장 중…";
+
+    function done() {
+      btn.disabled = false;
+      btn.textContent = prevText;
+    }
+
+    fetch(url, { mode: "cors" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        var objUrl = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = objUrl;
+        a.download = filename;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(objUrl); }, 3000);
+        toast("저장을 시작했어요 · " + filename);
+        done();
+      })
+      .catch(function () {
+        window.open(url, "_blank", "noopener");
+        toast("새 탭에서 이미지를 길게 눌러 저장해 주세요.");
+        done();
+      });
+  });
+
+  // URL에 ?v=영상ID가 있으면 바로 추출 (공유 링크용)
+  try {
+    var qv = new URLSearchParams(location.search).get("v");
+    if (qv && parseVideoId(qv)) {
+      elInput.value = "https://www.youtube.com/watch?v=" + parseVideoId(qv);
+      handleInput(elInput.value, false);
+    }
+  } catch (e) { /* noop */ }
+
+  // ===== 쿠팡 파트너스 다이나믹 배너(캐러셀) — 페이지당 1회 초기화 =====
+  function initCoupangDynamicBanner() {
+    if (window.__coupangDynamicBannerInit) return;
+    window.__coupangDynamicBannerInit = true;
+    var host = document.getElementById("coupangDynamicHost");
+    var PC = window.PartnersCoupang;
+    if (!host || !PC || typeof PC.G !== "function") return; // g.js 차단·로드 실패 시 배너 숨김 유지
+    try {
+      new PC.G({
+        id: 1074070,
+        template: "carousel",
+        trackingCode: "AF2305147",
+        width: "680",
+        height: "140",
+        tsource: "",
+        container: host
+      });
+      var ready = host.querySelector("ins") !== null;
+      if (ready) elBanner.hidden = false;
+    } catch (err) {
+      console.warn("Coupang Partners dynamic banner init failed:", err);
+    }
+  }
+  initCoupangDynamicBanner();
+})();
+</script>
+</body>
+</html>
