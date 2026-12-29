@@ -767,11 +767,11 @@ function fmtUpdated(iso) {
   return `${g("year")}-${g("month")}-${g("day")} ${g("hour")}:${g("minute")} KST`;
 }
 
-function applyMeta(isFallback) {
+function applyMeta() {
   const up = fmtUpdated(dataMeta.updated_at);
   document.getElementById("heroSub").textContent =
     "Playboard × YouTube-Rank 스타일 한국 유튜브 순위 보드 · " + (up ? up + " 기준" : "최근 집계 기준");
-  document.getElementById("livePill").textContent = isFallback ? "최근 스냅샷" : "매시간 자동 갱신";
+  document.getElementById("livePill").textContent = dataMeta.kind === "live" ? "매시간 자동 갱신" : "최근 스냅샷";
   const vTop = (DATA.videos || [])[0];
   const sTop = (DATA.subs || [])[0];
   document.getElementById("statTopVideo").textContent = vTop ? vTop.name.slice(0, 12) + " " + vTop.val : "-";
@@ -798,7 +798,7 @@ function normalizeData(json) {
 
 async function loadData() {
   // 1) 내장 2026-12-29 스냅샷으로 먼저 그림 (fallback)
-  applyMeta(true);
+  applyMeta();
   render();
   // 2) data.json 이 있으면 불러와 교체 (매시간 Actions가 갱신)
   try {
@@ -808,12 +808,12 @@ async function loadData() {
     const norm = normalizeData(json);
     if (!norm) throw new Error("invalid data.json");
     DATA = norm;
-    dataMeta = { updated_at: json.updated_at || json.videos_updated_at || "", kind: "live" };
-    applyMeta(false);
+    dataMeta = { updated_at: json.updated_at || json.videos_updated_at || "", kind: json.api_updated_at ? "live" : "snapshot" };
+    applyMeta();
     render();
   } catch (e) {
     // data.json 로딩 실패 → 내장 스냅샷 유지
-    applyMeta(true);
+    applyMeta();
     render();
   }
 }

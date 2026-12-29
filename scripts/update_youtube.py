@@ -172,6 +172,7 @@ def main() -> int:
 
     data["videos"] = build_videos(items, prev_videos, now_kst)
     data["updated_at"] = now_kst.isoformat()
+    data["api_updated_at"] = now_kst.isoformat()  # API 갱신 성공 표시(사이트 상단 배지용)
     data.setdefault("version", 1)
     data.setdefault("snapshot_date", now_kst.strftime("%Y-%m-%d"))
 
