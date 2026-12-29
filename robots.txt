@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jswith1004-ui.github.io/youtube-chart-kr/sitemap.xml

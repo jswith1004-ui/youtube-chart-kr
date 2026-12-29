@@ -1,7 +1,7 @@
-# 유튜브 차트 프로 (KR)
+# 유튜브 차트 프로 (KR · Global)
 
-한국 유튜브 인기 영상·구독자·일간 조회·급상승 순위를 한 화면에서 보는 정적 웹앱입니다.
-GitHub Pages 로 무료 공개되며, YouTube Data API v3 를 연결하면 **매시간 정각** 인기 영상 TOP 10 이 자동으로 갱신됩니다.
+한국과 전세계 유튜브 인기 영상·일간 조회·구독자·급상승 순위를 탭마다 최대 100위까지 보는 정적 웹앱입니다. 유튜브 썸네일(`i.ytimg.com`), 좋아요 수, 유튜브 바로 보기 링크, 한국 ⇄ 전세계 전환 토글을 제공합니다.
+GitHub Pages 로 무료 공개되며, YouTube Data API v3 를 연결하면 **매시간 정각** 한국·미국 인기 영상(최대 100개)이 자동으로 갱신됩니다.
 
 - 공개 사이트: https://jswith1004-ui.github.io/youtube-chart-kr/
 - 저장소: https://github.com/jswith1004-ui/youtube-chart-kr
@@ -10,19 +10,24 @@ GitHub Pages 로 무료 공개되며, YouTube Data API v3 를 연결하면 **매
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 화면 전체 (HTML/CSS/JS 단일 파일). `data.json` 을 불러오고, 실패하면 내장 2026-12-29 스냅샷으로 표시 |
-| `data.json` | 순위 데이터 스냅샷 + 매시간 갱신되는 `videos` 탭 |
-| `scripts/update_youtube.py` | YouTube Data API v3 `mostPopular`(KR) 호출 → `data.json` 갱신 (표준 라이브러리만 사용) |
+| `index.html` | 화면 전체 (HTML/CSS/JS 단일 파일). `data.json` 을 불러오고, 실패하면 내장 2026-12-29 스냅샷으로 표시. SEO 메타·Open Graph·JSON-LD `WebSite` 포함 |
+| `data.json` | 한국(top-level) + `global` 섹션 순위 데이터 스냅샷 + 매시간 갱신되는 `videos` 탭 |
+| `robots.txt` / `sitemap.xml` | 검색엔진 등록용 (sitemap lastmod 2026-12-29) |
+| `scripts/update_youtube.py` | YouTube Data API v3 `mostPopular` KR+US(50개×2페이지=최대 100개) 호출, `statistics.likeCount`→`likes` 저장 → `data.json` 갱신 |
 | `.github/workflows/update.yml` | 매시간 정각(`cron: '0 * * * *'`) + 수동 실행(`workflow_dispatch`) 워크플로우 |
 
 ## 탭별 데이터
 
-| 탭 | 데이터 소스 | 갱신 |
-| --- | --- | --- |
-| 실시간 영상 (`videos`) | YouTube Data API v3 `videos.list?chart=mostPopular&regionCode=KR` — `views`(숫자 조회수) 내림차순 정렬, `url`(youtube.com/watch)로 새 탭 바로 보기 | 매시간 정각 자동 (API 키 등록 시) |
-| 일간 조회 (`daily`) | Playboard 등 공개 집계 스냅샷 | 수동 |
-| 구독자 (`subs`) | youtube-rank 등 공개 집계 스냅샷 | 수동 |
-| 급상승 (`rising`) | 공개 집계 스냅샷 | 수동 |
+| 탭 | 한국 (`kr`, top-level) | 전세계 (`global.*`) | 갱신 |
+| --- | --- | --- | --- |
+| 실시간 영상 (`videos`) | Playboard 일간 영상 조회수 순위 90개 | Playboard 전세계 일간 영상 조회수 순위 90개 | API 키 등록 시 매시간 자동 / 스냅샷 2026-12-29 |
+| 일간 조회 (`daily`) | Playboard 일간 인기 채널 90개 (일간 조회수 내림차순, 좋아요 수 포함) | Playboard 전세계 일간 인기 채널 90개 | 수동 |
+| 구독자 (`subs`) | youtube-rank.com 국내 구독자 TOP 100 | worldtopvideo 세계 구독자 TOP 100 | 수동 |
+| 급상승 (`rising`) | youtube-rank.com 국내 최근 7일 구독자 급상승 TOP 100 | youtube-rank.com 해외 최근 7일 급상승 TOP 100 | 수동 |
+
+- 영상 항목 `likes`: YouTube 영상 페이지에서 확인된 좋아요 수(숫자). 확인 불가 항목은 `null`(표시 안 함).
+- 채널 항목 `likes`: Playboard 일간 채널 차트의 좋아요 수(`plike`). 구독자·급상승 탭은 `null`.
+- 카테고리(`cat`)는 youtube-rank/worldtopvideo 분류와 Playboard 키워드 기반 자동 분류입니다.
 
 ## 1) `YOUTUBE_API_KEY` 등록 방법
 
@@ -76,6 +81,7 @@ YOUTUBE_API_KEY=발급받은_키 python3 scripts/update_youtube.py
 
 ## 4) 데이터 출처 및 주의
 - 인기 영상: YouTube Data API v3 (대한민국 mostPopular 차트)
-- `videos` 항목 필드: `views`(숫자 조회수, 정렬 기준), `url`(실제 유튜브 영상 링크), `val`(화면 표시용 조회수), `rank`(1~10)
+- `videos` 항목 필드: `views`(숫자 조회수, 정렬 기준), `totalViews`(누적 조회수), `likes`(좋아요 수 또는 null), `videoId`, `url`(실제 유튜브 영상 링크), `val`(화면 표시용 조회수), `rank`, `source`
+- 썸네일은 `videoId`/`url` 로부터 `https://i.ytimg.com/vi/{ID}/mqdefault.jpg` 를 생성해 표시합니다. (앱 미니앱에는 외부 `<img>` 를 넣지 않음)
 - 구독자·일간 조회·급상승: youtube-rank.com, playboard.co, kurve.gg, virev.ai 공개 집계 스냅샷 (2026-12-27~29 확인 시점)
 - 비공식 스냅샷 수치는 참고용이며, 실시간 정확한 수치는 각 원본 서비스에서 확인하세요.
