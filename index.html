@@ -928,20 +928,49 @@
     color: var(--quiet);
     line-height: 1.45;
   }
+  .ad-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ad-item {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ad-item .ad-desc { flex: 1; }
   .ad-btn {
     appearance: none;
     border: none;
     border-radius: 10px;
-    height: 40px;
-    background: var(--card);
-    color: var(--text);
+    min-height: 44px;
+    padding: 0 10px;
+    background: var(--key);
+    color: var(--on-key);
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     cursor: pointer;
     transition: transform 120ms ease-out;
   }
   .ad-btn:active { transform: scale(0.97); }
+  .ad-disclosure {
+    font-size: 11px;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  @media (max-width: 560px) {
+    .ad-grid { grid-template-columns: 1fr; }
+  }
 
   .biz-card {
     background: var(--card);
@@ -1083,7 +1112,7 @@
   <section class="bar" id="adBar">
     <div class="bar-copy">
       <div class="bar-title">추천·광고 슬롯 표시</div>
-      <div class="bar-desc">순위 5위 아래 추천 배너(쿠팡 파트너스·애드센스)를 켜고 끌 수 있어요.</div>
+      <div class="bar-desc">순위 5위 아래 쿠팡 파트너스 추천 배너를 켜고 끌 수 있어요.</div>
     </div>
     <button type="button" class="switch" id="adToggle" role="switch" aria-checked="true" aria-label="수익 슬롯 표시"></button>
   </section>
@@ -1198,7 +1227,7 @@
       </div>
       <div class="biz-box">
         <strong>3. 광고·제휴 고지</strong>
-        <p>이 사이트는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 광고 슬롯에는 Google AdSense 광고가 게재될 수 있습니다.</p>
+        <p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 순위 5위 아래 추천 배너의 상품 링크는 쿠팡 파트너스 제휴 링크입니다.</p>
       </div>
     </div>
   </section>
@@ -1308,12 +1337,22 @@ function renderAdBanner() {
   return `
     <div class="ad-banner">
       <div class="ad-top">
-        <span class="ad-badge">추천·광고 슬롯</span>
-        <span class="ad-type">쿠팡 파트너스 / 애드센스</span>
+        <span class="ad-badge">쿠팡 파트너스</span>
+        <span class="ad-type">제휴 광고</span>
       </div>
-      <div class="ad-title">크리에이터 입문 필수템 · 핀마이크 & 미니 조명 BEST</div>
-      <div class="ad-desc">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 광고 영역에는 Google AdSense 광고가 게재될 수 있습니다.</div>
-      <button type="button" class="ad-btn" data-ad="1">추천 장비 보러가기</button>
+      <div class="ad-grid">
+        <div class="ad-item">
+          <div class="ad-title">크리에이터 필수템 · DJI 무선 마이크</div>
+          <div class="ad-desc">야외·실내 촬영에서 목소리를 또렷하게 담아 주는 DJI 무선 마이크.</div>
+          <a class="ad-btn" href="https://link.coupang.com/a/jRYStmC34u" target="_blank" rel="noopener noreferrer sponsored" data-ad="1">DJI 마이크 보기 ↗</a>
+        </div>
+        <div class="ad-item">
+          <div class="ad-title">유튜브 촬영 입문 · 캐논 카메라 세트</div>
+          <div class="ad-desc">유튜브·브이로그 촬영을 시작할 때 살펴보기 좋은 캐논 카메라 세트.</div>
+          <a class="ad-btn" href="https://link.coupang.com/a/jRYZ29M8bY" target="_blank" rel="noopener noreferrer sponsored" data-ad="1">캐논 카메라 보기 ↗</a>
+        </div>
+      </div>
+      <div class="ad-disclosure">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
     </div>
   `;
 }
