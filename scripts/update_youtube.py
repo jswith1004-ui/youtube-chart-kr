@@ -131,9 +131,14 @@ def build_videos(items: list[dict], prev_videos: list[dict], now_kst: datetime) 
             "val": fmt_count(views) if views else "-",
             "delta": delta,
             "neutral": neutral,
-            "views": views,  # 다음 갱신 때 증감 계산용(사이트 화면에는 표시 안 함)
+            "views": views,  # 조회수(숫자) — 사이트에서 조회수 내림차순 정렬에 사용
             "videoId": it.get("id", ""),
+            "url": f"https://www.youtube.com/watch?v={it.get('id', '')}" if it.get("id") else "",
         })
+    # 사이트 표시 순서: 조회수 높은 순 (동점이면 원래 순서 유지)
+    rows.sort(key=lambda r: -int(r.get("views") or 0))
+    for i, r in enumerate(rows, start=1):
+        r["rank"] = i
     return rows
 
 

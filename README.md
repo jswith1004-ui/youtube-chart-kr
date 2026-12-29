@@ -19,7 +19,7 @@ GitHub Pages 로 무료 공개되며, YouTube Data API v3 를 연결하면 **매
 
 | 탭 | 데이터 소스 | 갱신 |
 | --- | --- | --- |
-| 실시간 영상 (`videos`) | YouTube Data API v3 `videos.list?chart=mostPopular&regionCode=KR` | 매시간 정각 자동 (API 키 등록 시) |
+| 실시간 영상 (`videos`) | YouTube Data API v3 `videos.list?chart=mostPopular&regionCode=KR` — `views`(숫자 조회수) 내림차순 정렬, `url`(youtube.com/watch)로 새 탭 바로 보기 | 매시간 정각 자동 (API 키 등록 시) |
 | 일간 조회 (`daily`) | Playboard 등 공개 집계 스냅샷 | 수동 |
 | 구독자 (`subs`) | youtube-rank 등 공개 집계 스냅샷 | 수동 |
 | 급상승 (`rising`) | 공개 집계 스냅샷 | 수동 |
@@ -76,5 +76,6 @@ YOUTUBE_API_KEY=발급받은_키 python3 scripts/update_youtube.py
 
 ## 4) 데이터 출처 및 주의
 - 인기 영상: YouTube Data API v3 (대한민국 mostPopular 차트)
+- `videos` 항목 필드: `views`(숫자 조회수, 정렬 기준), `url`(실제 유튜브 영상 링크), `val`(화면 표시용 조회수), `rank`(1~10)
 - 구독자·일간 조회·급상승: youtube-rank.com, playboard.co, kurve.gg, virev.ai 공개 집계 스냅샷 (2026-12-27~29 확인 시점)
 - 비공식 스냅샷 수치는 참고용이며, 실시간 정확한 수치는 각 원본 서비스에서 확인하세요.

@@ -1,98 +1,118 @@
 {
   "version": 1,
   "snapshot_date": "2026-12-29",
-  "updated_at": "2026-12-29T13:19:39+09:00",
-  "source": "YouTube Data API v3 mostPopular (KR) + youtube-rank.com / playboard.co / kurve.gg / virev.ai 공개 집계 스냅샷(2026-12-27~29)",
+  "updated_at": "2026-12-29T13:32:22+09:00",
+  "source": "YouTube Data API v3 mostPopular (KR) + youtube-rank.com / playboard.co / kurve.gg / virev.ai 공개 집계 스냅샷(2026-12-27~29) + youtube.com watch URL/viewCount 확인(2026-12-29)",
   "videos": [
     {
       "rank": 1,
-      "name": "ILLIT '체포하겠어' ENCORE in JAPAN",
-      "cat": "음악",
-      "subInfo": "ILLIT · 12/27 업로드",
-      "val": "319만",
-      "delta": "NEW",
-      "neutral": false
-    },
-    {
-      "rank": 2,
-      "name": "8년째 월급이 동결된 40대, 16년 공장생활의 끝",
-      "cat": "엔터·쇼츠",
-      "subInfo": "퇴근남유경우 · 12/28 업로드",
-      "val": "307만",
-      "delta": "NEW",
-      "neutral": false
-    },
-    {
-      "rank": 3,
-      "name": "충격 그 자체.. 마이스 16화 리뷰",
-      "cat": "엔터·쇼츠",
-      "subInfo": "욘니와치애 · 12/27 업로드",
-      "val": "299만",
-      "delta": "▲591",
-      "neutral": false
-    },
-    {
-      "rank": 4,
-      "name": "북한군 부상군인 폭증?...이례적 움직임 [자막뉴스]",
-      "cat": "뉴스",
-      "subInfo": "YTN · 12/28 업로드",
-      "val": "187만",
-      "delta": "NEW",
-      "neutral": false
-    },
-    {
-      "rank": 5,
-      "name": "Cookie Live - InfinitePizza World!",
-      "cat": "게임·라이프",
-      "subInfo": "Cookie World · 12/27 LIVE",
-      "val": "175만",
-      "delta": "▲741",
-      "neutral": false
-    },
-    {
-      "rank": 6,
-      "name": "ROSÉ & Bruno Mars - APT. (Official MV)",
-      "cat": "음악",
-      "subInfo": "ROSÉ · 롱런 인기",
-      "val": "159만",
-      "delta": "유지",
-      "neutral": true
-    },
-    {
-      "rank": 7,
-      "name": "[LIVE] 경북대학교 학생총회 현장 생중계",
-      "cat": "뉴스",
-      "subInfo": "매일신문 · 12/29 LIVE",
-      "val": "159만",
-      "delta": "LIVE",
-      "neutral": false
-    },
-    {
-      "rank": 8,
       "name": "Taste of Wonder, K-Heritage",
       "cat": "광고·브랜드",
       "subInfo": "한국농수산식품유통공사 · 12/07",
       "val": "1,031만",
       "delta": "캠페인",
-      "neutral": true
+      "neutral": true,
+      "views": 10310000,
+      "url": "https://www.youtube.com/watch?v=9kENSUfxfIE"
     },
     {
-      "rank": 9,
+      "rank": 2,
       "name": "코리아 프리미엄 K-브랜드 인증 with 아일릿",
       "cat": "광고·브랜드",
       "subInfo": "지식재산처 · 12/07",
       "val": "831만",
       "delta": "캠페인",
-      "neutral": true
+      "neutral": true,
+      "views": 8310000,
+      "url": "https://www.youtube.com/watch?v=XmditghXbdQ"
     },
     {
-      "rank": 10,
+      "rank": 3,
+      "name": "ILLIT '체포하겠어' ENCORE in JAPAN",
+      "cat": "음악",
+      "subInfo": "ILLIT · 12/27 업로드",
+      "val": "319만",
+      "delta": "NEW",
+      "neutral": false,
+      "views": 3190000,
+      "url": "https://www.youtube.com/watch?v=BACYGuQjvNQ"
+    },
+    {
+      "rank": 4,
+      "name": "8년째 월급이 동결된 40대, 16년 공장생활의 끝",
+      "cat": "엔터·쇼츠",
+      "subInfo": "퇴근남유경우 · 12/28 업로드",
+      "val": "307만",
+      "delta": "NEW",
+      "neutral": false,
+      "views": 3070000,
+      "url": "https://www.youtube.com/watch?v=eNiWqWgNed0"
+    },
+    {
+      "rank": 5,
+      "name": "충격 그 자체.. 마이스 16화 리뷰",
+      "cat": "엔터·쇼츠",
+      "subInfo": "욘니와치애 · 12/27 업로드",
+      "val": "299만",
+      "delta": "▲591",
+      "neutral": false,
+      "views": 2990000,
+      "url": "https://www.youtube.com/watch?v=Vas-s18FieY"
+    },
+    {
+      "rank": 6,
       "name": "2026 Seoul Winter Festival 안내",
       "cat": "광고·브랜드",
       "subInfo": "Seoul City · 11/23",
       "val": "281만",
       "delta": "캠페인",
-      "neutral": true
+      "neutral": true,
+      "views": 2810000,
+      "url": "https://www.youtube.com/watch?v=tsYq4X09vuM"
+    },
+    {
+      "rank": 7,
+      "name": "북한군 부상군인 폭증?...이례적 움직임 [자막뉴스]",
+      "cat": "뉴스",
+      "subInfo": "YTN · 12/28 업로드",
+      "val": "187만",
+      "delta": "NEW",
+      "neutral": false,
+      "views": 1870000,
+      "url": "https://www.youtube.com/watch?v=0QIoYR01nkg"
+    },
+    {
+      "rank": 8,
+      "name": "Cookie Live - InfinitePizza World!",
+      "cat": "게임·라이프",
+      "subInfo": "Cookie World · 12/27 LIVE",
+      "val": "175만",
+      "delta": "▲741",
+      "neutral": false,
+      "views": 1750000,
+      "url": "https://www.youtube.com/watch?v=TvEK44MrOT0"
+    },
+    {
+      "rank": 9,
+      "name": "ROSÉ & Bruno Mars - APT. (Official MV)",
+      "cat": "음악",
+      "subInfo": "ROSÉ · 롱런 인기",
+      "val": "159만",
+      "delta": "유지",
+      "neutral": true,
+      "views": 1590000,
+      "url": "https://www.youtube.com/watch?v=ekr2nIex040"
+    },
+    {
+      "rank": 10,
+      "name": "[LIVE] 경북대학교 학생총회 현장 생중계",
+      "cat": "뉴스",
+      "subInfo": "매일신문 · 12/29 LIVE",
+      "val": "159만",
+      "delta": "LIVE",
+      "neutral": false,
+      "views": 1590000,
+      "url": "https://www.youtube.com/watch?v=Em7trlLGhF0"
     }
   ],
   "daily": [
@@ -370,5 +390,6 @@
       "delta": "+20만",
       "neutral": false
     }
-  ]
+  ],
+  "sorted_by": "views_desc"
 }
